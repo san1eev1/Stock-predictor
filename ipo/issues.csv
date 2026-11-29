@@ -14,8 +14,8 @@ VPFL,Vedant Poly Fabs Limited,sme,2026-11-02,2026-11-04,2026-11-09,88.0,94.0,94.
 BAHETI,Baheti Recycling Industries Limited,sme,2022-11-28,2022-11-30,2026-11-06,45.0,45.0,774.0
 OLAPP,Ola Electric Mobility Limited,mainboard,2024-08-02,2024-08-06,2026-11-06,72.0,76.0,11.0
 870TCHFL36,Tata Capital Housing Finance Limited,debt,2020-01-07,2020-01-08,2026-11-06,1000.0,1000.0,
-HGSINDIALT,HGS (India) Limited,sme,2026-10-30,2026-11-03,2026-11-06,114.0,120.0,120.0
 MAXENGS,Maxwell Engineering Solutions Limited,sme,2026-10-30,2026-11-03,2026-11-06,150.0,158.0,158.0
+HGSINDIALT,HGS (India) Limited,sme,2026-10-30,2026-11-03,2026-11-06,114.0,120.0,120.0
 BCSSL,Bombay Coated and Special Steels Limited,mainboard,2026-10-29,2026-11-02,2026-11-05,78.0,82.0,82.0
 MKJEWELS,M. K. Sons Fine Jewels Limited,mainboard,2026-10-28,2026-10-30,2026-11-04,153.0,162.0,162.0
 SFCTECH,SFC Environmental Technologies Limited,mainboard,2026-10-27,2026-10-29,2026-11-03,313.0,330.0,330.0
@@ -91,8 +91,8 @@ DOLLEX,Dollex Agrotech Limited,sme,2022-12-15,2022-12-20,2026-09-11,35.0,35.0,38
 805TACA29,Tata Capital Limited,debt,2025-10-06,2025-10-08,2026-09-10,310.0,326.0,
 DEEPA,Deepa Jewellers Limited,mainboard,2026-09-01,2026-09-03,2026-09-08,168.0,177.0,177.0
 PERNIASPOP,Purple Style Labs Limited,mainboard,2026-08-31,2026-09-02,2026-09-07,546.0,575.0,575.0
-ASHUTOSH,Ashutosh Fibre Limited,sme,2026-08-31,2026-09-02,2026-09-07,87.0,92.0,92.0
 SHANTIINOR,Shanti Inorganics Limited,sme,2026-08-31,2026-09-02,2026-09-07,79.0,83.0,83.0
+ASHUTOSH,Ashutosh Fibre Limited,sme,2026-08-31,2026-09-02,2026-09-07,87.0,92.0,92.0
 PRIORITY,Priority Jewels Limited,mainboard,2026-08-28,2026-09-01,2026-09-04,190.0,200.0,200.0
 ESDS,ESDS Software Solution Limited,mainboard,2026-08-28,2026-09-01,2026-09-04,408.0,429.0,429.0
 LUMINO,Lumino Industries Limited,mainboard,2026-08-27,2026-08-31,2026-09-03,78.0,82.0,82.0
@@ -103,8 +103,8 @@ SKYWAYS,Skyways Air Services Limited,mainboard,2026-08-24,2026-08-27,2026-09-01,
 HTEL,Hy-Tech Engineers Limited,mainboard,2026-08-24,2026-08-27,2026-09-01,50.0,53.0,53.0
 SYMBIOTEC,Symbiotec Pharmalab Limited,mainboard,2026-08-24,2026-08-27,2026-09-01,938.0,988.0,988.0
 1150VIES30,Vision Infra Equipment Solutions Limited,sme,2024-09-06,2024-09-10,2026-09-01,155.0,163.0,100000.0
-MADHURKNIT,Madhur Knit Crafts Limited,sme,2026-08-24,2026-08-27,2026-09-01,95.0,100.0,100.0
 ABH,ABH Healthcare Limited,sme,2026-08-24,2026-08-27,2026-09-01,96.0,102.0,102.0
+MADHURKNIT,Madhur Knit Crafts Limited,sme,2026-08-24,2026-08-27,2026-09-01,95.0,100.0,100.0
 AUGMONT,Augmont Enterprises Limited,mainboard,2026-08-21,2026-08-25,2026-08-31,750.0,788.0,788.0
 TEMPSENS,Tempsens Instruments (India) Limited,mainboard,2026-08-20,2026-08-24,2026-08-28,285.0,300.0,300.0
 GAJA,Gaja Alternative Asset Management Limited,mainboard,2026-08-19,2026-08-21,2026-08-26,152.0,160.0,160.0
@@ -148,8 +148,8 @@ KUSUMGAR,Kusumgar Limited,mainboard,2026-07-08,2026-07-10,2026-07-15,398.0,419.0
 727NGEL36,NTPC Green Energy Limited,debt,2024-11-19,2024-11-22,2026-07-13,102.0,108.0,
 ICELCO,IC Electricals Company Limited,sme,2026-07-03,2026-07-07,2026-07-10,94.0,99.0,99.0
 KNACK,Knack Packaging Limited,mainboard,2026-07-01,2026-07-03,2026-07-08,161.0,170.0,170.0
-VMOBILE,Vinit Mobile Limited,sme,2026-06-30,2026-07-02,2026-07-07,150.0,158.0,158.0
 TEJA,Teja Engineering Industries Limited,sme,2026-06-30,2026-07-02,2026-07-07,220.0,220.0,220.0
+VMOBILE,Vinit Mobile Limited,sme,2026-06-30,2026-07-02,2026-07-07,150.0,158.0,158.0
 AASTHA,Aastha Spintex Limited,mainboard,2026-06-29,2026-07-01,2026-07-06,125.0,136.0,136.0
 920ISF28,IIFL Samasta Finance Limited,debt,2023-12-04,2023-12-15,2026-07-03,1000.0,1000.0,10000.0
 CSM,CSM Technologies Limited,mainboard,2026-06-24,2026-06-29,2026-07-02,107.0,113.0,113.0
@@ -168,8 +168,8 @@ UTKAL,Utkal Speciality Industries India Limited,sme,2026-06-10,2026-06-12,2026-0
 HEXAGON,Hexagon Nutrition Limited,mainboard,2026-06-05,2026-06-09,2026-06-12,42.0,45.0,45.0
 GENXAI,GenXAI Analytics Limited,sme,2026-06-05,2026-06-09,2026-06-12,110.0,116.0,116.0
 CMRGREEN,CMR Green Technologies Limited,mainboard,2026-06-03,2026-06-05,2026-06-10,182.0,192.0,192.0
-QLINE,Q-Line Biotech Limited,sme,2026-05-21,2026-05-25,2026-05-29,326.0,343.0,343.0
 BMLL,Bio Medica Laboratories Limited,sme,2026-05-21,2026-05-25,2026-05-29,132.0,139.0,139.0
+QLINE,Q-Line Biotech Limited,sme,2026-05-21,2026-05-25,2026-05-29,326.0,343.0,343.0
 TEAMTECH,Teamtech Formwork Solutions Limited,sme,2026-05-19,2026-05-21,2026-05-26,61.0,63.0,63.0
 NFPSAMPOOR,NFP Sampoorna Foods Limited,sme,2026-05-18,2026-05-20,2026-05-25,52.0,55.0,55.0
 RFBL,RFBL Flexi Pack Limited,sme,2026-05-12,2026-05-14,2026-05-19,47.0,50.0,50.0
@@ -214,8 +214,8 @@ GICL,Globe International Carriers Limited,sme,2016-09-30,2016-10-07,2026-02-18,2
 FRACTAL,Fractal Analytics Limited,mainboard,2026-02-09,2026-02-11,2026-02-16,857.0,900.0,900.0
 AYE,Aye Finance Limited,mainboard,2026-02-09,2026-02-11,2026-02-16,122.0,129.0,129.0
 BIOPOL,Biopol Chemicals Limited,sme,2026-02-06,2026-02-10,2026-02-13,102.0,108.0,108.0
-BRANDMAN,Brandman Retail Limited,sme,2026-02-04,2026-02-06,2026-02-11,167.0,176.0,176.0
 GJL,Grover Jewells Limited,sme,2026-02-04,2026-02-06,2026-02-11,83.0,88.0,88.0
+BRANDMAN,Brandman Retail Limited,sme,2026-02-04,2026-02-06,2026-02-11,167.0,176.0,176.0
 ADANIENPP1,Adani Enterprises Limited,mainboard,2024-09-04,2024-09-06,2026-02-10,1000.0,1000.0,450.0
 CKKRETAIL,C K K Retail Mart Limited,sme,2026-01-30,2026-02-03,2026-02-06,155.0,163.0,163.0
 KRMAYURVED,KRM Ayurveda Limited,sme,2026-01-21,2026-01-23,2026-01-29,128.0,135.0,135.0
@@ -1401,6 +1401,7 @@ OPAL,Opal Luxury Time Products Limited,sme,2013-03-25,2013-03-28,2013-04-12,130.
 VETO,Veto Switchgears and Cables Limited,sme,2012-12-03,2012-12-05,2012-12-13,50.0,50.0,
 THEJO,Thejo Engineering Limited,sme,2012-09-04,2012-09-06,2012-09-18,402.0,402.0,
 RUCHISOYA,Ruchi Soya Industries Limited,mainboard,2022-03-24,2022-03-28,2003-01-02,615.0,650.0,34.0
+SHREESIDHI,Shree Siddhivinayak Greentech Industries Limited,sme,2026-11-25,2026-11-27,,130.0,142.0,
 SMCG04,SMC Global Securities Limited,debt,2026-10-05,2026-10-09,,1000.0,1000.0,
 NSE,National Stock Exchange of India Limited,mainboard,2026-09-17,2026-09-21,,1700.0,1785.0,
 MOMSBELIEF,Rays of Belief Limited- For Profit Social Enterprise (FPSE),mainboard,2026-09-01,2026-09-03,,227.0,239.0,
