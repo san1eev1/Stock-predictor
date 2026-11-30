@@ -170,9 +170,18 @@ def load_actions(store_dir: Path = DEFAULT_STORE_DIR) -> pd.DataFrame:
 
 # --- Syncing the data branch to the Mac --------------------------------------
 
-def _git(*args: str, cwd: Path) -> str:
-    return subprocess.run(["git", *args], cwd=cwd, check=True,
-                          capture_output=True, text=True).stdout.strip()
+GIT_TIMEOUT = 300          # seconds; a stalled fetch once froze the live monitor for an hour
+
+
+def _git(*args: str, cwd: Path, timeout: float = GIT_TIMEOUT) -> str:
+    """git with a hard time limit, and HTTP transfers that stall (< 1 KB/s for 60 s) abort:
+    the data store is a partial clone, so even `reset` can fetch over the network."""
+    import os
+
+    env = {**os.environ, "GIT_HTTP_LOW_SPEED_LIMIT": "1000", "GIT_HTTP_LOW_SPEED_TIME": "60",
+           "GIT_TERMINAL_PROMPT": "0"}
+    return subprocess.run(["git", *args], cwd=cwd, check=True, capture_output=True, text=True,
+                          timeout=timeout, env=env).stdout.strip()
 
 
 def _sparse_patterns(years: int, today: date | None = None) -> list[str]:
