@@ -46,15 +46,69 @@ class AngelOneError(RuntimeError):
     pass
 
 
+TOKEN_CACHE_DAYS = 7
+
+
+def download_scrip_master(deadline_s: float = 90.0) -> list[dict]:
+    """The full scrip master, with a hard wall-clock limit: the file is large and its server
+    sometimes trickles (30 Nov 2026: hours), which used to freeze the live monitor."""
+    import json as _json
+
+    start = time.monotonic()
+    with requests.get(SCRIP_MASTER_URL, timeout=(10, 20), stream=True) as resp:
+        resp.raise_for_status()
+        chunks = []
+        for chunk in resp.iter_content(1 << 20):
+            chunks.append(chunk)
+            if time.monotonic() - start > deadline_s:
+                raise TimeoutError(f"scrip master download over {deadline_s:.0f}s")
+    return _json.loads(b"".join(chunks))
+
+
+def equity_tokens(rows: list[dict]) -> dict[str, str]:
+    return {item["symbol"][:-3]: item["token"] for item in rows
+            if item.get("exch_seg") == "NSE" and str(item.get("symbol", "")).endswith("-EQ")}
+
+
+def _token_cache():
+    from stockpredictor.config import DATA_DIR
+
+    return DATA_DIR / "cache" / "nse_equity_tokens.json"
+
+
+def save_equity_tokens(tokens: dict[str, str]) -> None:
+    import json as _json
+
+    p = _token_cache()
+    p.parent.mkdir(parents=True, exist_ok=True)
+    p.write_text(_json.dumps(tokens))
+
+
 def fetch_nse_equity_tokens() -> dict[str, str]:
-    """Map NSE cash symbols (e.g. RELIANCE) to Angel One instrument tokens."""
-    resp = requests.get(SCRIP_MASTER_URL, timeout=60)
-    resp.raise_for_status()
-    tokens = {}
-    for item in resp.json():
-        if item.get("exch_seg") == "NSE" and item.get("symbol", "").endswith("-EQ"):
-            tokens[item["symbol"][:-3]] = item["token"]
-    return tokens
+    """Map NSE cash symbols (e.g. RELIANCE) to Angel One instrument tokens. Tokens rarely
+    change: a copy on disk is used for TOKEN_CACHE_DAYS; a failed or slow download falls
+    back to the last copy, so logging in never waits on the scrip master server."""
+    import json as _json
+
+    p = _token_cache()
+    cached = None
+    if p.exists():
+        try:
+            cached = _json.loads(p.read_text())
+        except ValueError:
+            cached = None
+        if cached and time.time() - p.stat().st_mtime < TOKEN_CACHE_DAYS * 86400:
+            return cached
+    try:
+        tokens = equity_tokens(download_scrip_master())
+        if tokens:
+            save_equity_tokens(tokens)
+            return tokens
+    except Exception:
+        if cached:
+            return cached
+        raise
+    return cached or {}
 
 
 def save_tokens(conn: sqlite3.Connection, tokens: dict[str, str]) -> int:

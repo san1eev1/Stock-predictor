@@ -17,8 +17,6 @@ import threading
 from datetime import date
 from pathlib import Path
 
-import requests
-
 log = logging.getLogger(__name__)
 
 STOCKS = "nfo_instruments.json"        # FUTSTK / OPTSTK (paper/fno.py)
@@ -44,12 +42,13 @@ def _read(name: str) -> dict | None:
 
 def _download(today: date) -> None:
     global _failed_day
-    from stockpredictor.data.angelone import SCRIP_MASTER_URL
+    from stockpredictor.data import angelone
 
     try:
-        resp = requests.get(SCRIP_MASTER_URL, timeout=(15, 120))
-        resp.raise_for_status()
-        rows = resp.json()
+        rows = angelone.download_scrip_master(deadline_s=180)
+        tokens = angelone.equity_tokens(rows)
+        if tokens:
+            angelone.save_equity_tokens(tokens)        # login uses these (no second download)
         keys = ("token", "symbol", "name", "expiry", "strike", "lotsize", "instrumenttype")
         stocks = [{k: r.get(k) for k in keys} for r in rows if r.get("exch_seg") == "NFO"
                   and r.get("instrumenttype") in ("FUTSTK", "OPTSTK")]

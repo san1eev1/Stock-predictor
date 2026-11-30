@@ -8,6 +8,7 @@ from datetime import date, datetime
 from stockpredictor.data import intraday as I
 
 log = logging.getLogger(__name__)
+ANGEL_BUDGET = 90          # seconds of Angel One candle requests before Yahoo takes over
 
 
 def first30(prices_client, symbols: list[str], today: date,
@@ -29,14 +30,17 @@ def first30(prices_client, symbols: list[str], today: date,
 
         # Two passes: stocks Angel One refuses (rate limit) get a second try after a pause;
         # whatever is still missing comes from Yahoo (without the 1-minute fine features).
+        # Hard budget: Angel One throttles candle requests on some days (30 Nov 2026: the
+        # picks crawled for hours). After ANGEL_BUDGET seconds, Yahoo serves the rest.
+        deadline = _time.monotonic() + ANGEL_BUDGET
         todo = list(symbols)
         for pass_ in (1, 2):
             if pass_ == 2:
                 todo = [s for s in symbols if s not in out]
-                if not todo:
+                if not todo or _time.monotonic() > deadline - 15:
                     break
                 _time.sleep(10)
-            _first30_pass(client, prices_client, todo, today, start, end, out)
+            _first30_pass(client, prices_client, todo, today, start, end, out, deadline)
     missing = [s for s in symbols if s not in out]
     if missing:
         from stockpredictor.data.fine import summarize_fine
@@ -50,12 +54,19 @@ def first30(prices_client, symbols: list[str], today: date,
     return out
 
 
-def _first30_pass(client, prices_client, symbols, today, start, end, out) -> None:
-    """One pass over `symbols` (Angel One 1-minute bars); stops after 5 refusals in a row."""
-    refused = 0
+def _first30_pass(client, prices_client, symbols, today, start, end, out,
+                  deadline: float | None = None) -> None:
+    """One pass over `symbols` (Angel One 1-minute bars); stops after 5 refusals in a row,
+    after 10 refusals in all, or at `deadline` (time.monotonic())."""
+    import time as _time
+
+    refused = failed = 0
     for s in symbols:
-        if refused >= 5:              # Angel One is throttling us: Yahoo for the rest
+        if refused >= 5 or failed >= 10:     # Angel One is throttling us: Yahoo for the rest
             log.warning("first30: Angel One refusing requests; Yahoo for the remaining stocks")
+            break
+        if deadline is not None and _time.monotonic() > deadline:
+            log.warning("first30: Angel One time budget used; Yahoo for the remaining stocks")
             break
         token = prices_client._tokens.get(s)
         if not token:
@@ -74,4 +85,5 @@ def _first30_pass(client, prices_client, symbols, today, start, end, out) -> Non
             refused = 0
         except Exception as exc:
             refused += 1
+            failed += 1
             log.warning("first30 %s: %s", s, exc)
