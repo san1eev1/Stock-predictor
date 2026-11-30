@@ -215,6 +215,13 @@ class Monitor:
             if self.background is not None:
                 self.background.ready.set()
         self.keep_awake(now)
+        if now.weekday() < 5 and now.time() >= time(8, 30) and not config.IN_GITHUB_ACTIONS:
+            try:                     # contracts list for the F&O books, in the background
+                from stockpredictor.data import scripmaster
+
+                scripmaster.refresh(now.date())
+            except Exception:
+                pass
         if now.weekday() < 5 and time(8, 30) <= now.time() <= time(15, 35) \
                 and (self._last_filings is None or (now - self._last_filings).total_seconds() >= 180):
             self._last_filings = now

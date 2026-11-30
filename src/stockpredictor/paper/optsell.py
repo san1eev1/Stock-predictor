@@ -86,23 +86,11 @@ def _cache_path() -> Path:
 
 
 def instruments(today: date) -> list[dict]:
-    """Nifty index options from Angel One's scrip master (downloaded once a day)."""
-    from stockpredictor.data.angelone import SCRIP_MASTER_URL
+    """Nifty index options and futures (data/scripmaster.py: one background download a
+    day; never blocks the live monitor)."""
+    from stockpredictor.data import scripmaster
 
-    path = _cache_path()
-    if path.exists():
-        cached = json.loads(path.read_text())
-        if cached.get("day") == f"{today}" and cached.get("v") == 2:
-            return cached["items"]
-    resp = requests.get(SCRIP_MASTER_URL, timeout=60)
-    resp.raise_for_status()
-    items = [{k: i[k] for k in ("token", "symbol", "name", "expiry", "strike", "lotsize")}
-             for i in resp.json()
-             if i.get("exch_seg") == "NFO" and i.get("instrumenttype") in ("OPTIDX", "FUTIDX")
-             and i.get("name") == UNDERLYING]
-    path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps({"day": f"{today}", "v": 2, "items": items}))
-    return items
+    return scripmaster.items(scripmaster.NIFTY, today)
 
 
 def option(items: list[dict], strike: float, kind: str, today: date) -> FO.Contract | None:
