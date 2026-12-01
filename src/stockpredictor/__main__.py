@@ -806,9 +806,11 @@ def _angel_startup(settings, store_dir: Path) -> None:
         from datetime import datetime, time as dtime
         from zoneinfo import ZoneInfo
 
-        def market_open() -> bool:        # 9:00-15:45 IST on weekdays: live prices come first
+        def market_open() -> bool:        # 7:30-15:45 IST on weekdays: the live books come
+            # first (a retry that started at 8:59 used up Angel One's candle allowance before
+            # the 9:46 picks on 1 Dec 2026)
             n = datetime.now(ZoneInfo("Asia/Kolkata"))
-            return n.weekday() < 5 and dtime(9, 0) <= n.time() <= dtime(15, 45)
+            return n.weekday() < 5 and dtime(7, 30) <= n.time() <= dtime(15, 45)
 
         for attempt in range(1, BACKFILL_ATTEMPTS + 1):
             while market_open():          # never download history while the market is open
@@ -824,8 +826,13 @@ def _angel_startup(settings, store_dir: Path) -> None:
                 log.exception("Angel One backfill failed")
             missing = (set(active) - intraday.backfill_symbols()) | (set(active) & (
                 intraday.backfill_missing_exit() | intraday.backfill_incomplete()))
+            before = len(remaining)
             remaining = [s_ for s_ in remaining if s_ in missing]
             if not remaining:
+                break
+            if len(remaining) == before and attempt >= 2:   # no progress: these stocks have no
+                log.info("Angel One history: %d stocks unavailable; not retrying today",
+                         len(remaining))                     # Angel One history (renamed etc.)
                 break
             log.warning("Angel One history: %d stocks still missing (Angel One throttling); "
                         "retrying in 30 minutes (attempt %d of %d)", len(remaining), attempt,

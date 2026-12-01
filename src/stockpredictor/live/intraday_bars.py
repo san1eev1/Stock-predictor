@@ -33,14 +33,28 @@ def first30(prices_client, symbols: list[str], today: date,
         # Hard budget: Angel One throttles candle requests on some days (30 Nov 2026: the
         # picks crawled for hours). After ANGEL_BUDGET seconds, Yahoo serves the rest.
         deadline = _time.monotonic() + ANGEL_BUDGET
-        todo = list(symbols)
-        for pass_ in (1, 2):
-            if pass_ == 2:
-                todo = [s for s in symbols if s not in out]
-                if not todo or _time.monotonic() > deadline - 15:
-                    break
-                _time.sleep(10)
-            _first30_pass(client, prices_client, todo, today, start, end, out, deadline)
+        got: dict[str, dict] = {}
+
+        def angel_phase():
+            todo = list(symbols)
+            for pass_ in (1, 2):
+                if pass_ == 2:
+                    todo = [s for s in symbols if s not in got]
+                    if not todo or _time.monotonic() > deadline - 15:
+                        break
+                    _time.sleep(10)
+                _first30_pass(client, prices_client, todo, today, start, end, got, deadline)
+
+        # In a thread with a hard join: a single Angel One request has hung for 18 minutes
+        # (1 Dec 2026); the picks never wait more than ANGEL_BUDGET + 5 s for Angel One.
+        import threading
+
+        worker = threading.Thread(target=angel_phase, daemon=True, name="first30-angel")
+        worker.start()
+        worker.join(ANGEL_BUDGET + 5)
+        if worker.is_alive():
+            log.warning("first30: Angel One too slow; Yahoo for the remaining stocks")
+        out.update(dict(got))
     missing = [s for s in symbols if s not in out]
     if missing:
         from stockpredictor.data.fine import summarize_fine

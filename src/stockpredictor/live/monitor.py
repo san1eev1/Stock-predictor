@@ -257,7 +257,10 @@ class Monitor:
                 self.fno_square_off(now)
                 done.append("square-off-close")
 
-            if self._last_quarter is None or (now - self._last_quarter).total_seconds() >= 900:
+            # Not 9:35-10:00: the quarter-hour refresh (sync, models) once ran 18 minutes and
+            # held up the 9:46 picks (1 Dec 2026).
+            if (self._last_quarter is None or (now - self._last_quarter).total_seconds() >= 900) \
+                    and not (time(9, 35) <= now.time() < time(10, 0)):
                 self.quarter_job(now)
                 self._last_quarter = now
                 done.append("quarter")
@@ -269,7 +272,10 @@ class Monitor:
             done.append("state-to-github")
         elif now.weekday() < 5 and now.time() >= AFTER_CLOSE and not config.CLOUD_EVENING \
                 and _setting(self.conn, "lt_after_close_day") != f"{now:%Y-%m-%d}":
-            if self._last_quarter is None or (now - self._last_quarter).total_seconds() >= 900:
+            # Not 9:35-10:00: the quarter-hour refresh (sync, models) once ran 18 minutes and
+            # held up the 9:46 picks (1 Dec 2026).
+            if (self._last_quarter is None or (now - self._last_quarter).total_seconds() >= 900) \
+                    and not (time(9, 35) <= now.time() < time(10, 0)):
                 self._last_quarter = now
                 if self.after_close_job(now):
                     done.append("after-close")
