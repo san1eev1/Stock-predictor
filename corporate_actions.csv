@@ -2723,6 +2723,7 @@ AVY,2025-12-03,dividend,0.94
 AVY,2026-03-04,dividend,0.94
 AVY,2026-06-03,dividend,1
 AVY,2026-09-02,dividend,1
+AVY,2026-12-02,dividend,1
 AWK,2008-08-13,dividend,0.2
 AWK,2008-11-14,dividend,0.2
 AWK,2009-02-13,dividend,0.2
@@ -12349,6 +12350,7 @@ GS,2025-12-02,dividend,4
 GS,2026-03-02,dividend,4.5
 GS,2026-06-01,dividend,4.5
 GS,2026-09-01,dividend,5
+GS,2026-12-02,dividend,5
 GWW,2005-02-03,dividend,0.2
 GWW,2005-05-05,dividend,0.24
 GWW,2005-08-04,dividend,0.24
@@ -12525,6 +12527,7 @@ HAL,2025-12-03,dividend,0.17
 HAL,2026-03-04,dividend,0.17
 HAL,2026-06-03,dividend,0.17
 HAL,2026-09-02,dividend,0.17
+HAL,2026-12-02,dividend,0.17
 HAS,2005-01-28,dividend,0.06
 HAS,2005-04-28,dividend,0.09
 HAS,2005-07-28,dividend,0.09
@@ -16871,6 +16874,7 @@ LRCX,2025-12-03,dividend,0.26
 LRCX,2026-03-04,dividend,0.26
 LRCX,2026-06-17,dividend,0.26
 LRCX,2026-09-23,dividend,0.33
+LRCX,2026-12-02,dividend,0.33
 LULU,2011-07-12,split,2
 LUV,2005-03-01,dividend,0.005
 LUV,2005-06-07,dividend,0.005
@@ -20252,6 +20256,7 @@ NVDA,2025-12-04,dividend,0.01
 NVDA,2026-03-11,dividend,0.01
 NVDA,2026-06-04,dividend,0.25
 NVDA,2026-09-10,dividend,0.25
+NVDA,2026-12-02,dividend,0.25
 NWS,2015-09-14,dividend,0.1
 NWS,2016-03-07,dividend,0.1
 NWS,2016-09-12,dividend,0.1
@@ -20640,6 +20645,7 @@ ODFL,2025-12-03,dividend,0.28
 ODFL,2026-03-04,dividend,0.29
 ODFL,2026-06-03,dividend,0.29
 ODFL,2026-09-02,dividend,0.29
+ODFL,2026-12-02,dividend,0.29
 OKE,2005-01-27,dividend,0.1094
 OKE,2005-04-28,dividend,0.1226
 OKE,2005-07-27,dividend,0.1226
@@ -21601,6 +21607,7 @@ PFG,2025-12-03,dividend,0.79
 PFG,2026-03-11,dividend,0.8
 PFG,2026-06-01,dividend,0.82
 PFG,2026-09-03,dividend,0.84
+PFG,2026-12-02,dividend,0.85
 PG,2005-01-19,dividend,0.25
 PG,2005-04-20,dividend,0.28
 PG,2005-07-20,dividend,0.28
@@ -24569,6 +24576,7 @@ SLB,2025-12-03,dividend,0.285
 SLB,2026-02-11,dividend,0.295
 SLB,2026-06-03,dividend,0.295
 SLB,2026-09-02,dividend,0.295
+SLB,2026-12-02,dividend,0.295
 SMCI,2024-10-01,split,10
 SNA,2005-02-15,dividend,0.25
 SNA,2005-05-18,dividend,0.25
