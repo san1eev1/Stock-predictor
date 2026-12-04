@@ -5430,6 +5430,7 @@ CI,2025-12-04,dividend,1.51
 CI,2026-03-05,dividend,1.56
 CI,2026-06-04,dividend,1.56
 CI,2026-09-08,dividend,1.56
+CI,2026-12-03,dividend,1.56
 CIEN,2006-09-25,split,0.1429
 CINF,2005-03-22,dividend,0.2905
 CINF,2005-04-04,split,1.05
@@ -12827,6 +12828,7 @@ HD,2025-12-04,dividend,2.3
 HD,2026-03-12,dividend,2.33
 HD,2026-06-04,dividend,2.33
 HD,2026-09-03,dividend,2.33
+HD,2026-12-03,dividend,2.33
 HIG,2005-02-25,dividend,0.29
 HIG,2005-05-27,dividend,0.29
 HIG,2005-08-30,dividend,0.29
@@ -14652,6 +14654,7 @@ J,2025-12-02,dividend,0.32
 J,2026-02-20,dividend,0.36
 J,2026-05-22,dividend,0.36
 J,2026-08-21,dividend,0.36
+J,2026-12-03,dividend,0.36
 JBHT,2005-01-27,dividend,0.06
 JBHT,2005-04-28,dividend,0.06
 JBHT,2005-05-24,split,2
@@ -16469,6 +16472,7 @@ LIN,2025-12-03,dividend,1.5
 LIN,2026-03-11,dividend,1.6
 LIN,2026-06-04,dividend,1.6
 LIN,2026-09-03,dividend,1.6
+LIN,2026-12-03,dividend,1.6
 LLY,2005-02-11,dividend,0.38
 LLY,2005-05-11,dividend,0.38
 LLY,2005-08-11,dividend,0.38
@@ -22941,6 +22945,7 @@ QCOM,2025-12-04,dividend,0.89
 QCOM,2026-03-05,dividend,0.89
 QCOM,2026-06-04,dividend,0.92
 QCOM,2026-09-03,dividend,0.92
+QCOM,2026-12-03,dividend,0.92
 RCL,2005-02-25,dividend,0.13
 RCL,2005-06-08,dividend,0.13
 RCL,2005-09-22,dividend,0.15
