@@ -1,0 +1,26 @@
+{
+ "intraday": {
+  "label": "until 12:30",
+  "days": 40,
+  "ic": 0.0388220169015725,
+  "avg_day_pnl": -202.8056086674983,
+  "win_days": 0.3,
+  "return_pct": -0.08112224346699931,
+  "direction_accuracy": 0.5570291777188329,
+  "random_baseline": 0.5011326534935002,
+  "trade_win_rate": 0.4005305039787798
+ },
+ "intraday_close": {
+  "label": "until the close (15:15 square-off)",
+  "days": 50,
+  "ic": 0.05367257753679098,
+  "avg_day_pnl": -190.72538647999815,
+  "win_days": 0.32,
+  "return_pct": -0.0953626932399991,
+  "direction_accuracy": 0.5857740585774058,
+  "random_baseline": 0.5000064940114647,
+  "trade_win_rate": 0.4205020920502092
+ },
+ "period": "2026-06-12 to 2026-12-04",
+ "updated": "2026-12-05T00:37:49"
+}
