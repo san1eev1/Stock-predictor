@@ -409,6 +409,7 @@ ADI,2025-12-08,dividend,0.99
 ADI,2026-03-03,dividend,1.1
 ADI,2026-06-02,dividend,1.1
 ADI,2026-09-01,dividend,1.1
+ADI,2026-12-07,dividend,1.1
 ADM,2005-02-15,dividend,0.085
 ADM,2005-05-17,dividend,0.085
 ADM,2005-08-17,dividend,0.085
@@ -1065,6 +1066,7 @@ AIZ,2025-12-01,dividend,0.88
 AIZ,2026-02-17,dividend,0.88
 AIZ,2026-06-08,dividend,0.88
 AIZ,2026-08-31,dividend,0.88
+AIZ,2026-12-07,dividend,0.96
 AJG,2005-03-29,dividend,0.28
 AJG,2005-06-28,dividend,0.28
 AJG,2005-09-28,dividend,0.28
@@ -1152,6 +1154,7 @@ AJG,2025-12-05,dividend,0.65
 AJG,2026-03-06,dividend,0.7
 AJG,2026-06-05,dividend,0.7
 AJG,2026-09-08,dividend,0.7
+AJG,2026-12-07,dividend,0.7
 ALB,2005-03-11,dividend,0.075
 ALB,2005-06-13,dividend,0.075
 ALB,2005-09-13,dividend,0.08
@@ -3573,6 +3576,7 @@ BF.B,2025-12-05,dividend,0.231
 BF.B,2026-03-09,dividend,0.231
 BF.B,2026-06-10,dividend,0.231
 BF.B,2026-09-03,dividend,0.231
+BF.B,2026-12-07,dividend,0.236
 BG,2005-02-10,dividend,0.13
 BG,2005-05-13,dividend,0.13
 BG,2005-08-11,dividend,0.15
@@ -12016,6 +12020,7 @@ GOOG,2025-12-08,dividend,0.21
 GOOG,2026-03-09,dividend,0.21
 GOOG,2026-06-08,dividend,0.22
 GOOG,2026-09-04,dividend,0.22
+GOOG,2026-12-07,dividend,0.22
 GOOGL,2014-04-03,split,1.998
 GOOGL,2022-07-18,split,20
 GOOGL,2024-06-10,dividend,0.2
@@ -12028,6 +12033,7 @@ GOOGL,2025-12-08,dividend,0.21
 GOOGL,2026-03-09,dividend,0.21
 GOOGL,2026-06-08,dividend,0.22
 GOOGL,2026-09-04,dividend,0.22
+GOOGL,2026-12-07,dividend,0.22
 GPC,2005-03-09,dividend,0.313
 GPC,2005-06-08,dividend,0.313
 GPC,2005-09-07,dividend,0.313
@@ -23297,6 +23303,9 @@ RJF,2026-01-02,dividend,0.54
 RJF,2026-04-01,dividend,0.54
 RJF,2026-07-01,dividend,0.54
 RJF,2026-10-01,dividend,0.54
+RKT,2021-03-08,dividend,1.11
+RKT,2022-03-07,dividend,1.01
+RKT,2025-03-20,dividend,0.8
 RL,2005-03-30,dividend,0.05
 RL,2005-06-29,dividend,0.05
 RL,2005-09-28,dividend,0.05
@@ -24602,6 +24611,7 @@ SLB,2026-06-03,dividend,0.295
 SLB,2026-09-02,dividend,0.295
 SLB,2026-12-02,dividend,0.295
 SMCI,2024-10-01,split,10
+SN,2023-11-30,dividend,1.08
 SNA,2005-02-15,dividend,0.25
 SNA,2005-05-18,dividend,0.25
 SNA,2005-08-17,dividend,0.25
@@ -27568,6 +27578,7 @@ UNH,2025-12-08,dividend,2.21
 UNH,2026-03-09,dividend,2.21
 UNH,2026-06-15,dividend,2.32
 UNH,2026-09-14,dividend,2.32
+UNH,2026-12-07,dividend,2.32
 UNP,2005-03-07,dividend,0.075
 UNP,2005-06-06,dividend,0.075
 UNP,2005-09-12,dividend,0.075

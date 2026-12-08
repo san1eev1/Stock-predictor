@@ -13,7 +13,7 @@ ADP,Automatic Data Processing,Industrials,8670,1,1
 ADSK,Autodesk,Information Technology,769397,1,1
 AEE,Ameren,Utilities,1002910,1,1
 AEP,American Electric Power,Utilities,4904,1,1
-AES,AES Corporation,Utilities,874761,1,1
+AES,AES Corporation,Utilities,874761,0,0
 AFL,Aflac,Financials,4977,1,1
 AIG,American International Group,Financials,5272,1,1
 AIZ,Assurant,Financials,1267238,1,1
@@ -389,6 +389,7 @@ REG,Regency Centers,Real Estate,910606,1,1
 REGN,Regeneron Pharmaceuticals,Health Care,872589,1,1
 RF,Regions Financial Corporation,Financials,1281761,1,1
 RJF,Raymond James Financial,Financials,720005,1,1
+RKT,Rocket Companies,Financials,1805284,1,1
 RL,Ralph Lauren Corporation,Consumer Discretionary,1037038,1,1
 RMD,ResMed,Health Care,943819,1,1
 ROK,Rockwell Automation,Industrials,1024478,1,1
@@ -406,6 +407,7 @@ SJM,J.M. Smucker Company (The),Consumer Staples,91419,1,1
 SKYD,Skydance,Communication Services,2041610,1,1
 SLB,Schlumberger,Energy,87347,1,1
 SMCI,Supermicro,Information Technology,1375365,1,1
+SN,SharkNinja,Consumer Discretionary,1957132,1,1
 SNA,Snap-on,Industrials,91440,1,1
 SNDK,Sandisk,Information Technology,2023554,1,1
 SNPS,Synopsys,Information Technology,883241,1,1
@@ -428,7 +430,7 @@ SYY,Sysco,Consumer Staples,96021,1,1
 T,AT&T,Communication Services,732717,1,1
 TDG,TransDigm Group,Industrials,1260221,1,1
 TDY,Teledyne Technologies,Information Technology,1094285,1,1
-TECH,Bio-Techne,Health Care,842023,1,1
+TECH,Bio-Techne,Health Care,842023,0,0
 TEL,TE Connectivity,Information Technology,1385157,1,1
 TER,Teradyne,Information Technology,97210,1,1
 TFC,Truist Financial,Financials,92230,1,1
