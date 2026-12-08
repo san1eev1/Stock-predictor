@@ -1,16 +1,18 @@
 symbol,company,segment,start,end,listing_date,price_low,price_high,issue_price
-AIRPRO,Airpro Technology India Limited,sme,2026-11-27,2026-12-01,2026-12-04,99.0,99.0,99.0
-FOODLINK,Foodlink F&B Holdings (India) Limited,mainboard,2026-11-26,2026-11-30,2026-12-03,181.0,191.0,191.0
+AJPACK,A J Packaging Limited,sme,2026-12-01,2026-12-03,2026-12-08,175.0,180.0,180.0
+MATANGI,Matangi Rubber Limited,mainboard,2026-12-01,2026-12-03,2026-12-08,163.0,172.0,172.0
+AIRPRO,Airpro Technology India Limited,sme,2026-11-27,2026-12-01,2026-12-04,99.0,99.0,142.0
+FOODLINK,Foodlink F&B Holdings (India) Limited,mainboard,2026-11-26,2026-11-30,2026-12-03,181.0,191.0,136.0
 LTFL29,L&T Finance Limited,debt,2019-03-06,2019-03-07,2026-12-03,1000.0,1000.0,
-905ISF28,IIFL Samasta Finance Limited,debt,2023-12-04,2023-12-15,2026-12-02,1000.0,1000.0,
-SHREESIDHI,Shree Siddhivinayak Greentech Industries Limited,sme,2026-11-25,2026-11-27,2026-12-02,130.0,142.0,142.0
+SHREESIDHI,Shree Siddhivinayak Greentech Industries Limited,sme,2026-11-25,2026-11-27,2026-12-02,130.0,142.0,245.0
 INFINIUM,Infinium Pharmachem Limited,sme,2023-03-31,2023-04-05,2026-12-02,135.0,135.0,135.0
+905ISF28,IIFL Samasta Finance Limited,debt,2023-12-04,2023-12-15,2026-12-02,1000.0,1000.0,
 PFC2026,Power Finance Corporation Limited,debt,2026-01-16,2026-01-30,2026-12-01,1000.0,1000.0,
 876TACA36,Tata Capital Limited,debt,2025-10-06,2025-10-08,2026-12-01,310.0,326.0,
 SPECTSTM,Spectrum Talent Management Limited,sme,2023-06-09,2023-06-14,2026-12-01,169.0,173.0,173.0
-MAHACOAL,Mahanadi Coalfields Limited,mainboard,2026-11-19,2026-11-23,2026-11-27,129.0,136.0,136.0
-WATRANA,Watrana Rentals Limited,sme,2026-11-19,2026-11-23,2026-11-27,232.0,245.0,245.0
-CRYSTALCP,Crystal Crop Protection Limited,mainboard,2026-11-18,2026-11-20,2026-11-26,259.0,272.0,272.0
+MAHACOAL,Mahanadi Coalfields Limited,mainboard,2026-11-19,2026-11-23,2026-11-27,129.0,136.0,272.0
+WATRANA,Watrana Rentals Limited,sme,2026-11-19,2026-11-23,2026-11-27,232.0,245.0,94.0
+CRYSTALCP,Crystal Crop Protection Limited,mainboard,2026-11-18,2026-11-20,2026-11-26,259.0,272.0,120.0
 OLIL,Oneclick Logistics India Limited,sme,2023-09-27,2023-10-03,2026-11-26,99.0,99.0,99.0
 11MGEL29,Mangalam Global Enterprise Limited,sme,2019-11-15,2019-11-20,2026-11-23,51.0,51.0,41.0
 840TCHFL31,Tata Capital Housing Finance Limited,debt,2020-01-07,2020-01-08,2026-11-18,1000.0,1000.0,
@@ -56,10 +58,10 @@ MOFS29,Motilal Oswal Financial Services Limited,debt,2024-04-23,2024-05-03,2026-
 SRIT,Srit India Limited,mainboard,2026-09-28,2026-09-30,2026-10-06,123.0,130.0,130.0
 SHAHINVEST,Shah Investor's Home Limited,mainboard,2026-09-28,2026-09-30,2026-10-06,159.0,167.0,167.0
 ORIENTCABL,Orient Cables (India) Limited,mainboard,2026-09-25,2026-09-29,2026-10-05,258.0,272.0,272.0
-RUNWALENTR,Runwal Enterprises Limited,mainboard,2026-09-25,2026-09-29,2026-10-05,290.0,302.0,305.0
+GERMAN,German Green Steel and Power Limited,mainboard,2026-09-25,2026-09-29,2026-10-05,132.0,139.0,139.0
 BMISL,Bench Mark Infotech Services Limited,sme,2026-09-25,2026-09-29,2026-10-05,104.0,110.0,110.0
 HIMALAYAN,Himalayan Solar Limited,sme,2026-09-25,2026-09-29,2026-10-05,98.0,103.0,103.0
-GERMAN,German Green Steel and Power Limited,mainboard,2026-09-25,2026-09-29,2026-10-05,132.0,139.0,139.0
+RUNWALENTR,Runwal Enterprises Limited,mainboard,2026-09-25,2026-09-29,2026-10-05,290.0,302.0,305.0
 ACEVECTOR,AceVector Limited,mainboard,2026-09-25,2026-09-29,2026-10-05,30.0,32.0,32.0
 AONESTEELS,A-One Steels India Limited,mainboard,2026-09-24,2026-09-28,2026-10-01,385.0,405.0,405.0
 MONEYVIEW,Moneyview Limited,mainboard,2026-09-24,2026-09-28,2026-10-01,32.0,34.0,34.0
@@ -133,8 +135,8 @@ OPTIMYSTIX,Optimystix Entertainment India Limited,sme,2026-08-07,2026-08-11,2026
 LEAP,Leap India Limited,mainboard,2026-08-07,2026-08-11,2026-08-14,151.0,159.0,159.0
 TECHNOCRAF,Technocraft Ventures Limited,mainboard,2026-08-07,2026-08-11,2026-08-14,200.0,212.0,212.0
 SWARAJ,Swaraj Suiting Limited,sme,2022-03-15,2022-03-17,2026-08-13,56.0,56.0,360.0
-ARDEE,Ardee Industries Limited,mainboard,2026-08-05,2026-08-07,2026-08-12,50.0,53.0,53.0
 ANNAPURNA,Annapurna Swadisht Limited,sme,2022-09-15,2022-09-19,2026-08-12,68.0,70.0,157.0
+ARDEE,Ardee Industries Limited,mainboard,2026-08-05,2026-08-07,2026-08-12,50.0,53.0,53.0
 ANAWIL,Anawil Wire and Engineering Limited,sme,2026-08-03,2026-08-05,2026-08-10,257.0,270.0,270.0
 JNPR,Juniper Green Energy Limited,mainboard,2026-07-30,2026-08-03,2026-08-06,214.0,225.0,225.0
 MVELECTRO,MV Electrosystems Limited,mainboard,2026-07-30,2026-08-03,2026-08-06,400.0,425.0,425.0
@@ -143,8 +145,8 @@ MANIPALHOS,Manipal Health Enterprises Limited,mainboard,2026-07-29,2026-07-31,20
 PROPSHOP,Propshop Events and Exhibitions Limited,sme,2026-07-27,2026-07-29,2026-08-03,65.0,69.0,69.0
 CUBEINVIT,Cube Highways Trust,invit,2026-07-22,2026-07-24,2026-07-31,151.0,152.0,156.0
 INDOMIM,INDO-MIM Limited,mainboard,2026-07-23,2026-07-27,2026-07-30,461.0,485.0,485.0
-LCL,Lohia Corp Limited,mainboard,2026-07-23,2026-07-27,2026-07-30,404.0,425.0,425.0
 XTRANET,Xtranet Technologies Limited,mainboard,2026-07-23,2026-07-27,2026-07-30,120.0,127.0,127.0
+LCL,Lohia Corp Limited,mainboard,2026-07-23,2026-07-27,2026-07-30,404.0,425.0,425.0
 METALIC,Metalic Technoforge Limited,sme,2026-07-21,2026-07-23,2026-07-28,72.0,77.0,77.0
 915ICFL28A,IndoStar Capital Finance Limited,debt,2018-05-09,2018-05-11,2026-07-28,570.0,572.0,
 CMLL,Caliber Mining and Logistics Limited,mainboard,2026-07-17,2026-07-21,2026-07-24,402.0,424.0,424.0
@@ -339,18 +341,18 @@ OPTIVALUE,Optivalue Tek Consulting Limited,sme,2025-09-02,2025-09-04,2025-09-10,
 AMANTA,Amanta Healthcare Limited,mainboard,2025-09-01,2025-09-03,2025-09-09,120.0,126.0,126.0
 SNEHAA,Snehaa Organics Limited,sme,2025-08-29,2025-09-02,2025-09-05,115.0,122.0,122.0
 CURRENT,Current Infraprojects Limited,sme,2025-08-26,2025-08-29,2025-09-03,76.0,80.0,80.0
-AHCL,Anlon Healthcare Limited,mainboard,2025-08-26,2025-08-29,2025-09-03,86.0,91.0,91.0
-VIKRAN,Vikran Engineering Limited,mainboard,2025-08-26,2025-08-29,2025-09-03,92.0,97.0,97.0
 SATTVAENGG,Sattva Engineering Construction Limited,sme,2025-08-26,2025-08-29,2025-09-03,70.0,75.0,75.0
-ANONDITA,Anondita Medicare Limited,sme,2025-08-22,2025-08-26,2025-09-01,137.0,145.0,145.0
-SHIVASHRIT,Shivashrit Foods Limited,sme,2025-08-22,2025-08-26,2025-09-01,135.0,142.0,142.0
+VIKRAN,Vikran Engineering Limited,mainboard,2025-08-26,2025-08-29,2025-09-03,92.0,97.0,97.0
+AHCL,Anlon Healthcare Limited,mainboard,2025-08-26,2025-08-29,2025-09-03,86.0,91.0,91.0
 CLASSICEIL,Classic Electrodes (India) Limited,sme,2025-08-22,2025-08-26,2025-09-01,82.0,87.0,87.0
+SHIVASHRIT,Shivashrit Foods Limited,sme,2025-08-22,2025-08-26,2025-09-01,135.0,142.0,142.0
+ANONDITA,Anondita Medicare Limited,sme,2025-08-22,2025-08-26,2025-09-01,137.0,145.0,145.0
 ARCIIL,ARC Insulation & Insulators Limited,sme,2025-08-21,2025-08-25,2025-08-29,119.0,125.0,125.0
 MEIL,Mangal Electrical Industries Limited,mainboard,2025-08-20,2025-08-22,2025-08-28,533.0,561.0,561.0
+GEMAROMA,Gem Aromatics Limited,mainboard,2025-08-19,2025-08-21,2025-08-26,309.0,325.0,325.0
 VIKRAMSOLR,Vikram Solar Limited,mainboard,2025-08-19,2025-08-21,2025-08-26,315.0,332.0,332.0
 SHREEJISPG,Shreeji Shipping Global Limited,mainboard,2025-08-19,2025-08-21,2025-08-26,240.0,252.0,252.0
 PATELRMART,Patel Retail Limited,mainboard,2025-08-19,2025-08-21,2025-08-26,237.0,255.0,255.0
-GEMAROMA,Gem Aromatics Limited,mainboard,2025-08-19,2025-08-21,2025-08-26,309.0,325.0,325.0
 STUDIOLSD,Studio LSD Limited,sme,2025-08-18,2025-08-20,2025-08-25,51.0,54.0,54.0
 REGAAL,Regaal Resources Limited,mainboard,2025-08-12,2025-08-14,2025-08-20,96.0,102.0,102.0
 MRIL,Mahendra Realtors & Infrastructure Limited,sme,2025-08-12,2025-08-14,2025-08-20,75.0,85.0,85.0
@@ -360,26 +362,26 @@ MEDISTEP,Medistep Healthcare Limited,sme,2025-08-08,2025-08-12,2025-08-18,43.0,4
 AMCL,ANB Metal Cast Limited,sme,2025-08-08,2025-08-12,2025-08-18,148.0,156.0,156.0
 SSFLPP,Spandana Sphoorty Financial Limited,debt,2019-08-05,2019-08-07,2025-08-18,853.0,856.0,115.0
 JSWCEMENT,JSW Cement Limited,mainboard,2025-08-07,2025-08-11,2025-08-14,139.0,147.0,147.0
-ALLTIME,All Time Plastics Limited,mainboard,2025-08-07,2025-08-11,2025-08-14,260.0,275.0,275.0
 CONNPLEX,Connplex Cinemas Limited,sme,2025-08-07,2025-08-11,2025-08-14,168.0,177.0,177.0
 SAWALIYA,Sawaliya Food Products Limited,sme,2025-08-07,2025-08-11,2025-08-14,114.0,120.0,120.0
+ALLTIME,All Time Plastics Limited,mainboard,2025-08-07,2025-08-11,2025-08-14,260.0,275.0,275.0
 HILINFRA,Highway Infrastructure Limited,mainboard,2025-08-05,2025-08-07,2025-08-12,65.0,70.0,70.0
-JYOTIGLOBL,Jyoti Global Plast Limited,sme,2025-08-04,2025-08-06,2025-08-11,62.0,66.0,66.0
-JSLL,Jeena Sikho Lifecare Limited,sme,2022-03-30,2022-04-07,2025-08-11,150.0,150.0,566.0
 PARTH,Parth Electricals & Engineering Limited,sme,2025-08-04,2025-08-06,2025-08-11,160.0,170.0,170.0
+JYOTIGLOBL,Jyoti Global Plast Limited,sme,2025-08-04,2025-08-06,2025-08-11,62.0,66.0,66.0
 BHADORA,Bhadora Industries Limited,sme,2025-08-04,2025-08-06,2025-08-11,97.0,103.0,103.0
 AARADHYA,Aaradhya Disposal Industries Limited,sme,2025-08-04,2025-08-06,2025-08-11,110.0,116.0,116.0
+JSLL,Jeena Sikho Lifecare Limited,sme,2022-03-30,2022-04-07,2025-08-11,150.0,150.0,566.0
 FLYSBS,FlySBS Aviation Limited,sme,2025-08-01,2025-08-05,2025-08-08,210.0,225.0,225.0
 CUDML,Cash Ur Drive Marketing Limited,sme,2025-07-31,2025-08-04,2025-08-07,123.0,130.0,130.0
 RNPL,Renol Polychem Limited,sme,2025-07-31,2025-08-04,2025-08-07,100.0,105.0,105.0
-MBEL,M&B Engineering Limited,mainboard,2025-07-30,2025-08-01,2025-08-06,366.0,385.0,385.0
 LOTUSDEV,Sri Lotus Developers and Realty Limited,mainboard,2025-07-30,2025-08-01,2025-08-06,140.0,150.0,150.0
-CPPLUS,Aditya Infotech Limited,mainboard,2025-07-29,2025-07-31,2025-08-05,640.0,675.0,675.0
+MBEL,M&B Engineering Limited,mainboard,2025-07-30,2025-08-01,2025-08-06,366.0,385.0,385.0
 KAYTEX,Kaytex Fabrics Limited,sme,2025-07-29,2025-07-31,2025-08-05,171.0,180.0,180.0
+CPPLUS,Aditya Infotech Limited,mainboard,2025-07-29,2025-07-31,2025-08-05,640.0,675.0,675.0
 LAXMIINDIA,Laxmi India Finance Limited,mainboard,2025-07-29,2025-07-31,2025-08-05,150.0,158.0,158.0
-SHANTIGOLD,Shanti Gold International Limited,mainboard,2025-07-25,2025-07-29,2025-08-01,189.0,199.0,199.0
 EUROBOND,Euro Panel Products Limited,sme,2021-12-14,2021-12-16,2025-08-01,70.0,70.0,195.0
 SELLOWRAP,Sellowrap Industries Limited,sme,2025-07-25,2025-07-29,2025-08-01,79.0,83.0,83.0
+SHANTIGOLD,Shanti Gold International Limited,mainboard,2025-07-25,2025-07-29,2025-08-01,189.0,199.0,199.0
 BRIGHOTEL,Brigade Hotel Ventures Limited,mainboard,2025-07-24,2025-07-28,2025-07-31,85.0,90.0,90.0
 TSC,TSC India Limited,sme,2025-07-23,2025-07-25,2025-07-30,68.0,70.0,70.0
 EBGNG,GNG Electronics Limited,mainboard,2025-07-23,2025-07-25,2025-07-30,225.0,237.0,237.0
@@ -408,8 +410,8 @@ KALPATARU,Kalpataru Limited,mainboard,2025-06-24,2025-06-26,2025-07-01,387.0,414
 ELLEN,Ellenbarrie Industrial Gases Limited,mainboard,2025-06-24,2025-06-26,2025-07-01,380.0,400.0,400.0
 GLOBECIVIL,Globe Civil Projects Limited,mainboard,2025-06-24,2025-06-26,2025-07-01,67.0,71.0,71.0
 SHKSIL,Shri Hare-Krishna Sponge Iron Limited,sme,2025-06-24,2025-06-26,2025-07-01,56.0,59.0,59.0
-SAFEENTP,Safe Enterprises Retail Fixtures Limited,sme,2025-06-20,2025-06-24,2025-06-27,131.0,138.0,138.0
 AAKAAR,Aakaar Medical Technologies Limited,sme,2025-06-20,2025-06-24,2025-06-27,68.0,72.0,72.0
+SAFEENTP,Safe Enterprises Retail Fixtures Limited,sme,2025-06-20,2025-06-24,2025-06-27,131.0,138.0,138.0
 MAYASHEEL,Mayasheel Ventures Limited,sme,2025-06-20,2025-06-24,2025-06-27,44.0,47.0,47.0
 ARISINFRA,Arisinfra Solutions Limited,mainboard,2025-06-18,2025-06-20,2025-06-25,210.0,222.0,222.0
 INFLUX,Influx Healthtech Limited,sme,2025-06-18,2025-06-20,2025-06-25,91.0,96.0,96.0
@@ -421,9 +423,9 @@ MONOLITH,Monolithisch India Limited,sme,2025-06-12,2025-06-16,2025-06-19,135.0,1
 JAINIK,Jainik Power Cables Limited,sme,2025-06-10,2025-06-12,2025-06-17,100.0,110.0,110.0
 SACHEEROME,Sacheerome Limited,sme,2025-06-09,2025-06-11,2025-06-16,96.0,102.0,102.0
 GANGABATH,Ganga Bath Fittings Limited,sme,2025-06-04,2025-06-06,2025-06-11,46.0,49.0,49.0
-NRVANDANA,N R Vandana Tex Industries Limited,sme,2025-05-28,2025-05-30,2025-06-04,42.0,45.0,45.0
 SCODATUBES,Scoda Tubes Limited,mainboard,2025-05-28,2025-05-30,2025-06-04,130.0,140.0,140.0
 NEPTUNE,Neptune Petrochemicals Limited,sme,2025-05-28,2025-05-30,2025-06-04,115.0,122.0,122.0
+NRVANDANA,N R Vandana Tex Industries Limited,sme,2025-05-28,2025-05-30,2025-06-04,42.0,45.0,45.0
 PROSTARM,Prostarm Info Systems Limited,mainboard,2025-05-27,2025-05-29,2025-06-03,95.0,105.0,105.0
 BLUEWATER,Blue Water Logistics Limited,sme,2025-05-27,2025-05-29,2025-06-03,132.0,135.0,135.0
 NIKITA,Nikita Papers Limited,sme,2025-05-27,2025-05-29,2025-06-03,95.0,104.0,104.0
@@ -442,23 +444,23 @@ NPST,Network People Services Technologies Limited,sme,2021-07-28,2021-08-02,2025
 UGROD6,UGRO Capital Limited,debt,2025-04-03,2025-04-17,2025-04-28,1000.0,1000.0,1000.0
 UGROD4,UGRO Capital Limited,debt,2024-02-08,2024-02-21,2025-04-28,1000.0,1000.0,1000.0
 UGROD5,UGRO Capital Limited,debt,2024-10-10,2024-10-18,2025-04-28,1000.0,1000.0,1000.0
-ATCENERGY,ATC Energies System Limited,sme,2025-03-25,2025-03-27,2025-04-02,112.0,118.0,118.0
 SHRIAHIMSA,Shri Ahimsa Naturals Limited,sme,2025-03-25,2025-03-27,2025-04-02,113.0,119.0,119.0
-ACTIVEINFR,Active Infrastructures Limited,sme,2025-03-21,2025-03-25,2025-03-28,178.0,181.0,181.0
+ATCENERGY,ATC Energies System Limited,sme,2025-03-25,2025-03-27,2025-04-02,112.0,118.0,118.0
 SPECTRUM,Spectrum Electrical Industries Limited,sme,2018-09-17,2018-09-21,2025-03-28,65.0,65.0,1833.0
+ACTIVEINFR,Active Infrastructures Limited,sme,2025-03-21,2025-03-25,2025-03-28,178.0,181.0,181.0
 RAPIDFLEET,Rapid Fleet Management Services Limited,sme,2025-03-21,2025-03-25,2025-03-28,183.0,192.0,192.0
 GCHOTELS,Grand Continent Hotels Limited,sme,2025-03-20,2025-03-24,2025-03-27,107.0,113.0,113.0
 DIVINEHIRA,Divine Hira Jewellers Limited,sme,2025-03-17,2025-03-19,2025-03-24,90.0,90.0,90.0
 MANAV-RE,Manav infra projects Limited,sme,2017-09-04,2017-09-08,2025-03-12,30.0,30.0,11.0
 BALAJIPHOS,Balaji Phosphates Limited,sme,2025-02-28,2025-03-04,2025-03-07,66.0,70.0,70.0
 HPTL,HP Telecom India Limited,sme,2025-02-20,2025-02-24,2025-02-28,108.0,108.0,108.0
-QPOWER,Quality Power Electrical Equipments Limited,mainboard,2025-02-14,2025-02-18,2025-02-24,401.0,425.0,425.0
 ROYALARC,Royal Arc Electrodes Limited,sme,2025-02-14,2025-02-18,2025-02-24,114.0,120.0,120.0
 TEJASCARGO,Tejas Cargo India Limited,sme,2025-02-14,2025-02-18,2025-02-24,160.0,168.0,168.0
+QPOWER,Quality Power Electrical Equipments Limited,mainboard,2025-02-14,2025-02-18,2025-02-24,401.0,425.0,425.0
+HEXT,Hexaware Technologies Limited,mainboard,2025-02-12,2025-02-14,2025-02-19,674.0,708.0,708.0
 VOLERCAR,Voler Car Limited,sme,2025-02-12,2025-02-14,2025-02-19,85.0,90.0,90.0
 MAXVOLT,Maxvolt Energy Industries Limited,sme,2025-02-12,2025-02-14,2025-02-19,171.0,180.0,180.0
 PSRAJ,P S Raj Steels Limited,sme,2025-02-12,2025-02-14,2025-02-19,132.0,140.0,140.0
-HEXT,Hexaware Technologies Limited,mainboard,2025-02-12,2025-02-14,2025-02-19,674.0,708.0,708.0
 AJAXENGG,Ajax Engineering Limited,mainboard,2025-02-10,2025-02-12,2025-02-17,599.0,629.0,629.0
 CHANDAN,Chandan Healthcare Limited,sme,2025-02-10,2025-02-12,2025-02-17,151.0,159.0,159.0
 ELGNZ,Eleganz Interiors Limited,sme,2025-02-07,2025-02-11,2025-02-14,123.0,130.0,130.0
@@ -467,8 +469,8 @@ KEN,Ken Enterprises Limited,sme,2025-02-05,2025-02-07,2025-02-12,94.0,94.0,94.0
 CHAMUNDA,Chamunda Electrical Limited,sme,2025-02-04,2025-02-06,2025-02-11,47.0,50.0,50.0
 PROTEAN,Protean eGov Technologies Limited,mainboard,2023-11-06,2023-11-08,2025-02-06,752.0,792.0,1381.0
 AGARWALEYE,Dr. Agarwal's Health Care Limited,mainboard,2025-01-29,2025-01-31,2025-02-04,382.0,402.0,402.0
-REXPRO,Rexpro Enterprises Limited,sme,2025-01-22,2025-01-24,2025-01-29,145.0,145.0,145.0
 DENTA,Denta Water and Infra Solutions Limited,mainboard,2025-01-22,2025-01-24,2025-01-29,279.0,294.0,294.0
+REXPRO,Rexpro Enterprises Limited,sme,2025-01-22,2025-01-24,2025-01-29,145.0,145.0,145.0
 EMAIN,EMA Partners India Limited,sme,2025-01-17,2025-01-21,2025-01-24,117.0,124.0,124.0
 STALLION,Stallion India Fluorochemicals Limited,mainboard,2025-01-16,2025-01-20,2025-01-23,85.0,90.0,90.0
 KKJEWELS,Kabra Jewels Limited,sme,2025-01-15,2025-01-17,2025-01-22,121.0,128.0,128.0
@@ -485,20 +487,20 @@ UNIMECH,Unimech Aerospace and Manufacturing Limited,mainboard,2024-12-23,2024-12
 VENTIVE,Ventive Hospitality Limited,mainboard,2024-12-20,2024-12-24,2024-12-30,610.0,643.0,643.0
 CARRARO,Carraro India Limited,mainboard,2024-12-20,2024-12-24,2024-12-30,668.0,704.0,704.0
 SENORES,Senores Pharmaceuticals Limited,mainboard,2024-12-20,2024-12-24,2024-12-30,372.0,391.0,391.0
-MAMATA,Mamata Machinery Limited,mainboard,2024-12-19,2024-12-23,2024-12-27,230.0,243.0,243.0
-DAMCAPITAL,DAM Capital Advisors Limited,mainboard,2024-12-19,2024-12-23,2024-12-27,269.0,283.0,283.0
-CEWATER,Concord Enviro Systems Limited,mainboard,2024-12-19,2024-12-23,2024-12-27,665.0,701.0,701.0
-TRANSRAILL,Transrail Lighting Limited,mainboard,2024-12-19,2024-12-23,2024-12-27,410.0,432.0,432.0
-SANATHAN,Sanathan Textiles Limited,mainboard,2024-12-19,2024-12-23,2024-12-27,305.0,321.0,321.0
 NMSTEEL,NewMalayalam Steel Limited,sme,2024-12-19,2024-12-23,2024-12-27,85.0,90.0,90.0
+SANATHAN,Sanathan Textiles Limited,mainboard,2024-12-19,2024-12-23,2024-12-27,305.0,321.0,321.0
+MAMATA,Mamata Machinery Limited,mainboard,2024-12-19,2024-12-23,2024-12-27,230.0,243.0,243.0
+CEWATER,Concord Enviro Systems Limited,mainboard,2024-12-19,2024-12-23,2024-12-27,665.0,701.0,701.0
+DAMCAPITAL,DAM Capital Advisors Limited,mainboard,2024-12-19,2024-12-23,2024-12-27,269.0,283.0,283.0
+TRANSRAILL,Transrail Lighting Limited,mainboard,2024-12-19,2024-12-23,2024-12-27,410.0,432.0,432.0
 IDENTICAL,Identical Brains Studios Limited,sme,2024-12-18,2024-12-20,2024-12-26,51.0,54.0,54.0
 IGIL,International Gemmological Institute (India) Limited,mainboard,2024-12-13,2024-12-17,2024-12-20,397.0,417.0,417.0
 IKS,Inventurus Knowledge Solutions Limited,mainboard,2024-12-12,2024-12-16,2024-12-19,1265.0,1329.0,1329.0
-SAILIFE,Sai Life Sciences Limited,mainboard,2024-12-11,2024-12-13,2024-12-18,522.0,549.0,549.0
-MOBIKWIK,One MobiKwik Systems Limited,mainboard,2024-12-11,2024-12-13,2024-12-18,265.0,279.0,279.0
-VMM,Vishal Mega Mart Limited,mainboard,2024-12-11,2024-12-13,2024-12-18,74.0,78.0,78.0
-SFML,Supreme Facility Management Limited,sme,2024-12-11,2024-12-13,2024-12-18,72.0,76.0,76.0
 PURPLEUTED,Purple United Sales Limited,sme,2024-12-11,2024-12-13,2024-12-18,121.0,126.0,126.0
+VMM,Vishal Mega Mart Limited,mainboard,2024-12-11,2024-12-13,2024-12-18,74.0,78.0,78.0
+MOBIKWIK,One MobiKwik Systems Limited,mainboard,2024-12-11,2024-12-13,2024-12-18,265.0,279.0,279.0
+SFML,Supreme Facility Management Limited,sme,2024-12-11,2024-12-13,2024-12-18,72.0,76.0,76.0
+SAILIFE,Sai Life Sciences Limited,mainboard,2024-12-11,2024-12-13,2024-12-18,522.0,549.0,549.0
 INNOVANA,Innovana Thinklabs Limited,sme,2017-11-29,2017-12-04,2024-12-17,70.0,70.0,467.0
 DHANLAXMI,Dhanlaxmi Crop Science Limited,sme,2024-12-09,2024-12-11,2024-12-16,52.0,55.0,55.0
 ETML,Emerald Tyre Manufacturers Limited,sme,2024-12-05,2024-12-09,2024-12-12,90.0,95.0,95.0
@@ -507,12 +509,12 @@ GANESHIN,Ganesh Infraworld Limited,sme,2024-11-29,2024-12-03,2024-12-06,78.0,83.
 AGARWALTUF,Agarwal Toughened Glass India Limited,sme,2024-11-28,2024-12-02,2024-12-05,105.0,108.0,108.0
 ABHAPOWER,Abha Power and Steel Limited,sme,2024-11-27,2024-11-29,2024-12-04,75.0,75.0,75.0
 APEXECO,Apex Ecotech Limited,sme,2024-11-27,2024-11-29,2024-12-04,71.0,73.0,73.0
-RAJPUTANA,Rajputana Biodiesel Limited,sme,2024-11-26,2024-11-28,2024-12-03,123.0,130.0,130.0
 C2C,C2C Advanced Systems Limited,sme,2024-11-22,2024-11-26,2024-12-03,214.0,226.0,226.0
-EIEL,Enviro Infra Engineers Limited,mainboard,2024-11-22,2024-11-26,2024-11-29,140.0,148.0,148.0
+RAJPUTANA,Rajputana Biodiesel Limited,sme,2024-11-26,2024-11-28,2024-12-03,123.0,130.0,130.0
 LAMOSAIC,Lamosaic India Limited,sme,2024-11-21,2024-11-26,2024-11-29,200.0,200.0,200.0
-ONYX,ONYX BIOTEC LIMITED,sme,2024-11-13,2024-11-18,2024-11-22,58.0,61.0,61.0
+EIEL,Enviro Infra Engineers Limited,mainboard,2024-11-22,2024-11-26,2024-11-29,140.0,148.0,148.0
 BLACKBUCK,Zinka Logistics Solutions Limited,mainboard,2024-11-13,2024-11-18,2024-11-22,259.0,273.0,273.0
+ONYX,ONYX BIOTEC LIMITED,sme,2024-11-13,2024-11-18,2024-11-22,58.0,61.0,61.0
 NEELAM,Neelam Linens and Garments (India) Limited,sme,2024-11-08,2024-11-12,2024-11-18,20.0,24.0,24.0
 NIVABUPA,Niva Bupa Health Insurance Company Limited,mainboard,2024-11-07,2024-11-11,2024-11-14,70.0,74.0,74.0
 ACMESOLAR,ACME Solar Holdings Limited,mainboard,2024-11-06,2024-11-08,2024-11-13,275.0,289.0,289.0
@@ -520,12 +522,12 @@ SWIGGY,Swiggy Limited,mainboard,2024-11-06,2024-11-08,2024-11-13,371.0,390.0,390
 SAGILITY,Sagility India Limited,mainboard,2024-11-05,2024-11-07,2024-11-12,28.0,30.0,30.0
 USHAFIN,Usha Financial Services Limited,sme,2024-10-24,2024-10-28,2024-10-31,160.0,168.0,168.0
 GODAVARIB,Godavari Biorefineries Limited,mainboard,2024-10-23,2024-10-25,2024-10-30,334.0,352.0,352.0
-UHTL,United Heat Transfer Limited,sme,2024-10-22,2024-10-24,2024-10-29,56.0,59.0,59.0
 DANISH,Danish Power Limited,sme,2024-10-22,2024-10-24,2024-10-29,360.0,380.0,380.0
 OBSCP,OBSC Perfection Limited,sme,2024-10-22,2024-10-24,2024-10-29,95.0,100.0,100.0
+UHTL,United Heat Transfer Limited,sme,2024-10-22,2024-10-24,2024-10-29,56.0,59.0,59.0
 DBEIL,Deepak Builders & Engineers India Limited,mainboard,2024-10-21,2024-10-23,2024-10-28,192.0,203.0,203.0
-WAAREEENER,Waaree Energies Limited,mainboard,2024-10-21,2024-10-23,2024-10-28,1427.0,1503.0,1503.0
 PREMIUM,Premium Plast Limited,sme,2024-10-21,2024-10-23,2024-10-28,46.0,49.0,49.0
+WAAREEENER,Waaree Energies Limited,mainboard,2024-10-21,2024-10-23,2024-10-28,1427.0,1503.0,1503.0
 FRESHARA,Freshara Agro Exports Limited,sme,2024-10-17,2024-10-21,2024-10-24,110.0,116.0,116.0
 LAKSHYA,Lakshya Powertech Limited,sme,2024-10-16,2024-10-18,2024-10-23,171.0,180.0,180.0
 HYUNDAI,Hyundai Motor India Limited,mainboard,2024-10-15,2024-10-17,2024-10-22,1865.0,1960.0,1960.0
@@ -534,39 +536,39 @@ GARUDA,Garuda Construction and Engineering Limited,mainboard,2024-10-08,2024-10-
 PARAMOUNT,Paramount Dye Tec Limited,sme,2024-09-30,2024-10-03,2024-10-08,111.0,117.0,117.0
 HVAX,Hvax Technologies Limited,sme,2024-09-27,2024-10-01,2024-10-07,435.0,458.0,458.0
 SAJHOTELS,Saj Hotels Limited,sme,2024-09-27,2024-10-01,2024-10-07,65.0,65.0,65.0
-DIFFNKG,Diffusion Engineers Limited,mainboard,2024-09-26,2024-09-30,2024-10-04,159.0,168.0,168.0
 DIVYADHAN,Divyadhan Recycling Industries Limited,sme,2024-09-26,2024-09-30,2024-10-04,60.0,64.0,64.0
-SAHASRA,Sahasra Electronic Solutions Limited,sme,2024-09-26,2024-09-30,2024-10-04,269.0,283.0,283.0
+DIFFNKG,Diffusion Engineers Limited,mainboard,2024-09-26,2024-09-30,2024-10-04,159.0,168.0,168.0
 FORGEAUTO,Forge Auto International Limited,sme,2024-09-26,2024-09-30,2024-10-04,102.0,108.0,108.0
-KRN,KRN Heat Exchanger and Refrigeration Limited,mainboard,2024-09-25,2024-09-27,2024-10-03,209.0,220.0,220.0
-UNILEX,Unilex Colours and Chemicals Limited,sme,2024-09-25,2024-09-27,2024-10-03,82.0,87.0,87.0
+SAHASRA,Sahasra Electronic Solutions Limited,sme,2024-09-26,2024-09-30,2024-10-04,269.0,283.0,283.0
 TECHERA,Techera Engineering (India) Limited,sme,2024-09-25,2024-09-27,2024-10-03,75.0,82.0,82.0
+KRN,KRN Heat Exchanger and Refrigeration Limited,mainboard,2024-09-25,2024-09-27,2024-10-03,209.0,220.0,220.0
 THESL,Thinking Hats Entertainment Solutions Limited,sme,2024-09-25,2024-09-27,2024-10-03,42.0,44.0,44.0
+UNILEX,Unilex Colours and Chemicals Limited,sme,2024-09-25,2024-09-27,2024-10-03,82.0,87.0,87.0
+WOL3D,WOL 3D India Limited,sme,2024-09-23,2024-09-25,2024-09-30,142.0,150.0,150.0
 RAPPID,Rappid Valves (India) Limited,sme,2024-09-23,2024-09-25,2024-09-30,210.0,222.0,222.0
 MANBA,Manba Finance Limited,mainboard,2024-09-23,2024-09-25,2024-09-30,114.0,120.0,120.0
-WOL3D,WOL 3D India Limited,sme,2024-09-23,2024-09-25,2024-09-30,142.0,150.0,150.0
-PHOGLOBAL,Phoenix Overseas Limited,sme,2024-09-20,2024-09-24,2024-09-27,61.0,64.0,64.0
-BIKEWO,Bikewo Green Tech Limited,sme,2024-09-20,2024-09-24,2024-09-27,59.0,62.0,62.0
-AVIANSH,Avi Ansh Textile Limited,sme,2024-09-20,2024-09-24,2024-09-27,62.0,62.0,62.0
 SDREAMS,S D Retail Limited,sme,2024-09-20,2024-09-24,2024-09-27,124.0,131.0,131.0
+AVIANSH,Avi Ansh Textile Limited,sme,2024-09-20,2024-09-24,2024-09-27,62.0,62.0,62.0
+BIKEWO,Bikewo Green Tech Limited,sme,2024-09-20,2024-09-24,2024-09-27,59.0,62.0,62.0
+PHOGLOBAL,Phoenix Overseas Limited,sme,2024-09-20,2024-09-24,2024-09-27,61.0,64.0,64.0
 KALANA,Kalana Ispat Limited,sme,2024-09-19,2024-09-23,2024-09-26,66.0,66.0,66.0
 PSFL,Paramount Speciality Forgings Limited,sme,2024-09-17,2024-09-20,2024-09-25,57.0,59.0,59.0
-ENVIRO,Envirotech Systems Limited,sme,2024-09-13,2024-09-19,2024-09-24,53.0,56.0,56.0
-WCIL,Western Carriers (India) Limited,mainboard,2024-09-13,2024-09-19,2024-09-24,163.0,172.0,172.0
-ARKADE,Arkade Developers Limited,mainboard,2024-09-16,2024-09-19,2024-09-24,121.0,128.0,128.0
-DECCANTRAN,Deccan Transcon Leasing Limited,sme,2024-09-13,2024-09-19,2024-09-24,102.0,108.0,108.0
-PELATRO,Pelatro Limited,sme,2024-09-16,2024-09-19,2024-09-24,190.0,200.0,200.0
 OSELDEVICE,Osel Devices Limited,sme,2024-09-16,2024-09-19,2024-09-24,155.0,160.0,160.0
+PELATRO,Pelatro Limited,sme,2024-09-16,2024-09-19,2024-09-24,190.0,200.0,200.0
+WCIL,Western Carriers (India) Limited,mainboard,2024-09-13,2024-09-19,2024-09-24,163.0,172.0,172.0
+ENVIRO,Envirotech Systems Limited,sme,2024-09-13,2024-09-19,2024-09-24,53.0,56.0,56.0
+DECCANTRAN,Deccan Transcon Leasing Limited,sme,2024-09-13,2024-09-19,2024-09-24,102.0,108.0,108.0
+ARKADE,Arkade Developers Limited,mainboard,2024-09-16,2024-09-19,2024-09-24,121.0,128.0,128.0
 EXCELLENT,Excellent Wires and Packaging Limited,sme,2024-09-11,2024-09-13,2024-09-19,90.0,90.0,90.0
 INNOMET,Innomet Advanced Materials Limited,sme,2024-09-11,2024-09-13,2024-09-18,100.0,100.0,100.0
 PNGJL,P N Gadgil Jewellers Limited,mainboard,2024-09-10,2024-09-12,2024-09-17,456.0,480.0,480.0
 SPPPOLY,SPP Polymer Limited,sme,2024-09-10,2024-09-12,2024-09-17,59.0,59.0,59.0
+BAJAJHFL,Bajaj Housing Finance Limited,mainboard,2024-09-09,2024-09-11,2024-09-16,66.0,70.0,70.0
 AUSL,Aditya Ultra Steel Limited,sme,2024-09-09,2024-09-11,2024-09-16,59.0,62.0,62.0
 GAJANAND,Gajanand International Limited,sme,2024-09-09,2024-09-11,2024-09-16,36.0,36.0,36.0
 SHUBHSHREE,Shubhshree Biofuels Energy Limited,sme,2024-09-09,2024-09-11,2024-09-16,113.0,119.0,119.0
-KROSS,Kross Limited,mainboard,2024-09-09,2024-09-11,2024-09-16,228.0,240.0,240.0
 TOLINS,Tolins Tyres Limited,mainboard,2024-09-09,2024-09-11,2024-09-16,215.0,226.0,226.0
-BAJAJHFL,Bajaj Housing Finance Limited,mainboard,2024-09-09,2024-09-11,2024-09-16,66.0,70.0,70.0
+KROSS,Kross Limited,mainboard,2024-09-09,2024-09-11,2024-09-16,228.0,240.0,240.0
 BALAJEE,Shree Tirupati Balajee Agro Trading Company Limited,mainboard,2024-09-05,2024-09-09,2024-09-12,78.0,83.0,83.0
 MYMUDRA,My Mudra Fincorp Limited,sme,2024-09-05,2024-09-09,2024-09-12,104.0,110.0,110.0
 NAMOEWASTE,Namo eWaste Management Limited,sme,2024-09-04,2024-09-06,2024-09-11,80.0,85.0,85.0
@@ -625,12 +627,12 @@ RELIABLE,Reliable Data Services Limited,sme,2017-09-27,2017-10-03,2024-07-10,57.
 BANSALWIRE,Bansal Wire Industries Limited,mainboard,2024-07-03,2024-07-05,2024-07-10,243.0,256.0,256.0
 EMCURE,Emcure Pharmaceuticals Limited,mainboard,2024-07-03,2024-07-05,2024-07-10,960.0,1008.0,1008.0
 NEPHROCARE,Nephro Care India Limited,sme,2024-06-28,2024-07-02,2024-07-05,85.0,90.0,90.0
-DTL,Diensten Tech Limited,sme,2024-06-26,2024-06-28,2024-07-03,95.0,100.0,100.0
 VRAJ,Vraj Iron and Steel Limited,mainboard,2024-06-26,2024-06-28,2024-07-03,195.0,207.0,207.0
+DTL,Diensten Tech Limited,sme,2024-06-26,2024-06-28,2024-07-03,95.0,100.0,100.0
+DPEL,Divine Power Energy Limited,sme,2024-06-25,2024-06-27,2024-07-02,36.0,40.0,40.0
+AKIKO,Akiko Global Services Limited,sme,2024-06-25,2024-06-27,2024-07-02,73.0,77.0,77.0
 PCCL,Petro Carbon and Chemicals Limited,sme,2024-06-25,2024-06-27,2024-07-02,162.0,171.0,171.0
 ABDL,Allied Blenders and Distillers Limited,mainboard,2024-06-25,2024-06-27,2024-07-02,267.0,281.0,281.0
-AKIKO,Akiko Global Services Limited,sme,2024-06-25,2024-06-27,2024-07-02,73.0,77.0,77.0
-DPEL,Divine Power Energy Limited,sme,2024-06-25,2024-06-27,2024-07-02,36.0,40.0,40.0
 MASON,Mason Infratech Limited,sme,2024-06-24,2024-06-26,2024-07-01,62.0,64.0,64.0
 SYLVANPLY,Sylvan Plyboard (India) Limited,sme,2024-06-24,2024-06-26,2024-07-01,55.0,55.0,55.0
 SPCL,Shivalic Power Control Limited,sme,2024-06-24,2024-06-26,2024-07-01,95.0,100.0,100.0
@@ -638,8 +640,8 @@ VISAMAN,Visaman Global Sales Limited,sme,2024-06-24,2024-06-26,2024-07-01,43.0,4
 STANLEY,Stanley Lifestyles Limited,mainboard,2024-06-21,2024-06-25,2024-06-28,351.0,369.0,369.0
 MEDIORG,Medicamen Organics Limited,sme,2024-06-21,2024-06-25,2024-06-28,32.0,34.0,34.0
 WINNY,Winny Immigration and Education Services Limited,sme,2024-06-20,2024-06-24,2024-06-27,140.0,140.0,140.0
-FALCONTECH,Falcon Technoprojects India Limited,sme,2024-06-19,2024-06-21,2024-06-26,92.0,92.0,92.0
 DEEDEV,DEE Development Engineers Limited,mainboard,2024-06-19,2024-06-21,2024-06-26,193.0,203.0,203.0
+FALCONTECH,Falcon Technoprojects India Limited,sme,2024-06-19,2024-06-21,2024-06-26,92.0,92.0,92.0
 DURLAX,Durlax Top Surface Limited,sme,2024-06-19,2024-06-21,2024-06-26,65.0,68.0,68.0
 GPECO,Gp Eco Solutions India Limited,sme,2024-06-14,2024-06-19,2024-06-24,90.0,94.0,94.0
 IXIGO,Le Travenues Technology Limited,mainboard,2024-06-10,2024-06-12,2024-06-18,88.0,93.0,93.0
@@ -662,8 +664,8 @@ MANDEEP,Mandeep Auto Industries Limited,sme,2024-05-13,2024-05-15,2024-05-21,67.
 PRLIND,Premier Roadlines Limited,sme,2024-05-10,2024-05-14,2024-05-17,63.0,67.0,67.0
 EMMIL,Energy-Mission Machineries (India) Limited,sme,2024-05-09,2024-05-13,2024-05-16,131.0,138.0,60.0
 SILKFLEX,Silkflex Polymers (India) Limited,sme,2024-05-07,2024-05-10,2024-05-15,52.0,52.0,52.0
-AADHARHFC,Aadhar Housing Finance Limited,mainboard,2024-05-08,2024-05-10,2024-05-15,300.0,315.0,315.0
 TBOTEK,TBO Tek Limited,mainboard,2024-05-08,2024-05-10,2024-05-15,875.0,920.0,920.0
+AADHARHFC,Aadhar Housing Finance Limited,mainboard,2024-05-08,2024-05-10,2024-05-15,300.0,315.0,315.0
 REFRACTORY,Refractory Shapes Limited,sme,2024-05-06,2024-05-09,2024-05-14,27.0,31.0,31.0
 WINSOL,Winsol Engineers Limited,sme,2024-05-06,2024-05-09,2024-05-14,71.0,75.0,75.0
 INDGN,Indegene Limited,mainboard,2024-05-06,2024-05-08,2024-05-13,430.0,452.0,452.0
@@ -677,17 +679,17 @@ BIRDYS,Grill Splendour Services Limited,sme,2024-04-15,2024-04-18,2024-04-23,120
 DCG,DCG Cables & Wires Limited,sme,2024-04-08,2024-04-10,2024-04-16,100.0,100.0,100.0
 TGL,Teerth Gopicon Limited,sme,2024-04-08,2024-04-10,2024-04-16,111.0,111.0,111.0
 BHARTIHEXA,Bharti Hexacom Limited,mainboard,2024-04-03,2024-04-05,2024-04-12,542.0,570.0,570.0
-CGRAPHICS,Creative Graphics Solutions India Limited,sme,2024-03-28,2024-04-04,2024-04-09,80.0,85.0,85.0
 IBULHSG,Indiabulls Housing Finance Limited,debt,2016-09-15,2016-09-16,2024-04-09,1000.0,1000.0,
 ALUWIND,Aluwind Architectural Limited,sme,2024-03-28,2024-04-04,2024-04-09,45.0,45.0,45.0
-K2INFRA,K2 Infragen Limited,sme,2024-03-28,2024-04-03,2024-04-08,111.0,119.0,119.0
+CGRAPHICS,Creative Graphics Solutions India Limited,sme,2024-03-28,2024-04-04,2024-04-09,80.0,85.0,85.0
 YASHOPTICS,Yash Optics and Lens Limited,sme,2024-03-27,2024-04-03,2024-04-08,75.0,81.0,81.0
-RADIOWALLA,Radiowalla Network Limited,sme,2024-03-27,2024-04-02,2024-04-05,72.0,76.0,76.0
+K2INFRA,K2 Infragen Limited,sme,2024-03-28,2024-04-03,2024-04-08,111.0,119.0,119.0
 TAC,TAC Infosec Limited,sme,2024-03-27,2024-04-02,2024-04-05,100.0,106.0,106.0
+RADIOWALLA,Radiowalla Network Limited,sme,2024-03-27,2024-04-02,2024-04-05,72.0,76.0,76.0
 TRUST,Trust Fintech Limited,sme,2024-03-26,2024-03-28,2024-04-04,95.0,101.0,101.0
-SRM,SRM Contractors Limited,mainboard,2024-03-26,2024-03-28,2024-04-03,200.0,210.0,210.0
 BLUEPEBBLE,Blue Pebble Limited,sme,2024-03-26,2024-03-28,2024-04-03,159.0,168.0,168.0
 ASPIRE,Aspire and Innovative Advertising Limited,sme,2024-03-26,2024-03-28,2024-04-03,51.0,54.0,54.0
+SRM,SRM Contractors Limited,mainboard,2024-03-26,2024-03-28,2024-04-03,200.0,210.0,210.0
 NAMAN,Naman In-Store (India) Limited,sme,2024-03-22,2024-03-27,2024-04-02,84.0,89.0,89.0
 VISHWAS,Vishwas Agri Seeds Limited,sme,2024-03-21,2024-03-26,2024-04-01,86.0,86.0,86.0
 OMFURNFPO,Omfurn India Limited - FPO,sme,2024-03-20,2024-03-22,2024-03-28,71.0,75.0,75.0
@@ -756,8 +758,8 @@ INDIFRA,Indifra Limited,sme,2023-12-21,2023-12-26,2023-12-29,65.0,65.0,65.0
 TECHLABS,Trident Techlabs Limited,sme,2023-12-21,2023-12-26,2023-12-29,33.0,35.0,35.0
 SUPREMEPWR,Supreme Power Equipment Limited,sme,2023-12-21,2023-12-26,2023-12-29,61.0,65.0,65.0
 AZAD,Azad Engineering Limited,mainboard,2023-12-20,2023-12-22,2023-12-28,499.0,524.0,524.0
-MUFTI,Credo Brands Marketing Limited,mainboard,2023-12-19,2023-12-21,2023-12-27,266.0,280.0,280.0
 RBZJEWEL,RBZ Jewellers Limited,mainboard,2023-12-19,2023-12-21,2023-12-27,95.0,100.0,100.0
+MUFTI,Credo Brands Marketing Limited,mainboard,2023-12-19,2023-12-21,2023-12-27,266.0,280.0,280.0
 EFORCE,Electro Force (India) Limited,sme,2023-12-19,2023-12-21,2023-12-27,93.0,93.0,93.0
 HAPPYFORGE,Happy Forging Limited,mainboard,2023-12-19,2023-12-21,2023-12-27,808.0,850.0,850.0
 MOTISONS,Motisons Jewellers Limited,mainboard,2023-12-18,2023-12-20,2023-12-26,52.0,55.0,55.0
@@ -1407,10 +1409,9 @@ OPAL,Opal Luxury Time Products Limited,sme,2013-03-25,2013-03-28,2013-04-12,130.
 VETO,Veto Switchgears and Cables Limited,sme,2012-12-03,2012-12-05,2012-12-13,50.0,50.0,
 THEJO,Thejo Engineering Limited,sme,2012-09-04,2012-09-06,2012-09-18,402.0,402.0,
 RUCHISOYA,Ruchi Soya Industries Limited,mainboard,2022-03-24,2022-03-28,2003-01-02,615.0,650.0,34.0
+ENCUBE,Encube Ethicals Limited,mainboard,2026-12-03,2026-12-07,,625.0,657.0,
 MONOMARK,Monomark Engineering (India) Limited,mainboard,2026-12-02,2026-12-04,,60.0,65.0,
 SWARA,Swara Baby Products Limited,mainboard,2026-12-02,2026-12-04,,105.0,111.0,
-MATANGI,Matangi Rubber Limited,mainboard,2026-12-01,2026-12-03,,163.0,172.0,
-AJPACK,A J Packaging Limited,sme,2026-12-01,2026-12-03,,175.0,180.0,
 SMCG04,SMC Global Securities Limited,debt,2026-10-05,2026-10-09,,1000.0,1000.0,
 NSE,National Stock Exchange of India Limited,mainboard,2026-09-17,2026-09-21,,1700.0,1785.0,
 MOMSBELIEF,Rays of Belief Limited- For Profit Social Enterprise (FPSE),mainboard,2026-09-01,2026-09-03,,227.0,239.0,
