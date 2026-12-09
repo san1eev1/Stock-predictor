@@ -675,6 +675,7 @@ AEE,2025-12-09,dividend,0.71
 AEE,2026-03-10,dividend,0.75
 AEE,2026-06-09,dividend,0.75
 AEE,2026-09-08,dividend,0.75
+AEE,2026-12-08,dividend,0.75
 AEP,2005-02-08,dividend,0.35
 AEP,2005-05-06,dividend,0.35
 AEP,2005-08-08,dividend,0.35
@@ -3853,6 +3854,7 @@ BLK,2025-12-05,dividend,5.21
 BLK,2026-03-06,dividend,5.73
 BLK,2026-06-05,dividend,5.73
 BLK,2026-09-08,dividend,5.73
+BLK,2026-12-08,dividend,5.73
 BMY,2005-01-05,dividend,0.28
 BMY,2005-03-30,dividend,0.28
 BMY,2005-06-29,dividend,0.28
@@ -23807,6 +23809,7 @@ ROST,2025-12-09,dividend,0.405
 ROST,2026-03-13,dividend,0.445
 ROST,2026-06-09,dividend,0.445
 ROST,2026-09-08,dividend,0.445
+ROST,2026-12-08,dividend,0.445
 RSG,2005-03-30,dividend,0.08
 RSG,2005-06-29,dividend,0.08
 RSG,2005-09-29,dividend,0.0933
