@@ -13171,6 +13171,7 @@ HPE,2025-12-19,dividend,0.143
 HPE,2026-03-24,dividend,0.143
 HPE,2026-06-16,dividend,0.143
 HPE,2026-09-17,dividend,0.143
+HPE,2026-12-09,dividend,0.17
 HPQ,2005-03-14,dividend,0.0363
 HPQ,2005-06-13,dividend,0.0363
 HPQ,2005-09-12,dividend,0.0363
@@ -13259,6 +13260,7 @@ HPQ,2025-12-11,dividend,0.3
 HPQ,2026-03-11,dividend,0.3
 HPQ,2026-06-10,dividend,0.3
 HPQ,2026-09-09,dividend,0.3
+HPQ,2026-12-09,dividend,0.31
 HRL,2005-01-19,dividend,0.0325
 HRL,2005-04-20,dividend,0.0325
 HRL,2005-07-20,dividend,0.0325
@@ -15022,6 +15024,7 @@ JKHY,2025-12-02,dividend,0.58
 JKHY,2026-03-05,dividend,0.61
 JKHY,2026-06-01,dividend,0.61
 JKHY,2026-09-04,dividend,0.61
+JKHY,2026-12-09,dividend,0.61
 JNJ,2005-02-11,dividend,0.285
 JNJ,2005-05-13,dividend,0.33
 JNJ,2005-08-19,dividend,0.33
@@ -20365,6 +20368,7 @@ NXPI,2025-12-10,dividend,1.014
 NXPI,2026-03-25,dividend,1.014
 NXPI,2026-06-24,dividend,1.014
 NXPI,2026-09-16,dividend,1.014
+NXPI,2026-12-09,dividend,1.014
 O,2005-01-03,split,2
 O,2005-01-28,dividend,0.1066
 O,2005-02-25,dividend,0.1066
