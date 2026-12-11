@@ -3392,6 +3392,7 @@ BDX,2026-02-10,split,1.272
 BDX,2026-03-10,dividend,1.05
 BDX,2026-06-09,dividend,1.05
 BDX,2026-09-09,dividend,1.05
+BDX,2026-12-10,dividend,1.06
 BEN,2005-03-29,dividend,0.7
 BEN,2005-06-30,dividend,0.0333
 BEN,2005-09-29,dividend,0.0333
@@ -4113,6 +4114,7 @@ BR,2025-12-12,dividend,0.975
 BR,2026-03-16,dividend,0.975
 BR,2026-06-12,dividend,0.975
 BR,2026-09-03,dividend,1.09
+BR,2026-12-10,dividend,1.09
 BRK.B,2010-01-21,split,50
 BRO,2005-01-31,dividend,0.02
 BRO,2005-05-03,dividend,0.02
@@ -12213,6 +12215,7 @@ GPN,2025-12-12,dividend,0.25
 GPN,2026-03-09,dividend,0.25
 GPN,2026-06-12,dividend,0.25
 GPN,2026-09-11,dividend,0.25
+GPN,2026-12-10,dividend,0.25
 GRMN,2005-11-29,dividend,0.25
 GRMN,2006-08-16,split,2
 GRMN,2006-11-29,dividend,0.5
@@ -21046,6 +21049,7 @@ OXY,2025-12-10,dividend,0.24
 OXY,2026-03-10,dividend,0.26
 OXY,2026-06-10,dividend,0.26
 OXY,2026-09-10,dividend,0.28
+OXY,2026-12-10,dividend,0.28
 PANW,2022-09-14,split,3
 PANW,2024-12-16,split,2
 PAYX,2005-01-28,dividend,0.13
@@ -21398,6 +21402,7 @@ PEG,2025-12-10,dividend,0.63
 PEG,2026-03-10,dividend,0.67
 PEG,2026-06-09,dividend,0.67
 PEG,2026-09-09,dividend,0.67
+PEG,2026-12-10,dividend,0.67
 PEP,2005-03-09,dividend,0.23
 PEP,2005-06-08,dividend,0.26
 PEP,2005-09-07,dividend,0.26
@@ -22636,6 +22641,7 @@ PPL,2025-12-10,dividend,0.273
 PPL,2026-03-10,dividend,0.285
 PPL,2026-06-10,dividend,0.285
 PPL,2026-09-10,dividend,0.285
+PPL,2026-12-10,dividend,0.285
 PRU,2005-11-18,dividend,0.78
 PRU,2006-11-22,dividend,0.95
 PRU,2007-11-21,dividend,1.15
@@ -24887,6 +24893,7 @@ SPG,2025-12-10,dividend,2.2
 SPG,2026-03-10,dividend,2.2
 SPG,2026-06-09,dividend,2.25
 SPG,2026-09-09,dividend,2.25
+SPG,2026-12-10,dividend,2.3
 SPGI,2005-02-22,dividend,0.1561
 SPGI,2005-05-18,split,2
 SPGI,2005-05-24,dividend,0.0785
@@ -25067,6 +25074,7 @@ SRE,2025-12-11,dividend,0.645
 SRE,2026-03-19,dividend,0.658
 SRE,2026-06-25,dividend,0.658
 SRE,2026-09-24,dividend,0.658
+SRE,2026-12-10,dividend,0.658
 STE,2005-05-26,dividend,0.04
 STE,2005-08-10,dividend,0.04
 STE,2005-11-14,dividend,0.04
@@ -26903,6 +26911,7 @@ TRV,2025-12-10,dividend,1.1
 TRV,2026-03-10,dividend,1.1
 TRV,2026-06-10,dividend,1.25
 TRV,2026-09-10,dividend,1.25
+TRV,2026-12-10,dividend,1.25
 TSCO,2010-03-11,dividend,0.007
 TSCO,2010-05-13,dividend,0.007
 TSCO,2010-08-12,dividend,0.007
