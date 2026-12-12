@@ -1,0 +1,241 @@
+{
+ "features": [
+  "log_qib",
+  "log_nii",
+  "log_rii",
+  "log_size_cr",
+  "nifty_20d",
+  "recent_listings"
+ ],
+ "mean": [
+  3.319483996022431,
+  2.9788786740601347,
+  2.0486619574354448,
+  6.472795540005643,
+  0.004627523404737558,
+  0.14357078578745822
+ ],
+ "std": [
+  1.6148449420519668,
+  1.8717862936261076,
+  1.2056076740090345,
+  0.8758470117894883,
+  0.038364596515213935,
+  0.14342277211058357
+ ],
+ "w": [
+  1.0802787048246465,
+  1.045485538861781,
+  0.5486166289707277,
+  0.047671957634474287,
+  0.3206196019855836,
+  0.09590083666265141,
+  -0.03940183103386859
+ ],
+ "info": {
+  "ipos": 441,
+  "since": "2003-01-02",
+  "base_rate": 0.671201814058957,
+  "qib_buckets": [
+   {
+    "lo": 0.0,
+    "hi": 3.0,
+    "n": 80,
+    "listed_up": 0.275,
+    "median_gain": -0.03755457393483713
+   },
+   {
+    "lo": 3.0,
+    "hi": 10.0,
+    "n": 75,
+    "listed_up": 0.4,
+    "median_gain": -0.0058743169398906
+   },
+   {
+    "lo": 10.0,
+    "hi": 50.0,
+    "n": 86,
+    "listed_up": 0.627906976744186,
+    "median_gain": 0.050290070242656415
+   },
+   {
+    "lo": 50.0,
+    "hi": 100.0,
+    "n": 63,
+    "listed_up": 0.9206349206349206,
+    "median_gain": 0.29095744680851054
+   },
+   {
+    "lo": 100.0,
+    "hi": Infinity,
+    "n": 137,
+    "listed_up": 0.9635036496350365,
+    "median_gain": 0.36285878300803676
+   }
+  ],
+  "recent_listings_now": 0.043047545392364106,
+  "recent": [
+   {
+    "symbol": "ZETWERK",
+    "company": "Zetwerk Manufacturing Businesses Limited",
+    "listing_date": "2026-10-23T00:00:00.000",
+    "issue_price": 151.0,
+    "qib_x": 4.7332388072,
+    "total_x": 3.0597630548,
+    "gain_open": 0.0546357616,
+    "gain_close": -0.0844370861
+   },
+   {
+    "symbol": "TONBO",
+    "company": "Tonbo Imaging India Limited",
+    "listing_date": "2026-10-23T00:00:00.000",
+    "issue_price": 700.0,
+    "qib_x": 293.5569379061,
+    "total_x": 135.9036784164,
+    "gain_open": 0.6571428571,
+    "gain_close": 0.6197142857
+   },
+   {
+    "symbol": "JPL",
+    "company": "Jio Platforms Limited",
+    "listing_date": "2026-10-28T00:00:00.000",
+    "issue_price": 1119.0,
+    "qib_x": 70.5511275985,
+    "total_x": 22.1875450947,
+    "gain_open": 0.2135835567,
+    "gain_close": 0.2667560322
+   },
+   {
+    "symbol": "PARASHLTH",
+    "company": "Paras Healthcare Limited",
+    "listing_date": "2026-10-28T00:00:00.000",
+    "issue_price": 693.0,
+    "qib_x": 3.0923799877,
+    "total_x": 2.2298250375,
+    "gain_open": 0.038961039,
+    "gain_close": 0.0614718615
+   },
+   {
+    "symbol": "EDELALTS",
+    "company": "EAAA India Alternatives Limited",
+    "listing_date": "2026-11-02T00:00:00.000",
+    "issue_price": 1665.0,
+    "qib_x": 13.1347593936,
+    "total_x": 5.2492827874,
+    "gain_open": 0.0063063063,
+    "gain_close": 0.0377177177
+   },
+   {
+    "symbol": "SFCTECH",
+    "company": "SFC Environmental Technologies Limited",
+    "listing_date": "2026-11-03T00:00:00.000",
+    "issue_price": 330.0,
+    "qib_x": 18.8121585677,
+    "total_x": 9.4728587607,
+    "gain_open": 0.0760606061,
+    "gain_close": 0.2912121212
+   },
+   {
+    "symbol": "BLSPOLY",
+    "company": "BLS Polymers Limited",
+    "listing_date": "2026-11-03T00:00:00.000",
+    "issue_price": 150.0,
+    "qib_x": 200.2522647059,
+    "total_x": 241.2234117647,
+    "gain_open": 0.6533333333,
+    "gain_close": 0.792
+   },
+   {
+    "symbol": "CRYSTALCP",
+    "company": "Crystal Crop Protection Limited",
+    "listing_date": "2026-11-26T00:00:00.000",
+    "issue_price": 272.0,
+    "qib_x": 15.4657885637,
+    "total_x": 17.0664657312,
+    "gain_open": 0.0220588235,
+    "gain_close": 0.0215073529
+   },
+   {
+    "symbol": "MAHACOAL",
+    "company": "Mahanadi Coalfields Limited",
+    "listing_date": "2026-11-27T00:00:00.000",
+    "issue_price": 136.0,
+    "qib_x": 4.9489013949,
+    "total_x": 1.5184261028,
+    "gain_open": -0.0147058824,
+    "gain_close": -0.0257352941
+   },
+   {
+    "symbol": "FOODLINK",
+    "company": "Foodlink F&B Holdings (India) Limited",
+    "listing_date": "2026-12-03T00:00:00.000",
+    "issue_price": 191.0,
+    "qib_x": 1.7837143056,
+    "total_x": 3.0796975534,
+    "gain_open": 0.0052356021,
+    "gain_close": 0.0035602094
+   },
+   {
+    "symbol": "SWARA",
+    "company": "Swara Baby Products Limited",
+    "listing_date": "2026-12-09T00:00:00.000",
+    "issue_price": 111.0,
+    "qib_x": 1.6000314836,
+    "total_x": 0.6639133073,
+    "gain_open": 0.0099099099,
+    "gain_close": -0.0336036036
+   },
+   {
+    "symbol": "ENCUBE",
+    "company": "Encube Ethicals Limited",
+    "listing_date": "2026-12-10T00:00:00.000",
+    "issue_price": 657.0,
+    "qib_x": 226.3609188562,
+    "total_x": 81.8384676932,
+    "gain_open": 0.4383561644,
+    "gain_close": 0.5171232877
+   },
+   {
+    "symbol": "TRAVELPLUS",
+    "company": "Travelstack Tech Limited",
+    "listing_date": "2026-12-11T00:00:00.000",
+    "issue_price": 175.0,
+    "qib_x": 1.4244032633,
+    "total_x": 0.9588674724,
+    "gain_open": -0.0062857143,
+    "gain_close": -0.0337714286
+   },
+   {
+    "symbol": "INTEGRIS",
+    "company": "Integris Medtech Limited",
+    "listing_date": "2026-12-11T00:00:00.000",
+    "issue_price": 473.0,
+    "qib_x": 1.5284467526,
+    "total_x": 1.9541667599,
+    "gain_open": 0.0147991543,
+    "gain_close": 0.0645877378
+   },
+   {
+    "symbol": "TMCINDIA",
+    "company": "TMC Transformers (India) Limited",
+    "listing_date": "2026-12-11T00:00:00.000",
+    "issue_price": 642.0,
+    "qib_x": 1.8811623127,
+    "total_x": 3.3210525596,
+    "gain_open": 0.0903426791,
+    "gain_close": 0.199376947
+   }
+  ],
+  "walk_forward": {
+   "ipos": 377,
+   "all_listed_up": 0.6790450928381963,
+   "all_median_gain": 0.11499999999999999,
+   "apply_n": 238,
+   "apply_listed_up": 0.8697478991596639,
+   "apply_median_gain": 0.27576282004255004,
+   "avoid_n": 107,
+   "avoid_listed_up": 0.3177570093457944,
+   "avoid_median_gain": -0.025000000000000022
+  }
+ }
+}
