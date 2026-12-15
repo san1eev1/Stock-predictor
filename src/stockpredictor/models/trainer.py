@@ -422,7 +422,12 @@ RULES_FILE = "rules.json"      # trading rules chosen by profit, per intraday mo
 RULE_SIDES = [(5, 5), (3, 3), (2, 2), (1, 1), (5, 0), (3, 0), (2, 0), (1, 0),
               (0, 5), (0, 3), (0, 2), (0, 1), (3, 1), (1, 3)]
 RULE_SKIPS = [0.0, 0.3, 0.5, 0.7]
-RULE_EXITS = [(1.0, 2.0), (0.5, 1.0), (0.75, 1.5), (1.0, 0.0), (1.5, 3.0), (0.75, 0.0)]
+RULE_EXITS = [(1.0, 2.0), (0.5, 1.0), (0.75, 1.5), (1.0, 0.0), (1.5, 3.0), (0.75, 0.0),
+              (2.0, 0.0), (3.0, 0.0)]      # wide stop, no target: close to holding to the exit
+# Research rule set (E-014: 3 a side beat 5 and 10; E-015: holding to the exit beat cutting
+# at entry and tight stops): 3 buys + 3 sells, 3% safety stop, no target. Judged as a whole,
+# because tuning the sides first under tight stops and the exits afterwards never reaches it.
+HOLD_SIDES, HOLD_EXIT = (3, 3), (3.0, 0.0)
 RULE_PROBS = [0.0, 0.5, 0.55, 0.6]     # 'take this trade?' thresholds (models/take.py)
 MIN_TRADE_DAYS = 0.2      # a rule set must trade on at least 1 day in 5 (not trading at all
                           # "earns" Rs 0 and would otherwise win against losing rules)
@@ -564,7 +569,10 @@ def tune_rules(feats: pd.DataFrame, target: MI.Target, current=None, max_n: int 
     # Buys/sells per day together with skipping weak days (they interact), then stop/target,
     # then the 'take this trade?' threshold.
     best = best_of([now, *(replace(now, n_long=cap(a), n_short=cap(b), skip_quantile=q)
-                           for a, b in RULE_SIDES for q in RULE_SKIPS)])
+                           for a, b in RULE_SIDES for q in RULE_SKIPS),
+                    *(replace(now, n_long=cap(HOLD_SIDES[0]), n_short=cap(HOLD_SIDES[1]),
+                              skip_quantile=q, stop_loss=HOLD_EXIT[0], target=HOLD_EXIT[1])
+                      for q in RULE_SKIPS)])
     best = best_of([best, *(replace(best, stop_loss=sl, target=tp) for sl, tp in RULE_EXITS)])
     if take_ok:
         best = best_of([best, *(replace(best, min_prob=p) for p in RULE_PROBS)])
