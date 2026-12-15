@@ -9708,6 +9708,7 @@ ES,2025-12-17,dividend,0.753
 ES,2026-03-05,dividend,0.788
 ES,2026-05-18,dividend,0.788
 ES,2026-09-21,dividend,0.788
+ES,2026-12-14,dividend,0.788
 ESS,2005-03-29,dividend,0.81
 ESS,2005-06-28,dividend,0.81
 ESS,2005-09-28,dividend,0.81
@@ -11063,6 +11064,7 @@ FIS,2025-12-09,dividend,0.4
 FIS,2026-03-10,dividend,0.44
 FIS,2026-06-11,dividend,0.44
 FIS,2026-09-11,dividend,0.44
+FIS,2026-12-14,dividend,0.44
 FISV,2013-12-17,split,2
 FISV,2018-03-20,split,2
 FITB,2005-03-29,dividend,0.35
@@ -18037,6 +18039,7 @@ META,2025-12-15,dividend,0.525
 META,2026-03-16,dividend,0.525
 META,2026-06-15,dividend,0.525
 META,2026-09-21,dividend,0.525
+META,2026-12-14,dividend,0.525
 MGM,2005-05-19,split,2
 MGM,2017-03-08,dividend,0.11
 MGM,2017-06-07,dividend,0.11
@@ -23134,6 +23137,7 @@ REG,2025-12-15,dividend,0.755
 REG,2026-03-11,dividend,0.755
 REG,2026-06-12,dividend,0.755
 REG,2026-09-11,dividend,0.755
+REG,2026-12-14,dividend,0.8
 REGN,2025-02-20,dividend,0.88
 REGN,2025-05-20,dividend,0.88
 REGN,2025-08-18,dividend,0.88
@@ -29334,6 +29338,7 @@ WRB,2025-12-15,dividend,1.09
 WRB,2026-02-23,dividend,0.09
 WRB,2026-06-23,dividend,0.6
 WRB,2026-09-21,dividend,0.1
+WRB,2026-12-14,dividend,1.1
 WSM,2006-04-24,dividend,0.05
 WSM,2006-07-25,dividend,0.05
 WSM,2006-10-25,dividend,0.05
