@@ -43,6 +43,15 @@ def test_iron_fly_stop_and_stop_to_cost(tmp_path):
     assert OS.open_legs(conn, FLY.book) == []
 
 
+def test_sizing_caps_risk():
+    # 150k book: worst case 17k a lot -> 10% allows 0, so one lot (within 25%).
+    assert OS.lots_for(17_000, 150_000, FLY, False) == 1
+    assert OS.lots_for(40_000, 150_000, FLY, False) == 0          # one lot above 25%
+    assert OS.lots_for(5_000, 150_000, FLY, False) == OS.MAX_LOTS  # 3 -> capped at 2
+    assert OS.lots_for(7_000, 150_000, FLY, True) == 1             # expiry day: half
+    assert OS.lots_for(7_000, 150_000, CONDOR, True) == 2          # condor is not halved
+
+
 def test_condor_takes_profit_at_half_the_credit(tmp_path):
     legs = OS.legs_for(_items(), 26000.0, date(2026, 11, 27), CONDOR)
     assert [l.contract.strike for l in legs] == [26250, 25750, 26650, 25350]   # 1% / 2.5% away

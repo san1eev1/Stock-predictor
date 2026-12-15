@@ -27,8 +27,9 @@ class Client:
 
 
 def test_contracts_and_books(tmp_path, monkeypatch):
-    today = date(2026, 10, 22)
+    today = date(2026, 10, 19)        # 8 days before expiry: the near month is still used
     monkeypatch.setattr(FO, "instruments", lambda d: ITEMS)
+    monkeypatch.setattr(FO, "banned", lambda d: set())
     assert FO.future(ITEMS, "ABC", today).symbol == "ABC27OCT26FUT"
     assert FO.atm_option(ITEMS, "ABC", 503, "PE", today).strike == 500
     db.init_db(tmp_path / "t.db")
@@ -42,6 +43,35 @@ def test_contracts_and_books(tmp_path, monkeypatch):
     for b in FO.BOOKS:
         v = FO.value(conn, {}, b)
         assert v["positions"] == 0 and v["pnl"] > 0
+
+
+def test_hold_to_close_safety_stop_and_ban(tmp_path, monkeypatch):
+    monkeypatch.setattr(FO, "instruments", lambda d: ITEMS)
+    monkeypatch.setattr(FO, "banned", lambda d: set())
+    assert FO.future(ITEMS, "ABC", date(2026, 10, 22)) is None     # last week: rolled past
+    db.init_db(tmp_path / "t.db")
+    conn = db.connect(tmp_path / "t.db")
+    FO.open_books(conn, Client({"1": 500.0, "2": 12.0}), [("ABC", "long")], {"ABC": 503.0},
+                  date(2026, 10, 19), "2026-10-19 09:46")
+    # Below entry is no longer cut; only a 3% move against the future stops it.
+    assert FO.check_exits(conn, {"ABC27OCT26FUT": 495.0, "ABC27OCT26500CE": 2.0}, "10:00") == []
+    out = FO.check_exits(conn, {"ABC27OCT26FUT": 480.0}, "10:05")
+    assert len(out) == 1 and "safety stop" in out[0]
+    assert len(FO.open_trades(conn, FO.OPT_BOOK)) == 1                # option held to 15:15
+    monkeypatch.setattr(FO, "banned", lambda d: {"ABC"})
+    conn2 = db.connect(tmp_path / "t.db")
+    assert FO.open_books(conn2, Client({"1": 500.0}), [("ABC", "long")], {"ABC": 503.0},
+                         date(2026, 10, 20), "2026-10-20 09:46") == []
+
+
+def test_ban_list_and_stt():
+    assert FO.parse_ban("Securities in Ban For Trade Date 15-DEC-2026:\n1,SAIL\n2,rbl bank\n") \
+        == {"SAIL", "RBL BANK"}
+    # Sell-side STT at the 2026 rates: futures 0.05%, options 0.15% of premium.
+    assert abs((FO.cost("FUT", "sell", 1e6) - FO.cost("FUT", "buy", 1e6))
+               - (1e6 * 0.0005 - 1e6 * 0.00002)) < 1e-6
+    assert abs((FO.cost("CE", "sell", 1e5) - FO.cost("CE", "buy", 1e5))
+               - (1e5 * 0.0015 - 1e5 * 0.00003)) < 1e-6
 
 
 def test_trade_outcomes_feed_learning(tmp_path):

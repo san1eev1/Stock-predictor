@@ -1306,8 +1306,9 @@ def page_paper_fno():
                f"near-month stock futures (long / short, ~20% margin) and as bought at-the-money "
                f"options (call for buys, put for sells). Each book starts every day with "
                f"its own capital (futures ₹{cap[FO.FUT_BOOK]:,.0f}, options ₹{cap[FO.OPT_BOOK]:,.0f}); "
-               f"whole lots only, best pick first while the money lasts. A contract "
-               f"that slips below its entry price is cut at once; the rest close at 15:15. "
+               f"whole lots only, best pick first while the money lasts; stocks in NSE's F&O "
+               f"ban are skipped and contracts roll to next month in the last week. Positions "
+               f"are held to 15:15 (futures exit early only on a 3% move against them). "
                f"Prices from Angel One. Paper only.")
     paper_fno_books(cap)
 

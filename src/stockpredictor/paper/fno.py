@@ -31,7 +31,12 @@ OPT_BOOK = "fno_options"
 BOOKS = (FUT_BOOK, OPT_BOOK)
 N_EACH_SIDE = 10         # the "until close" book's 10 buy and 10 sell picks, best first
 MARGIN_RATE = 0.20       # SPAN + exposure margin, roughly, for stock futures
-SKIP_EXPIRY_WITHIN = 2   # days: roll to next month this close to expiry (thin, erratic prices)
+SKIP_EXPIRY_WITHIN = 7   # calendar days (~5 trading days): roll to next month in the last
+                         # week, when theta, gamma and spreads as a share of premium jump
+FUT_SAFETY_STOP = 0.03   # futures: exit only if the price moves 3% against the position
+STT_FUT = 0.0005         # STT on the sell side since 1 Apr 2026 (was 0.02%)
+STT_OPT = 0.0015         # of the option premium, sell side (was 0.10%)
+BAN_URL = "https://nsearchives.nseindia.com/content/fo/fo_secban.csv"
 
 
 # --- Instruments ---------------------------------------------------------------------
@@ -93,13 +98,49 @@ def atm_option(items: list[dict], name: str, spot: float, kind: str,
                     float(r["strike"]) / 100)
 
 
+def parse_ban(text: str) -> set[str]:
+    """NSE's fo_secban.csv: a title line, then 'n,SYMBOL' rows."""
+    out = set()
+    for line in text.splitlines():
+        parts = [p.strip() for p in line.split(",")]
+        if len(parts) >= 2 and parts[0].isdigit() and parts[1]:
+            out.add(parts[1].upper())
+    return out
+
+
+def banned(today: date) -> set[str]:
+    """Stocks in NSE's F&O ban period today (market-wide position limit above 95%): new
+    positions are not allowed, so the books skip them. Cached for the day; on any failure
+    (10 s cap) the last copy, or nothing, so the 9:45 entry never waits on it."""
+    from stockpredictor.config import DATA_DIR
+
+    path = DATA_DIR / "cache" / "fo_secban.json"
+    try:
+        old = json.loads(path.read_text())
+        if old.get("day") == today.isoformat():
+            return set(old["symbols"])
+    except (OSError, ValueError, KeyError):
+        old = {}
+    try:
+        r = requests.get(BAN_URL, timeout=10, headers={"User-Agent": "Mozilla/5.0"})
+        r.raise_for_status()
+        syms = parse_ban(r.text)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(json.dumps({"day": today.isoformat(), "symbols": sorted(syms)}))
+        return syms
+    except Exception as e:  # noqa: BLE001 - never block the entry on this list
+        log.warning("F&O ban list unavailable (%s); using the last copy", e)
+        return set(old.get("symbols", []))
+
+
 # --- Costs (Indian F&O, discount broker) ---------------------------------------------------
 
 def cost(kind: str, side: str, turnover: float) -> float:
-    """One order's charges. Futures: STT 0.02% on sell; options: STT 0.1% of premium on
-    sell; exchange fees, stamp duty on buy, SEBI fee, Rs 20 brokerage, 18% GST."""
+    """One order's charges. STT on the sell side, at the rates in force since 1 Apr 2026
+    (Budget 2026): futures 0.05%, options 0.15% of the premium; exchange fees, stamp duty
+    on buy, SEBI fee, Rs 20 brokerage, 18% GST."""
     fut = kind == "FUT"
-    stt = turnover * (0.0002 if fut else 0.001) if side == "sell" else 0.0
+    stt = turnover * (STT_FUT if fut else STT_OPT) if side == "sell" else 0.0
     exch = turnover * (0.0000173 if fut else 0.0003503)
     stamp = turnover * (0.00002 if fut else 0.00003) if side == "buy" else 0.0
     sebi = turnover * 0.000001
@@ -176,9 +217,10 @@ def open_books(conn: sqlite3.Connection, client, picks: list[tuple[str, str]],
     caps = capital if isinstance(capital, dict) else {b: capital for b in BOOKS}
     for b in BOOKS:
         _start_day(conn, caps[b], b)
+    ban = banned(today)
     plans = []
     for sym, side in picks:
-        if sym not in spot:
+        if sym not in spot or sym in ban:
             continue
         f = future(items, sym, today)
         if f:
@@ -235,13 +277,16 @@ def tokens_for_open(conn) -> dict[str, str]:
 
 
 def check_exits(conn, prices: dict[str, float], stamp: str) -> list[str]:
-    """Cut a contract as soon as it trades below its entry price (short future: above)."""
+    """Hold to the 15:15 square-off. E-015 (2,441 days): cutting a trade as soon as it
+    slipped below entry lost 35 bp a position (6% winners), so the only intraday exit is a
+    wide safety stop on futures (FUT_SAFETY_STOP against the position). Bought options keep
+    no stop: the premium paid is already the most they can lose."""
     out = []
-    for b in BOOKS:
-        for t in open_trades(conn, b):
-            p = prices.get(t["symbol"])
-            if p is not None and (p - t["entry_price"]) * (1 if t["side"] == "long" else -1) < 0:
-                out.append(close_trade(conn, t, p, "below entry - cut", stamp))
+    for t in open_trades(conn, FUT_BOOK):
+        p = prices.get(t["symbol"])
+        if p is not None and (p / t["entry_price"] - 1) * (1 if t["side"] == "long" else -1) \
+                <= -FUT_SAFETY_STOP:
+            out.append(close_trade(conn, t, p, "safety stop", stamp))
     conn.commit()
     return out
 

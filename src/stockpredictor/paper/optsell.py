@@ -15,8 +15,9 @@ So every book is hedged (bought wings cap the worst loss) and differs in one ide
   condor_vrp   the condor only when India VIX is above Nifty's 20-day realized volatility
   fly_expiry   iron fly on expiry day (Tuesday) only, at 9:45 (most time decay)
 
-Every book: Nifty weekly options, nearest expiry; as many lots as the capital covers (max
-loss + 10%); skip when India VIX > 22; everything closes at 15:15. Prices from Angel One,
+Every book: Nifty weekly options, nearest expiry; sized so the worst case (max loss + 10%)
+is ~10% of the book (one lot at least, if it is within 25%; at-the-money flies half size on
+expiry day); skip when India VIX > 22; everything closes at 15:15. Prices from Angel One,
 paper fills cross half the spread, Indian option costs per order (paper/fno.cost).
 """
 
@@ -41,7 +42,9 @@ INDEX_TOKEN = "99926000"           # Nifty 50 on Angel One (NSE)
 STRIKE_STEP = 50
 EXIT = time(15, 15)
 MAX_VIX = 22.0
-MAX_LOTS = 4
+MAX_LOTS = 2
+RISK_SHARE = 0.10      # size so the worst case (max loss + 10%) is ~10% of the book ...
+ONE_LOT_UP_TO = 0.25   # ... but always one lot when its worst case is within 25% of it
 
 
 @dataclass(frozen=True)
@@ -150,13 +153,27 @@ def entered(conn, book: str, day: str) -> bool:
                         "LIMIT 1", (book, f"{day}%")).fetchone() is not None
 
 
+def lots_for(risk: float, capital: float, st: Strategy, expiry_day: bool) -> int:
+    """Selling has negative skew (many small wins, rare large losses), so a book risks about
+    RISK_SHARE of its capital, not all of it (the old rule let one day lose ~half the book).
+    On expiry day gamma is highest, so an at-the-money fly takes half the lots."""
+    if risk <= 0:
+        return 0
+    lots = int(RISK_SHARE * capital // risk)
+    if lots == 0 and risk <= ONE_LOT_UP_TO * capital:
+        lots = 1
+    if expiry_day and st.short_otm == 0 and lots > 1:
+        lots //= 2
+    return min(MAX_LOTS, lots)
+
+
 def enter(conn, st: Strategy, legs: list[Leg], prices: dict[str, float], stamp: str,
           capital: float) -> list[str]:
     if any(l.contract.symbol not in prices for l in legs):
         return []
     E.ensure_account(conn, capital, st.book)
     risk = max_loss_per_lot(legs, prices) * 1.10
-    lots = min(MAX_LOTS, int(capital // risk)) if risk > 0 else 0
+    lots = lots_for(risk, capital, st, legs[0].contract.expiry.isoformat() == stamp[:10])
     if lots <= 0:
         log.info("%s: one lot's risk %.0f exceeds the capital", st.label, risk)
         return []

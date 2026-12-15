@@ -232,3 +232,21 @@ Conclusions: the model already uses the morning information well - reversing the
 30-minute move, or sizing by volatility, all do worse. Strong-day filtering raises the profit
 per traded day but at Zerodha costs lowers the total (26.7 x 47% = 12.6 bp a day vs 17.2): the
 nightly rule tuning (skip_quantile, chosen by profit on the new costs) decides it.
+
+## E-017 F&O books: rule fixes and a fresh comparison clock (2026-12-15) — applied
+From the F&O / option-selling review. Applied to the paper books from 16 Dec 2026:
+- Stock futures and bought options no longer cut a contract the moment it slips below entry
+  (E-015: -35 bp a position, 6% winners). Held to 15:15; futures exit early only on a 3% move
+  against them; bought options keep no stop (the premium is the worst case).
+- STT at the rates in force since 1 Apr 2026: futures 0.05% and options 0.15% of premium on
+  the sell side (was 0.02% / 0.10%). Flows to the Nifty selling books and the lab futures.
+- Stock F&O contracts roll to next month in the last 7 calendar days (was 2).
+- Stocks in NSE's F&O ban list are skipped.
+- Option selling: sized so the worst case is ~10% of the book (one lot if within 25%), max 2
+  lots (was up to 4 lots, about half the book at risk); at-the-money flies take half the lots
+  on expiry day.
+Comparison clock restarts on 16 Dec 2026: F&O results before that date measured the old exit
+and costs and are not compared with later ones. Do not rank futures vs options vs cash, or the
+selling books against each other, before ~60-100 trading days under these rules.
+Still to do: bid/ask logging and stops on the ask; Nifty-option fill model; shadow exits; the
+2024-26 overnight vs intraday premium replication before retiring the 11:00 fly and VRP condor.
