@@ -981,6 +981,7 @@ AIG,2025-12-16,dividend,0.45
 AIG,2026-03-16,dividend,0.45
 AIG,2026-06-15,dividend,0.5
 AIG,2026-09-16,dividend,0.5
+AIG,2026-12-16,dividend,0.5
 AIZ,2005-02-24,dividend,0.07
 AIZ,2005-05-19,dividend,0.08
 AIZ,2005-08-19,dividend,0.08
@@ -1382,6 +1383,7 @@ ALLE,2025-06-13,dividend,0.51
 ALLE,2026-03-13,dividend,0.55
 ALLE,2026-06-15,dividend,0.55
 ALLE,2026-09-15,dividend,0.55
+ALLE,2026-12-15,dividend,0.55
 AMAT,2005-05-16,dividend,0.03
 AMAT,2005-08-15,dividend,0.03
 AMAT,2005-11-15,dividend,0.03
@@ -3304,6 +3306,7 @@ BBY,2025-12-16,dividend,0.95
 BBY,2026-03-24,dividend,0.96
 BBY,2026-06-18,dividend,0.96
 BBY,2026-09-17,dividend,0.96
+BBY,2026-12-15,dividend,0.96
 BDX,2005-03-08,dividend,0.1381
 BDX,2005-06-07,dividend,0.1381
 BDX,2005-09-07,dividend,0.1381
@@ -4945,6 +4948,7 @@ CCI,2025-12-15,dividend,1.063
 CCI,2026-03-13,dividend,1.063
 CCI,2026-06-15,dividend,1.063
 CCI,2026-09-15,dividend,1.063
+CCI,2026-12-15,dividend,1.063
 CCL,2005-02-16,dividend,0.15
 CCL,2005-05-18,dividend,0.2
 CCL,2005-08-17,dividend,0.2
@@ -6671,6 +6675,7 @@ CPT,2025-12-17,dividend,1.05
 CPT,2026-03-31,dividend,1.06
 CPT,2026-06-30,dividend,1.06
 CPT,2026-09-30,dividend,1.06
+CPT,2026-12-16,dividend,1.06
 CRH,2005-03-09,dividend,0.307
 CRH,2005-09-07,dividend,0.141
 CRH,2006-03-15,dividend,0.278
@@ -7823,6 +7828,7 @@ DIS,2024-12-16,dividend,0.5
 DIS,2025-06-24,dividend,0.5
 DIS,2025-12-15,dividend,0.75
 DIS,2026-06-30,dividend,0.75
+DIS,2026-12-16,dividend,1
 DLR,2005-03-11,dividend,0.244
 DLR,2005-06-13,dividend,0.244
 DLR,2005-09-13,dividend,0.244
@@ -7910,6 +7916,7 @@ DLR,2025-12-15,dividend,1.22
 DLR,2026-03-13,dividend,1.22
 DLR,2026-06-15,dividend,1.22
 DLR,2026-09-15,dividend,1.22
+DLR,2026-12-15,dividend,1.22
 DLTR,2010-06-25,split,1.5
 DLTR,2012-06-27,split,2
 DOC,2005-02-03,dividend,0.3825
@@ -8200,6 +8207,7 @@ DPZ,2025-12-15,dividend,1.74
 DPZ,2026-03-13,dividend,1.99
 DPZ,2026-06-15,dividend,1.99
 DPZ,2026-09-15,dividend,1.99
+DPZ,2026-12-15,dividend,1.99
 DRI,2005-04-06,dividend,0.0358
 DRI,2005-10-05,dividend,0.1788
 DRI,2006-04-06,dividend,0.1788
@@ -8549,6 +8557,7 @@ DVN,2025-12-15,dividend,0.24
 DVN,2026-03-13,dividend,0.24
 DVN,2026-06-15,dividend,0.32
 DVN,2026-09-15,dividend,0.32
+DVN,2026-12-15,dividend,0.32
 DXCM,2022-06-13,split,4
 EBAY,2005-02-17,split,2
 EBAY,2015-07-20,split,2.376
@@ -8672,6 +8681,7 @@ ECL,2025-12-16,dividend,0.73
 ECL,2026-03-17,dividend,0.73
 ECL,2026-06-16,dividend,0.73
 ECL,2026-09-15,dividend,0.73
+ECL,2026-12-15,dividend,0.83
 ED,2005-02-14,dividend,0.57
 ED,2005-05-16,dividend,0.57
 ED,2005-08-15,dividend,0.57
@@ -10359,6 +10369,7 @@ EXR,2025-12-15,dividend,1.62
 EXR,2026-03-16,dividend,1.62
 EXR,2026-06-15,dividend,1.62
 EXR,2026-09-15,dividend,1.62
+EXR,2026-12-15,dividend,1.62
 F,2005-01-26,dividend,0.1
 F,2005-04-28,dividend,0.1
 F,2005-07-29,dividend,0.1
@@ -11715,6 +11726,7 @@ GILD,2025-12-15,dividend,0.79
 GILD,2026-03-13,dividend,0.82
 GILD,2026-06-15,dividend,0.82
 GILD,2026-09-15,dividend,0.82
+GILD,2026-12-15,dividend,0.82
 GIS,2005-01-06,dividend,0.155
 GIS,2005-04-07,dividend,0.0775
 GIS,2005-07-07,dividend,0.0825
@@ -12769,6 +12781,7 @@ HCA,2025-12-15,dividend,0.72
 HCA,2026-03-17,dividend,0.78
 HCA,2026-06-16,dividend,0.78
 HCA,2026-09-16,dividend,0.78
+HCA,2026-12-15,dividend,0.78
 HD,2005-03-08,dividend,0.1
 HD,2005-06-07,dividend,0.1
 HD,2005-08-30,dividend,0.1
@@ -13923,6 +13936,7 @@ ICE,2025-12-16,dividend,0.48
 ICE,2026-03-17,dividend,0.52
 ICE,2026-06-15,dividend,0.52
 ICE,2026-09-16,dividend,0.52
+ICE,2026-12-16,dividend,0.52
 IDXX,2007-11-27,split,2
 IDXX,2015-06-16,split,2
 IEX,2005-01-12,dividend,0.08
@@ -14470,6 +14484,7 @@ IRM,2025-12-15,dividend,0.864
 IRM,2026-03-16,dividend,0.864
 IRM,2026-06-15,dividend,0.864
 IRM,2026-09-15,dividend,0.864
+IRM,2026-12-15,dividend,0.993
 ISRG,2017-10-06,split,3
 ISRG,2021-10-05,split,3
 ITW,2005-03-29,dividend,0.14
@@ -16133,6 +16148,7 @@ LDOS,2025-12-15,dividend,0.43
 LDOS,2026-03-16,dividend,0.43
 LDOS,2026-06-15,dividend,0.43
 LDOS,2026-09-15,dividend,0.43
+LDOS,2026-12-15,dividend,0.45
 LEN,2005-02-03,dividend,0.1314
 LEN,2005-05-04,dividend,0.1314
 LEN,2005-08-03,dividend,0.1314
@@ -18703,6 +18719,7 @@ MRK,2025-12-15,dividend,0.85
 MRK,2026-03-16,dividend,0.85
 MRK,2026-06-15,dividend,0.85
 MRK,2026-09-15,dividend,0.85
+MRK,2026-12-15,dividend,0.88
 MRSH,2005-03-11,dividend,0.17
 MRSH,2005-04-05,dividend,0.17
 MRSH,2005-07-05,dividend,0.17
@@ -19154,6 +19171,7 @@ MSI,2025-12-15,dividend,1.21
 MSI,2026-03-20,dividend,1.21
 MSI,2026-06-17,dividend,1.21
 MSI,2026-09-16,dividend,1.21
+MSI,2026-12-15,dividend,1.34
 MTB,2005-02-24,dividend,0.4
 MTB,2005-05-27,dividend,0.45
 MTB,2005-08-30,dividend,0.45
@@ -21958,6 +21976,7 @@ PHM,2025-12-16,dividend,0.26
 PHM,2026-03-17,dividend,0.26
 PHM,2026-06-16,dividend,0.26
 PHM,2026-09-15,dividend,0.26
+PHM,2026-12-15,dividend,0.27
 PKG,2005-03-11,dividend,0.25
 PKG,2005-06-13,dividend,0.25
 PKG,2005-09-13,dividend,0.25
@@ -22131,6 +22150,7 @@ PLD,2025-12-16,dividend,1.01
 PLD,2026-03-17,dividend,1.07
 PLD,2026-06-16,dividend,1.07
 PLD,2026-09-16,dividend,1.07
+PLD,2026-12-16,dividend,1.07
 PM,2008-06-26,dividend,0.46
 PM,2008-09-11,dividend,0.54
 PM,2008-12-23,dividend,0.54
@@ -22802,6 +22822,7 @@ PSA,2025-12-15,dividend,3
 PSA,2026-03-16,dividend,3
 PSA,2026-06-15,dividend,3
 PSA,2026-09-15,dividend,3
+PSA,2026-12-15,dividend,3
 PSX,2012-07-19,dividend,0.2
 PSX,2012-10-11,dividend,0.25
 PSX,2013-02-19,dividend,0.313
@@ -26491,6 +26512,7 @@ TKO,2025-12-15,dividend,0.78
 TKO,2026-03-16,dividend,0.78
 TKO,2026-06-15,dividend,0.79
 TKO,2026-09-15,dividend,0.79
+TKO,2026-12-15,dividend,0.8
 TMO,2012-03-13,dividend,0.13
 TMO,2012-06-13,dividend,0.13
 TMO,2012-09-13,dividend,0.13
@@ -26550,6 +26572,7 @@ TMO,2025-12-15,dividend,0.43
 TMO,2026-03-13,dividend,0.47
 TMO,2026-06-15,dividend,0.47
 TMO,2026-09-15,dividend,0.47
+TMO,2026-12-15,dividend,0.47
 TMUS,2013-05-01,dividend,4.06
 TMUS,2013-05-01,split,0.5
 TMUS,2023-11-30,dividend,0.65
@@ -26833,6 +26856,7 @@ TROW,2025-12-15,dividend,1.27
 TROW,2026-03-16,dividend,1.3
 TROW,2026-06-15,dividend,1.3
 TROW,2026-09-15,dividend,1.3
+TROW,2026-12-16,dividend,1.3
 TRV,2005-03-08,dividend,0.22
 TRV,2005-06-08,dividend,0.23
 TRV,2005-09-07,dividend,0.23
@@ -27443,6 +27467,7 @@ UDR,2026-08-17,dividend,0.145
 UDR,2026-09-15,dividend,0.145
 UDR,2026-10-19,dividend,0.145
 UDR,2026-11-16,dividend,0.145
+UDR,2026-12-15,dividend,0.145
 UHS,2005-02-25,dividend,0.04
 UHS,2005-05-27,dividend,0.04
 UHS,2005-08-30,dividend,0.04
@@ -27996,6 +28021,7 @@ VICI,2025-12-17,dividend,0.45
 VICI,2026-03-19,dividend,0.45
 VICI,2026-06-18,dividend,0.45
 VICI,2026-09-17,dividend,0.46
+VICI,2026-12-16,dividend,0.46
 VLO,2005-02-14,dividend,0.0366
 VLO,2005-05-16,dividend,0.0457
 VLO,2005-08-08,dividend,0.0457
@@ -28305,6 +28331,7 @@ VRSK,2025-12-15,dividend,0.45
 VRSK,2026-03-13,dividend,0.5
 VRSK,2026-06-15,dividend,0.5
 VRSK,2026-09-15,dividend,0.5
+VRSK,2026-12-15,dividend,0.5
 VRSN,2010-12-16,dividend,3
 VRSN,2011-05-05,dividend,2.75
 VRSN,2025-05-19,dividend,0.77
