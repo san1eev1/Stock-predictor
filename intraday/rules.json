@@ -1,0 +1,101 @@
+{
+ "target": "intraday",
+ "adopted": true,
+ "shadow": {
+  "waiting": 1,
+  "needed": 5
+ },
+ "candidate": {
+  "n_long": 5,
+  "n_short": 5,
+  "stop_loss": 1.5,
+  "target": 3.0,
+  "skip_quantile": 0.7
+ },
+ "rules": {
+  "n_long": 5,
+  "n_short": 5,
+  "stop_loss": 1.0,
+  "target": 2.0,
+  "skip_quantile": 0.7,
+  "min_prob": 0.0,
+  "unusual": "off",
+  "max_gap": 0.0,
+  "skip_friday": false,
+  "avoid_results": false,
+  "avoid_expiry": false
+ },
+ "day_profit_recent": -116.60357190071618,
+ "day_profit_before": -53.42318286241165,
+ "current_day_profit_recent": -116.60357190071618,
+ "tested": 78,
+ "holdout_days": 60,
+ "day_profit_holdout": -34.62886055833313,
+ "current_day_profit_holdout": -34.62886055833313,
+ "trade_days": 0.39166666666666666,
+ "profitable": false,
+ "top": [
+  {
+   "n_long": 5,
+   "n_short": 5,
+   "stop": 1.5,
+   "target": 3.0,
+   "skip": 0.7,
+   "min_prob": 0.5,
+   "recent": -1,
+   "before": -4,
+   "holdout": -6,
+   "trade_days": 0.21
+  },
+  {
+   "n_long": 5,
+   "n_short": 5,
+   "stop": 1.5,
+   "target": 3.0,
+   "skip": 0.7,
+   "min_prob": 0.5,
+   "recent": -3,
+   "before": -4,
+   "holdout": -6,
+   "trade_days": 0.22
+  },
+  {
+   "n_long": 5,
+   "n_short": 5,
+   "stop": 1.5,
+   "target": 3.0,
+   "skip": 0.7,
+   "min_prob": 0.5,
+   "recent": -3,
+   "before": -3,
+   "holdout": -6,
+   "trade_days": 0.24
+  },
+  {
+   "n_long": 5,
+   "n_short": 5,
+   "stop": 1.5,
+   "target": 3.0,
+   "skip": 0.7,
+   "min_prob": 0.5,
+   "recent": -5,
+   "before": -3,
+   "holdout": -6,
+   "trade_days": 0.24
+  },
+  {
+   "n_long": 5,
+   "n_short": 5,
+   "stop": 1.5,
+   "target": 3.0,
+   "skip": 0.7,
+   "min_prob": 0.5,
+   "recent": -5,
+   "before": -3,
+   "holdout": -8,
+   "trade_days": 0.29
+  }
+ ],
+ "period": "2025-09-30 to 2026-12-18",
+ "updated": "2026-12-18T20:42:57"
+}

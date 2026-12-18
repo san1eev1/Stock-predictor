@@ -1,0 +1,241 @@
+{
+ "features": [
+  "log_qib",
+  "log_nii",
+  "log_rii",
+  "log_size_cr",
+  "nifty_20d",
+  "recent_listings"
+ ],
+ "mean": [
+  3.303225472746753,
+  2.9589384711511775,
+  2.037457527399962,
+  6.4761604649006985,
+  0.0050241175997603246,
+  0.14249077924748774
+ ],
+ "std": [
+  1.6186625268196648,
+  1.8741668998150969,
+  1.212036590036087,
+  0.8721289794715081,
+  0.03814144412384605,
+  0.14187028496145623
+ ],
+ "w": [
+  1.0905075365913637,
+  1.0447203731799282,
+  0.5290177860692421,
+  0.06670208305478427,
+  0.3427592938669495,
+  0.1126130640285505,
+  -0.08576975673197525
+ ],
+ "info": {
+  "ipos": 449,
+  "since": "2003-01-02",
+  "base_rate": 0.6726057906458798,
+  "qib_buckets": [
+   {
+    "lo": 0.0,
+    "hi": 3.0,
+    "n": 83,
+    "listed_up": 0.2891566265060241,
+    "median_gain": -0.03360360360360359
+   },
+   {
+    "lo": 3.0,
+    "hi": 10.0,
+    "n": 77,
+    "listed_up": 0.4025974025974026,
+    "median_gain": -0.0058743169398906
+   },
+   {
+    "lo": 10.0,
+    "hi": 50.0,
+    "n": 87,
+    "listed_up": 0.632183908045977,
+    "median_gain": 0.05083014048531287
+   },
+   {
+    "lo": 50.0,
+    "hi": 100.0,
+    "n": 63,
+    "listed_up": 0.9206349206349206,
+    "median_gain": 0.29095744680851054
+   },
+   {
+    "lo": 100.0,
+    "hi": Infinity,
+    "n": 139,
+    "listed_up": 0.9640287769784173,
+    "median_gain": 0.36285878300803676
+   }
+  ],
+  "recent_listings_now": 0.08243038246669532,
+  "recent": [
+   {
+    "symbol": "MAHACOAL",
+    "company": "Mahanadi Coalfields Limited",
+    "listing_date": "2026-11-27T00:00:00.000",
+    "issue_price": 136.0,
+    "qib_x": 4.9489013949,
+    "total_x": 1.5184261028,
+    "gain_open": -0.0147058824,
+    "gain_close": -0.0257352941
+   },
+   {
+    "symbol": "FOODLINK",
+    "company": "Foodlink F&B Holdings (India) Limited",
+    "listing_date": "2026-12-03T00:00:00.000",
+    "issue_price": 191.0,
+    "qib_x": 1.7837143056,
+    "total_x": 3.0796975534,
+    "gain_open": 0.0052356021,
+    "gain_close": 0.0035602094
+   },
+   {
+    "symbol": "SWARA",
+    "company": "Swara Baby Products Limited",
+    "listing_date": "2026-12-09T00:00:00.000",
+    "issue_price": 111.0,
+    "qib_x": 1.6000314836,
+    "total_x": 0.6639133073,
+    "gain_open": 0.0099099099,
+    "gain_close": -0.0336036036
+   },
+   {
+    "symbol": "ENCUBE",
+    "company": "Encube Ethicals Limited",
+    "listing_date": "2026-12-10T00:00:00.000",
+    "issue_price": 657.0,
+    "qib_x": 226.3609188562,
+    "total_x": 81.8384676932,
+    "gain_open": 0.4383561644,
+    "gain_close": 0.5171232877
+   },
+   {
+    "symbol": "INTEGRIS",
+    "company": "Integris Medtech Limited",
+    "listing_date": "2026-12-11T00:00:00.000",
+    "issue_price": 473.0,
+    "qib_x": 1.5284467526,
+    "total_x": 1.9541667599,
+    "gain_open": 0.0147991543,
+    "gain_close": 0.0645877378
+   },
+   {
+    "symbol": "TMCINDIA",
+    "company": "TMC Transformers (India) Limited",
+    "listing_date": "2026-12-11T00:00:00.000",
+    "issue_price": 642.0,
+    "qib_x": 1.8811623127,
+    "total_x": 3.3210525596,
+    "gain_open": 0.0903426791,
+    "gain_close": 0.199376947
+   },
+   {
+    "symbol": "TRAVELPLUS",
+    "company": "Travelstack Tech Limited",
+    "listing_date": "2026-12-11T00:00:00.000",
+    "issue_price": 175.0,
+    "qib_x": 1.4244032633,
+    "total_x": 0.9588674724,
+    "gain_open": -0.0062857143,
+    "gain_close": -0.0337714286
+   },
+   {
+    "symbol": "GUJVICTORY",
+    "company": "Gujarat Victory Forgings Limited",
+    "listing_date": "2026-12-14T00:00:00.000",
+    "issue_price": 152.0,
+    "qib_x": 1.4452351351,
+    "total_x": 2.9835135135,
+    "gain_open": 0.0,
+    "gain_close": -0.0078289474
+   },
+   {
+    "symbol": "MILEGEARS",
+    "company": "Milestone Gears Limited",
+    "listing_date": "2026-12-15T00:00:00.000",
+    "issue_price": 222.0,
+    "qib_x": 2.7234752678,
+    "total_x": 1.006666333,
+    "gain_open": 0.0225225225,
+    "gain_close": 0.0381981982
+   },
+   {
+    "symbol": "INCRDFIN",
+    "company": "InCred Holdings Limited",
+    "listing_date": "2026-12-16T00:00:00.000",
+    "issue_price": 130.0,
+    "qib_x": 13.0498722861,
+    "total_x": 4.4050243637,
+    "gain_open": -0.0015384615,
+    "gain_close": 0.0853076923
+   },
+   {
+    "symbol": "VERITASFIN",
+    "company": "Veritas Finance Limited",
+    "listing_date": "2026-12-16T00:00:00.000",
+    "issue_price": 351.0,
+    "qib_x": 3.065520128,
+    "total_x": 1.0612965536,
+    "gain_open": -0.0740740741,
+    "gain_close": -0.1088319088
+   },
+   {
+    "symbol": "LALBABA",
+    "company": "Lalbaba Engineering Limited",
+    "listing_date": "2026-12-17T00:00:00.000",
+    "issue_price": 422.0,
+    "qib_x": 141.1118919909,
+    "total_x": 62.7125013783,
+    "gain_open": 0.256042654,
+    "gain_close": 0.279028436
+   },
+   {
+    "symbol": "FIBE",
+    "company": "Social Worth Technologies Limited",
+    "listing_date": "2026-12-17T00:00:00.000",
+    "issue_price": 179.0,
+    "qib_x": 7.369535962,
+    "total_x": 2.7937824841,
+    "gain_open": -0.0058659218,
+    "gain_close": 0.0795530726
+   },
+   {
+    "symbol": "PRISMOYO",
+    "company": "Oravel Stays Limited",
+    "listing_date": "2026-12-18T00:00:00.000",
+    "issue_price": 13.0,
+    "qib_x": 1.5768702048,
+    "total_x": 1.744912847,
+    "gain_open": 0.0384615385,
+    "gain_close": 0.1292307692
+   },
+   {
+    "symbol": "ATOMBERG",
+    "company": "Atomberg Technologies Limited",
+    "listing_date": "2026-12-18T00:00:00.000",
+    "issue_price": 127.0,
+    "qib_x": 143.6117502674,
+    "total_x": 132.5531725294,
+    "gain_open": 0.3070866142,
+    "gain_close": 0.4021259843
+   }
+  ],
+  "walk_forward": {
+   "ipos": 385,
+   "all_listed_up": 0.6805194805194805,
+   "all_median_gain": 0.11470588235294121,
+   "apply_n": 240,
+   "apply_listed_up": 0.8666666666666667,
+   "apply_median_gain": 0.27878866595900553,
+   "avoid_n": 111,
+   "avoid_listed_up": 0.32432432432432434,
+   "avoid_median_gain": -0.022666666666666613
+  }
+ }
+}
