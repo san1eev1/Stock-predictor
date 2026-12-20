@@ -31,3 +31,4 @@ Status: new → studied (see repository_matrix.md) → technique tested (experim
 | 2026-10-22 | [bqth29/simulated-bifurcation-algorithm](https://github.com/bqth29/simulated-bifurcation-algorithm) | 170 | MIT | 2026-01-16 | Python CPU/GPU implementation of the Simulated Bifurcation (SB) algorithm to solve quadratic optimization prob | studied (round 3) |
 | 2026-10-25 | [shiyu-coder/Kronos](https://github.com/shiyu-coder/Kronos) | — | MIT? | — | OHLCV foundation model (lead from awesome-quant-ai) | new: needs a compute test |
 | 2026-10-25 | [Tapetide-hq/nse-bse-indian-stock-market-data-mcp](https://github.com/Tapetide-hq/nse-bse-indian-stock-market-data-mcp) | — | — | — | NSE/BSE shareholding, FII/DII flows | new: data source lead |
+| 2026-12-20 | [Linus-Ma/CryptoPerpML](https://github.com/Linus-Ma/CryptoPerpML) | 355 | none | 2026-12-14 | Deep learning CTA system for cryptocurrency perpetual futures. Quantitative research and systematic trading wi | new |
