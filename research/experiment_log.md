@@ -314,3 +314,18 @@ Close model, all 2,458 walk-forward days, held 9:45 -> 15:15, net per position.
 Conclusion: after the edge decay the picks pay after costs as futures (~0.10%), not as cash
 MIS at 0.21% unless real spreads are near 0.02%; intraday cash trades now log the measured
 bid/ask (quotes table) to settle that.
+
+## E-021 Strong-signal days x mix x costs (2026-12-23, research run 51126292599)
+P&L per CALENDAR day per rupee (skipped days = 0), close model, all 2,458 days, last 2 years.
+Pre-registered: apply to the cash books only if last-2y daily P&L > 0 with t >= 2 and paired
+t >= 2 vs every-day 3+3.
+- Cash 0.21%: 3+3 every day -1.7 bp (t -0.4; 2026 -7.4); strongest 18% of days +2.3 (t 1.4;
+  2026 +0.8); 1+3 strongest 18% +3.1 (t 1.2); 0+3 every day +6.2 (t 0.9). Nothing passes.
+- Cash 0.13%: 3+3 every day +6.3 (t 1.7); 0+3 every day +14.2 (t 2.0).
+- Futures 0.10%: 3+3 every day +9.3 (t 2.5; 2026 +3.6); 1+3 +12.9 (t 2.3); 0+3 +17.2 (t 2.4);
+  skipping weak days lowers futures P&L (costs already low). Passes.
+Applied: the futures book (same picks, ~0.10% costs) trades every day - the configuration that
+passes. Cash books follow the nightly tuned weak-day skip again (skip_quantile 0.7 now; the
+'trade every day' override is off by default): the best cash option, positive in 2026 but not
+significant. Cash intraday is not expected to be clearly profitable at 0.21% after the edge
+decay; the measured bid/ask (quotes) decides whether real costs are nearer 0.13%.
