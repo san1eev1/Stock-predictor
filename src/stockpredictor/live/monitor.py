@@ -531,7 +531,11 @@ class Monitor:
             return
         ctx = self.ctx()
         active = store.tradable(ctx.universe)
-        f30 = intraday_bars.first30(self.prices, active, now.date())
+        try:
+            f30 = intraday_bars.first30(self.prices, active, now.date())
+        except Exception:
+            _set(self.conn, "id_last_picks", "")    # a data failure must not end the day:
+            raise                                   # retried in 5 minutes
         if len(f30) < 0.8 * len(active):
             log.warning("Intraday: first-30-minute data for only %s of %s stocks - retrying in "
                         "5 minutes", len(f30), len(active))

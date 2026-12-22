@@ -134,6 +134,8 @@ def yahoo_bars(symbols: list[str], period: str = "60d",
                 part = df[t] if len(tickers) > 1 else df
             except KeyError:
                 continue
+            if "Close" not in part.columns:     # Yahoo sometimes returns an empty frame
+                continue
             part = part.dropna(subset=["Close"])
             if part.empty:
                 continue
