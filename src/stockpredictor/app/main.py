@@ -551,6 +551,90 @@ def _us_quotes(symbols: tuple[str, ...], slot: str) -> dict[str, float]:
         return {k: v for k, v in pool.map(one, symbols) if v is not None}
 
 
+@st.cache_data(ttl=3600, show_spinner=False)
+def _asset_prices(hour: str) -> pd.DataFrame:
+    from stockpredictor.paper import assets as A
+
+    return A.prices()
+
+
+def page_assets():
+    from stockpredictor.paper import assets as A
+
+    st.title("Index & metals")
+    if st.button("Refresh prices", icon=":material/refresh:", help="Get the latest closes now"):
+        _asset_prices.clear()
+    st.caption(f"Nifty 50, gold and silver through their NSE ETFs (NiftyBees, GoldBees, "
+               f"SilverBees). Two books with ₹{A.CAPITAL:,.0f} each, a third per ETF: **buy and "
+               f"hold**, and a **trend filter** that holds an ETF only while it closed above its "
+               f"200-day average the day before, otherwise that third waits in cash. Trades at the "
+               f"close, whole units, Zerodha delivery costs. Started {A.START:%d %b %Y}; rebuilt "
+               f"from daily closes, so it is right even when the Mac was off. Paper only.")
+    try:
+        px = _asset_prices(f"{now_ist():%Y-%m-%d %H}")
+    except Exception as exc:
+        st.warning(f"Prices unavailable ({str(exc)[:100]}). Try again shortly.")
+        return
+    if px.empty:
+        st.warning("No prices from Yahoo right now.")
+        return
+    last = {a: px[a].dropna() for a in A.ASSETS if a in px}
+    started = px.index[-1] >= pd.Timestamp(A.START)
+    for key, label in A.STRATEGIES.items():
+        b = A.simulate(px, key, A.START)
+        st.subheader(label)
+        if not started or b.equity.empty:
+            plan = [A.ASSETS[a].split(" (")[0] for a, on in b.signal.items() if on]
+            st.caption(f"Starts {A.START:%d %b}: first buys at that close: "
+                       f"{', '.join(plan) or 'none (every ETF is below its 200-day average)'}.")
+            continue
+        eq = float(b.equity.iloc[-1])
+        inv = sum(b.units[a] * float(last[a].iloc[-1]) for a in last)
+        UI.cards([UI.gain_card("Book gain since start", eq - A.CAPITAL, A.CAPITAL, scale=0.1),
+                  UI.share_card("Invested", inv, eq, f"₹{inv:,.0f}",
+                                f"{sum(1 for u in b.units.values() if u)} of 3 ETFs"),
+                  UI.card("Cash", f"₹{b.cash:,.0f}", "waiting", b.cash / eq if eq else 0, "neutral",
+                          f"{b.cash / eq:.0%}" if eq else "")])
+        rows = []
+        for a, name in A.ASSETS.items():
+            if a not in last:
+                continue
+            p = float(last[a].iloc[-1])
+            s = last[a].rolling(A.SMA_DAYS).mean().iloc[-1]
+            rows.append({"ETF": name, "Units": b.units[a], "Price (₹)": round(p, 2),
+                         "Value (₹)": round(b.units[a] * p),
+                         "vs 200-day avg": f"{p / s - 1:+.1%}" if pd.notna(s) else "",
+                         "Tomorrow": ("hold" if b.units[a] else "buy") if b.signal.get(a)
+                         else ("sell" if b.units[a] else "stay in cash")})
+        st.dataframe(pd.DataFrame(rows), hide_index=True, use_container_width=True)
+        if not b.trades.empty:
+            with st.expander(f"Trades ({len(b.trades)})"):
+                t = b.trades.sort_values("date", ascending=False).copy()
+                t["date"] = t["date"].dt.strftime("%d %b %Y")
+                t["asset"] = t["asset"].map(A.ASSETS)
+                st.dataframe(t.round(2), hide_index=True, use_container_width=True)
+    with st.expander("History: how both rules did since 2010", expanded=not started):
+        st.caption("The same rules replayed on past closes (silver's third waits in cash until "
+                   "SilverBees listed in Feb 2022). Past results, not a forecast.")
+        curves, rows = {}, []
+        for key, label in A.STRATEGIES.items():
+            e = A.simulate(px, key, "2010-01-01").equity
+            curves[label] = e
+            s = A.stats(e)
+            rows.append({"Rule": label, "Yearly return": f"{s['cagr']:.1%}",
+                         "Worst fall": f"{s['max_dd']:.0%}", "₹1 lakh became": f"₹{e.iloc[-1]:,.0f}"})
+        n = px["NIFTY50"].dropna() if "NIFTY50" in px else pd.Series(dtype=float)
+        n = n[n.index >= "2010-01-01"]
+        if len(n):
+            curves["Nifty 50 index"] = n / n.iloc[0] * A.CAPITAL
+            s = A.stats(curves["Nifty 50 index"])
+            rows.append({"Rule": "Nifty 50 index (no costs, no dividends)",
+                         "Yearly return": f"{s['cagr']:.1%}", "Worst fall": f"{s['max_dd']:.0%}",
+                         "₹1 lakh became": f"₹{curves['Nifty 50 index'].iloc[-1]:,.0f}"})
+        st.dataframe(pd.DataFrame(rows), hide_index=True, use_container_width=True)
+        st.line_chart(pd.DataFrame(curves).ffill(), height=280)
+
+
 def page_us_paper():
     st.title("US stocks paper book")
     if st.button("Refresh prices", icon=":material/refresh:",
@@ -2338,6 +2422,7 @@ pages = {
         st.Page(page_optsell, url_path="option_selling", title="Option selling", icon=":material/hourglass_bottom:"),
         st.Page(page_paper_fno, url_path="paper_fno", title="F&O", icon=":material/candlestick_chart:"),
         st.Page(page_paper_longterm, url_path="paper_longterm", title="Long-term book", icon=":material/park:"),
+        st.Page(page_assets, url_path="index_metals", title="Index & metals", icon=":material/savings:"),
         st.Page(page_us_paper, url_path="paper_us", title="US book ($1,000)", icon=":material/public:")],
     "Picks & research": [
         st.Page(page_picks, url_path="longterm_picks", title="Long-term picks", icon=":material/trending_up:"),

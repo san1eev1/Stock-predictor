@@ -90,6 +90,59 @@ def open_issues(s: requests.Session) -> pd.DataFrame:
     return parse_issues(rows).drop_duplicates("symbol")
 
 
+# --- BSE ---------------------------------------------------------------------------------
+# BSE's site API sits behind bot protection that refuses plain Python clients, so it is
+# fetched with a browser-like client (curl_cffi, already installed with yfinance).
+BSE_API = "https://api.bseindia.com/BseIndiaAPI/api/"
+BSE_COLS = ["company", "platform", "start", "end", "price_low", "price_high", "issue_shares",
+            "face_value", "bse_code", "url"]
+
+
+def parse_bse_issues(rows: list[dict]) -> pd.DataFrame:
+    """BSE 'public issues' rows -> IPOs only (not buybacks, OFS or debt)."""
+    out = []
+    for r in rows or []:
+        if (r.get("IR_flag") or "").strip().upper() != "IPO":
+            continue
+        lo, hi = _band(r.get("Price_Band"))
+        out.append({"company": (r.get("Scrip_Name") or "").strip(),
+                    "platform": "sme" if (r.get("eXCHANGE_PLATFORM") or "").strip().upper() == "SME"
+                    else "mainboard",
+                    "start": pd.to_datetime(r.get("Start_Dt"), errors="coerce"),
+                    "end": pd.to_datetime(r.get("End_Dt"), errors="coerce"),
+                    "price_low": lo, "price_high": hi,
+                    "issue_shares": _num(r.get("IssueSize")), "face_value": _num(r.get("Face_Val")),
+                    "bse_code": r.get("Scrip_cd"), "url": r.get("navigate_url")})
+    return pd.DataFrame(out, columns=BSE_COLS)
+
+
+def bse_open_issues(timeout: float = 20) -> pd.DataFrame:
+    """IPOs open or coming on BSE (mainboard and SME)."""
+    from curl_cffi import requests as cr
+
+    s = cr.Session(impersonate="chrome")
+    s.get("https://www.bseindia.com/", timeout=timeout)
+    r = s.get(BSE_API + "GetPublicIssue_par_updated/w?flag=1", timeout=timeout,
+              headers={"Referer": "https://www.bseindia.com/", "Origin": "https://www.bseindia.com",
+                       "Accept": "application/json, text/plain, */*"})
+    r.raise_for_status()
+    return parse_bse_issues(r.json().get("Table"))
+
+
+def _norm(name: str) -> str:
+    n = re.sub(r"[^a-z0-9 ]", " ", (name or "").lower())
+    n = re.sub(r"\b(limited|ltd|private|pvt|the)\b", " ", n)
+    return " ".join(n.split())
+
+
+def bse_only(bse: pd.DataFrame, nse: pd.DataFrame) -> pd.DataFrame:
+    """BSE IPOs that are not also in NSE's list (matched by company name)."""
+    if bse.empty:
+        return bse
+    known = {_norm(c) for c in (nse["company"] if not nse.empty and "company" in nse else [])}
+    return bse[~bse["company"].map(_norm).isin(known)].reset_index(drop=True)
+
+
 def parse_subscription(js: dict) -> dict:
     """Times subscribed per category from NSE's 'active category' table."""
     out = {"qib_x": None, "nii_x": None, "rii_x": None, "total_x": None, "shares_offered": None}

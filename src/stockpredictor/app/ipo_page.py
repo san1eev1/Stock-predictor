@@ -132,7 +132,7 @@ def render(issues: pd.DataFrame, err: str, model, indices: pd.DataFrame, today: 
     from stockpredictor.models import ipo as MIPO
 
     st.title("IPO analysis")
-    st.caption("Every mainboard IPO open or coming on NSE: its terms, live demand by investor type "
+    st.caption("Every IPO open or coming on NSE, then BSE-only issues below: terms, live demand by investor type "
                "and what each number means, a reading of the demand, and a final call from a "
                "model trained on how past NSE IPOs listed. Refreshes every 15 minutes.")
     with st.expander("How to read this page"):
@@ -165,8 +165,48 @@ def render(issues: pd.DataFrame, err: str, model, indices: pd.DataFrame, today: 
         n20 = float(n.iloc[-1] / n.iloc[-21] - 1) if len(n) > 21 else None
     for _, row in issues.iterrows():
         card(row, model, indices, today, n20, MIPO)
+    bse_section(issues, today)
     if model is not None:
         reliability(model.info)
+
+
+@st.cache_data(ttl=900, show_spinner=False)
+def _bse_issues(day: str) -> pd.DataFrame:
+    from stockpredictor.data import ipo as IPO
+
+    return IPO.bse_open_issues()
+
+
+def bse_section(nse: pd.DataFrame, today: pd.Timestamp) -> None:
+    """IPOs on BSE that NSE's list does not have (mostly BSE SME issues)."""
+    from stockpredictor.data import ipo as IPO
+
+    st.subheader("Also on BSE")
+    try:
+        bse = IPO.bse_only(_bse_issues(f"{today:%Y-%m-%d}"), nse)
+    except Exception as exc:                      # BSE's site refuses or is slow: skip it
+        st.caption(f"BSE did not answer ({str(exc)[:100]}). Try again in a few minutes.")
+        return
+    if bse.empty:
+        st.caption("Every IPO open on BSE is also listed above.")
+        return
+    st.caption("IPOs open or coming on BSE only. BSE does not publish demand by investor type "
+               "here, so there is no model call: the reading above needs QIB/HNI/retail "
+               "subscription. SME issues are small and illiquid, with 2-lot minimums and "
+               "wide price swings after listing.")
+    show = pd.DataFrame({
+        "Company": bse["company"],
+        "Board": bse["platform"].map({"sme": "SME", "mainboard": "Mainboard"}),
+        "Opens": bse["start"].dt.strftime("%d %b"), "Closes": bse["end"].dt.strftime("%d %b"),
+        "Status": [("Open" if s <= today <= e else "Coming" if s > today else "Closed")
+                   if pd.notna(s) and pd.notna(e) else "" for s, e in zip(bse["start"], bse["end"])],
+        "Price (₹)": [f"{lo:,.0f}–{hi:,.0f}" if lo and hi and lo != hi else f"{hi or lo or 0:,.0f}"
+                      for lo, hi in zip(bse["price_low"], bse["price_high"])],
+        "Size (₹ cr)": [round(q * (hi or lo or 0) / 1e7, 1) if q else None
+                        for q, lo, hi in zip(bse["issue_shares"], bse["price_low"], bse["price_high"])],
+        "Details": bse["url"]})
+    st.dataframe(show, hide_index=True, use_container_width=True,
+                 column_config={"Details": st.column_config.LinkColumn("Details", display_text="BSE page")})
 
 
 def card(row: pd.Series, model, indices, today, n20, MIPO) -> None:
