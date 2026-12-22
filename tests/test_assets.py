@@ -53,3 +53,17 @@ def test_bse_issues_parse_and_dedupe():
     assert b.loc[0, "platform"] == "sme" and b.loc[1, "price_high"] == 539
     nse = pd.DataFrame({"company": ["Anjali Labtech Ltd"]})
     assert list(IPO.bse_only(b, nse)["company"]) == ["Krishna Buildspace Limited"]
+
+
+def test_deal_and_pledge_parsing():
+    from stockpredictor.data import deals as D
+
+    text = ("Date,Symbol,Security Name,Client Name,Buy/Sell,Quantity Traded,"
+            "Trade Price / Wght. Avg. Price,Remarks\n21-DEC-2026,ACOL,Aditya,YASH PATEL,BUY,102000,98.08,-\n")
+    d = D.parse_deals(text)
+    assert d.iloc[0][["symbol", "side", "qty"]].tolist() == ["ACOL", "buy", 102000]
+    assert D.parse_deals("Date,Symbol,Security Name,Client Name,Buy/Sell,Quantity Traded,"
+                         "Trade Price / Wght. Avg. Price\nNO RECORDS,,,,,,\n").empty
+    p = D.parse_pledge([{"comName": "X Ltd", "percPromoterHolding": " 45.0", "percPromoterShares": "10",
+                         "percTotShares": "4.5", "broadcastDt": "21-Dec-2026"}], "2026-12-22")
+    assert p.iloc[0]["pledged_of_promoter_pct"] == 10

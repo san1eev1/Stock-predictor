@@ -171,6 +171,13 @@ def cmd_fiidii_update(settings, args) -> None:
     print(f"FII/DII flows: {fiidii.update(Path(args.dir))} new rows")
 
 
+def cmd_deals_update(settings, args) -> None:
+    """Today's NSE bulk and block deals and promoter pledges -> deals/ in the git store."""
+    from stockpredictor.data import deals
+
+    print(f"Deals and pledges: {deals.update(Path(args.dir))}")
+
+
 def cmd_preopen_update(settings, args) -> None:
     """Today's NSE pre-open auction -> preopen/<year>.csv in the git store."""
     from stockpredictor import store
@@ -1189,6 +1196,8 @@ ARG_COMMANDS = {
     "ipo-update": (cmd_ipo_update, "NSE IPO list and subscription (git store)", _dir_arg),
     "train-ipo": (cmd_train_ipo, "Learn from past IPO listings", _dir_arg),
     "fiidii-update": (cmd_fiidii_update, "Today's NSE FII/DII flows (git store)", _dir_arg),
+    "deals-update": (cmd_deals_update, "Today's NSE bulk/block deals and pledges (git store)",
+                     _dir_arg),
     "preopen-update": (cmd_preopen_update, "Today's NSE pre-open auction (git store)", _dir_arg),
     "mac-train": (cmd_mac_train, "The Mac's daily training on all history (own process)",
                   _dir_arg),

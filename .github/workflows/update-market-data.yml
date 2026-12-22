@@ -73,6 +73,8 @@ jobs:
             || echo "::warning::IPO data failed (NSE may block cloud servers)"
           python -m stockpredictor fiidii-update --dir market-data \
             || echo "::warning::FII/DII flows failed (NSE may block cloud servers)"
+          python -m stockpredictor deals-update --dir market-data \
+            || echo "::warning::bulk/block deals or pledges failed"
           python -m stockpredictor preopen-update --dir market-data \
             || echo "::warning::pre-open data failed (NSE may block cloud servers)"
           # NSE delivery share: newest days first, then history back to 2005 in chunks.
