@@ -1246,6 +1246,7 @@ ALB,2025-12-12,dividend,0.405
 ALB,2026-03-13,dividend,0.405
 ALB,2026-06-12,dividend,0.405
 ALB,2026-09-11,dividend,0.41
+ALB,2026-12-18,dividend,0.41
 ALL,2005-03-09,dividend,0.32
 ALL,2005-05-26,dividend,0.32
 ALL,2005-08-29,dividend,0.32
@@ -2645,6 +2646,7 @@ AVGO,2025-12-22,dividend,0.65
 AVGO,2026-03-23,dividend,0.65
 AVGO,2026-06-22,dividend,0.65
 AVGO,2026-09-21,dividend,0.65
+AVGO,2026-12-21,dividend,0.72
 AVY,2005-02-28,dividend,0.38
 AVY,2005-05-27,dividend,0.38
 AVY,2005-09-02,dividend,0.38
@@ -8023,6 +8025,7 @@ DOC,2026-08-17,dividend,0.102
 DOC,2026-09-14,dividend,0.102
 DOC,2026-10-19,dividend,0.102
 DOC,2026-11-13,dividend,0.102
+DOC,2026-12-18,dividend,0.102
 DOV,2005-02-24,dividend,0.1073
 DOV,2005-05-26,dividend,0.1073
 DOV,2005-08-29,dividend,0.114
@@ -8379,6 +8382,7 @@ DTE,2025-12-15,dividend,1.165
 DTE,2026-03-16,dividend,1.165
 DTE,2026-06-22,dividend,1.165
 DTE,2026-09-21,dividend,1.165
+DTE,2026-12-21,dividend,1.245
 DUK,2005-02-09,dividend,0.4794
 DUK,2005-05-11,dividend,0.4794
 DUK,2005-08-10,dividend,1.6213
@@ -12746,6 +12750,7 @@ HBAN,2025-12-18,dividend,0.155
 HBAN,2026-03-18,dividend,0.155
 HBAN,2026-06-17,dividend,0.155
 HBAN,2026-09-17,dividend,0.155
+HBAN,2026-12-18,dividend,0.155
 HCA,2012-02-14,dividend,2
 HCA,2012-10-31,dividend,2.5
 HCA,2012-12-13,dividend,2
@@ -14117,6 +14122,7 @@ IFF,2025-12-19,dividend,0.4
 IFF,2026-03-20,dividend,0.4
 IFF,2026-06-18,dividend,0.4
 IFF,2026-09-18,dividend,0.4
+IFF,2026-12-18,dividend,0.4
 ILMN,2008-09-23,split,2
 ILMN,2024-06-25,split,1.028
 INTC,2005-02-03,dividend,0.08
@@ -14964,6 +14970,7 @@ JCI,2025-06-23,dividend,0.37
 JCI,2026-03-16,dividend,0.4
 JCI,2026-06-15,dividend,0.4
 JCI,2026-09-21,dividend,0.4
+JCI,2026-12-21,dividend,0.4
 JKHY,2005-02-10,dividend,0.045
 JKHY,2005-05-05,dividend,0.045
 JKHY,2005-09-06,dividend,0.045
@@ -20890,6 +20897,7 @@ OMC,2025-12-19,dividend,0.8
 OMC,2026-03-11,dividend,0.8
 OMC,2026-06-10,dividend,0.8
 OMC,2026-09-18,dividend,0.8
+OMC,2026-12-18,dividend,0.8
 ORCL,2009-04-06,dividend,0.05
 ORCL,2009-07-13,dividend,0.05
 ORCL,2009-10-09,dividend,0.05
@@ -21280,6 +21288,7 @@ PCAR,2026-02-11,dividend,0.33
 PCAR,2026-05-13,dividend,0.35
 PCAR,2026-08-12,dividend,0.35
 PCAR,2026-11-10,dividend,0.35
+PCAR,2026-12-18,dividend,1.8
 PCG,2005-03-29,dividend,0.3
 PCG,2005-06-28,dividend,0.3
 PCG,2005-09-29,dividend,0.3
