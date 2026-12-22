@@ -218,7 +218,8 @@ def run_picks(conn: sqlite3.Connection, feats_today: pd.DataFrame, model: MI.Int
               strengths: pd.Series | None = None,
               costs: IntradayCosts = DEFAULT_INTRADAY_COSTS, horizon: str = HORIZON,
               candles: bool = False, at: str = "09:45",
-              news_tone: dict[str, float] | None = None) -> dict:
+              news_tone: dict[str, float] | None = None,
+              slips: dict[str, float] | None = None) -> dict:
     """Score, pick, save predictions and open paper trades at live prices (in `horizon`'s
     own book, fresh each day)."""
     E.ensure_account(conn, capital, horizon)
@@ -302,11 +303,13 @@ def run_picks(conn: sqlite3.Connection, feats_today: pd.DataFrame, model: MI.Int
         if qty <= 0:
             continue
         budget -= qty * entry
-        c = costs.cost("buy" if sign > 0 else "sell", qty * entry)
+        slip = (slips or {}).get(p["symbol"])    # measured half-spread, else the default
+        c = costs.cost("buy" if sign > 0 else "sell", qty * entry, slip)
         conn.execute(
             "INSERT INTO paper_trades (horizon, symbol, side, qty, entry_time, entry_price, costs, "
-            "status, reason, stop_loss, target) VALUES (?, ?, ?, ?, ?, ?, ?, 'open', ?, ?, ?)",
-            (horizon, p["symbol"], p["side"], qty, f"{stamp} {at}", entry, c, f"{at} pick", stop, target))
+            "status, reason, stop_loss, target, slip) VALUES (?, ?, ?, ?, ?, ?, ?, 'open', ?, ?, ?, ?)",
+            (horizon, p["symbol"], p["side"], qty, f"{stamp} {at}", entry, c, f"{at} pick", stop,
+             target, slip))
         conn.execute("UPDATE paper_accounts SET cash = cash - ? WHERE horizon = ?",
                      (qty * entry + c, horizon))
         opened.append(f"{p['side'].upper():5} {p['symbol']} {qty} @ {entry:.2f}")
@@ -406,7 +409,8 @@ def open_trades(conn: sqlite3.Connection, horizon: str = HORIZON) -> list[sqlite
 def close_trade(conn, t, price: float, reason: str, stamp: str,
                 costs: IntradayCosts = DEFAULT_INTRADAY_COSTS) -> str:
     sign = 1 if t["side"] == "long" else -1
-    c = costs.cost("sell" if sign > 0 else "buy", t["qty"] * price)
+    slip = t["slip"] if "slip" in t.keys() else None     # the spread measured at entry
+    c = costs.cost("sell" if sign > 0 else "buy", t["qty"] * price, slip)
     gross = sign * (price - t["entry_price"]) * t["qty"]
     conn.execute("UPDATE paper_trades SET exit_time = ?, exit_price = ?, costs = costs + ?, pnl = ?, "
                  "status = 'closed', exit_reason = ? WHERE id = ?",

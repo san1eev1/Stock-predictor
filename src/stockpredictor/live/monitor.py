@@ -556,13 +556,18 @@ class Monitor:
                                  len(feats))
         tone = self.news_tone(ctx, now)
         too_late = now.time() > time(*PI.LATEST_ENTRY)
-        if too_late:     # picks are still made and judged; nothing is traded on a stale signal
-            from dataclasses import replace as _replace
+        from dataclasses import replace as _replace
 
+        if too_late:     # picks are still made and judged; nothing is traded on a stale signal
             rules = _replace(rules, n_long=0, n_short=0)
+            slips = {}
+        else:            # the real cost of crossing each stock's spread right now
+            spreads = getattr(self.prices, "half_spreads", None)
+            slips = spreads(sorted(feats["symbol"]), self.conn,
+                            now.strftime("%Y-%m-%d %H:%M")) if spreads else {}
         r = PI.run_picks(self.conn, feats, trade_view, prices, pd.Timestamp(now.date()), rules,
                          self.capital_intraday, negative, strengths, at=now.strftime("%H:%M"),
-                         news_tone=tone)
+                         news_tone=tone, slips=slips)
         if close_model is not None:              # second book: 9:45 -> 15:15, its own rules
             crules, _ = PI.get_rules(self.conn, PI.CLOSE_HORIZON, capital=self.capital_intraday)
             cstrengths = PI.recent_strengths(close_model, self.store_dir, ctx, crules) \
@@ -575,7 +580,8 @@ class Monitor:
                 crules = _replace(crules, n_long=0, n_short=0)
             rc = PI.run_picks(self.conn, feats, close_view, prices, pd.Timestamp(now.date()),
                               crules, self.capital_intraday, negative, cstrengths,
-                              horizon=PI.CLOSE_HORIZON, at=now.strftime("%H:%M"), news_tone=tone)
+                              horizon=PI.CLOSE_HORIZON, at=now.strftime("%H:%M"), news_tone=tone,
+                              slips=slips)
             log.info("Intraday picks (until close): %s", "skip today (weak signal)"
                      if rc["skipped"] else "; ".join(rc["picks"]) or "none")
             if too_late:

@@ -90,6 +90,25 @@ class LivePrices:
         self.source = "yahoo"
         return prices
 
+    def half_spreads(self, symbols: list[str], conn=None, stamp: str = "") -> dict[str, float]:
+        """Measured cost of crossing the spread: half the best bid-ask gap as a share of the
+        mid price, per stock (clipped to 0.01%-0.5%). Saved to `quotes` when `conn` is given.
+        {} if Angel One cannot answer: callers then use the default slippage."""
+        try:
+            client = self._angel_client()
+            if client is None:
+                return {}
+            q = client.quotes({s: self._tokens[s] for s in set(symbols) if s in self._tokens})
+        except Exception as exc:
+            log.warning("bid/ask quotes unavailable (%s): default slippage", exc)
+            return {}
+        if conn is not None and q:
+            conn.executemany("INSERT OR REPLACE INTO quotes VALUES (?, ?, ?, ?, ?)",
+                             [(stamp, s, b, a, l) for s, (b, a, l) in q.items()])
+            conn.commit()
+        return {s: min(0.005, max(0.0001, (a - b) / 2 / ((a + b) / 2)))
+                for s, (b, a, _) in q.items()}
+
     def market_is_live(self) -> bool | None:
         """True if NSE traded today, False on a holiday, None if we can't tell yet
         (e.g. a failed request) - callers treat None as open and ask again later."""

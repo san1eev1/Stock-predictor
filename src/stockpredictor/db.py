@@ -92,6 +92,13 @@ CREATE TABLE IF NOT EXISTS predictions (
 );
 
 -- Paper trades generated from predictions (horizon: longterm, longterm_short, intraday)
+CREATE TABLE IF NOT EXISTS quotes (           -- best bid/ask when intraday trades are placed
+    stamp TEXT NOT NULL,
+    symbol TEXT NOT NULL,
+    bid REAL, ask REAL, ltp REAL,
+    PRIMARY KEY (stamp, symbol)
+);
+
 CREATE TABLE IF NOT EXISTS paper_trades (
     id             INTEGER PRIMARY KEY AUTOINCREMENT,
     horizon        TEXT NOT NULL,
@@ -294,6 +301,7 @@ def connect(db_path: Path) -> sqlite3.Connection:
 
 # Columns added after a table was first released: (table, column, type).
 MIGRATIONS = [
+    ("paper_trades", "slip", "REAL"),          # measured half-spread per order (intraday)
     ("daily_prices", "adj_close", "REAL"),
     ("stocks", "tradable", "INTEGER NOT NULL DEFAULT 1"),
     ("predictions", "nifty_entry", "REAL"),

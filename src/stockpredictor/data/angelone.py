@@ -166,6 +166,28 @@ class AngelDataClient:
             time.sleep(0.4)
         return out
 
+    def quotes(self, tokens: dict[str, str]) -> dict[str, tuple[float, float, float]]:
+        """Best bid, best ask and last price: {symbol: token} -> {symbol: (bid, ask, ltp)}
+        (FULL market data, 50 per request)."""
+        by_token = {t: s for s, t in tokens.items()}
+        out, items = {}, list(by_token)
+        for i in range(0, len(items), 50):
+            resp = self._require_login().getMarketData("FULL", {"NSE": items[i:i + 50]})
+            if not resp or not resp.get("status"):
+                raise AngelOneError(f"Quotes failed: {resp and resp.get('message')}")
+            for row in resp["data"].get("fetched", []):
+                sym = by_token.get(str(row.get("symbolToken")))
+                depth = row.get("depth") or {}
+                try:
+                    bid = float(depth["buy"][0]["price"])
+                    ask = float(depth["sell"][0]["price"])
+                except (KeyError, IndexError, TypeError, ValueError):
+                    continue
+                if sym and bid > 0 and ask >= bid:
+                    out[sym] = (bid, ask, float(row.get("ltp") or 0))
+            time.sleep(0.4)
+        return out
+
     def candles(self, token: str, interval: str,
                 start: datetime, end: datetime, waits=(0, 2, 6, 15)) -> list[tuple]:
         """Return [(ts, open, high, low, close, volume), ...] for one request window."""

@@ -38,7 +38,7 @@ GRID = {
 LONGTERM_GRID = {**GRID, "mom_weight": [0.0, 0.25, 0.5, 0.75, 1.0],
                  "recency_half_life": [0.0, 3.0, 5.0, 10.0], "tail_weight": [0.0, 1.0, 2.0],
                  "rank_objective": [False, True], "top_features": [0, 25, 35],
-                 "select": ["gain", "perm"], "windows": [[0], [0, 156, 52]],
+                 "windows": [[0], [0, 156, 52]],   # (permutation selection lost in E-018)
                  # which chart-method groups (features/technical.py) the model may use
                  "chart_groups": [["trend"], ["trend", "volume"], ["trend", "oscillators"],
                                   ["trend", "candles"], ["trend", "statistics"],
@@ -54,8 +54,8 @@ INTRADAY_GRID = {**GRID, "tail_weight": [0.0, 1.0, 2.0], "peer_weight": [0.0, 0.
                  "recency_half_life_days": [0, 120, 250, 500],
                  "windows": [[0], [0, 750, 250]],   # ensemble over window lengths
                  "seasonality": [False, True],      # same-time-of-day features
-                 "feedback": [True, False],         # extra weight on judged paper picks
-                 "rank_objective": [False, True]}
+                 "feedback": [True, False]}         # extra weight on judged paper picks
+# Not tuned for intraday (E-018, 500 days): two-sided LambdaRank (IC paired t -5.1).
 # IC gain needed to switch settings. Re-running the same settings with another random
 # seed moves IC by about +/-0.004, so smaller "gains" are noise.
 MARGIN = 0.01

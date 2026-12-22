@@ -272,3 +272,28 @@ Changes:
   stops opening trades (picks still judged); paused now: news, reversal, stocks in play,
   candle book, and bought options (paused by hand with the reason above). Main books and
   futures are not guarded. Resume from Settings with a fresh record.
+
+## E-018 Model accuracy report experiments (2026-12-22, research runs 51039384466..51039440157)
+'Until close' model, 3 a side, 9:45 -> 15:15, net of 0.21%. Pre-registered rule: adopt if net
+paired t >= 3 vs the current settings.
+Edge by year (all 2,458 days: gross +34.9 bp, net +13.9 bp per position, t 7.3):
+2017 +32.5 | 2018 +41.9 | 2019 +45.2 | 2020 +50.6 | 2021 +44.5 | 2022 +32.5 | 2023 +35.9 |
+2024 +26.0 | 2025 +25.3 | 2026 +13.6 bp gross. Last 2 years: IC 0.065, gross +19.3, net -1.7 bp
+(break-even cost 19.3 bp vs Zerodha's ~21). Shorts beat longs every year but 2022
+(last 2 years: shorts +27.9, longs +10.7 gross). The edge is real but has decayed below cash
+intraday costs: no exit rule can fix that; costs (vehicle) and edge (features) can.
+Last 500 days, vs base (net paired t / IC paired t):
+- regularisation: old loose settings -2.3 bp (-1.1 / -0.2); leaf 2000-5000 / ff 0.2-0.3 worse
+  (-4 bp); extra_trees, lr 0.01 x1000, leaves 31 ~ same. Kept the tighter base.
+- labels: gauss +0.9 (+0.4), zwin +1.6 (+0.5), trade(3% stop) -1.2 (-0.5): none adopted.
+- two-sided LambdaRank: -4.2 bp, IC paired t -5.1: removed from the intraday tuning grid.
+- tail weight 0: identical (tail weighting has no effect on the rank label).
+- early stop on rank IC: IC t +2.7, net -0.5: not adopted.
+- window ensemble: -1.0 (-0.3 / -1.5): not adopted.
+- same-time-of-day features: IC 0.0656 -> 0.0718 (IC paired t +3.9), net +2.6 bp (t +1.0):
+  better ranking, profit gain not significant; left to the nightly tuning's gates.
+- top-35 feature selection: permutation -7.0 bp (t -2.7), gain -3.6: removed perm from grids.
+Filings (98,418 NSE filings, 3 years, abnormal vs Nifty): only acquisitions drift after the
+event day (+0.29% over days 1-5, t 4.2; fresh +0.33%, t 4.0) - a long-term feature candidate.
+Order wins move on the day (+0.28%, t 4.0) but do not drift; results drift slightly down
+(-0.23% fresh, t -2.7); ratings, dividends, buybacks: nothing tradable after the day.
