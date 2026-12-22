@@ -30,8 +30,11 @@ CANDLE_HORIZON = "intraday_candle"   # experiment: model shortlist re-ranked by 
 BOOKS = (HORIZON, CLOSE_HORIZON, CANDLE_HORIZON)
 N_CANDIDATES = 25        # every intraday book: the model's best 25 buys + 25 sells (50 stocks)
                          # are saved and judged each day (all of them feed the learning) ...
-TRADED_MIN, TRADED_MAX = 3, 5   # ... and only the 3-5 strongest of each side are traded (the
-                                # number the nightly rule tuning chose, kept within 3-5)
+TRADED_MIN, TRADED_MAX = 3, 3   # ... and only the 3 strongest of each side are traded:
+                                # E-014 (2,442 days) found 3 a side earned more per position
+                                # than 5 or 10 (the weaker ranks dilute the edge)
+HOLD_STOP = 3.0                 # % : the safety stop of every intraday book (E-015)
+LATEST_ENTRY = (10, 30)         # no new intraday trades after 10:30: the 9:45 signal is stale
 MIN_EFFICIENT_TRADE = 5_000     # ₹: below this the ₹5 minimum brokerage dominates the costs
 SHORTLIST = N_CANDIDATES  # candle book: those 25 + 25 re-ranked by their 9:15-9:45 candles
 CANDLE_WEIGHT = 0.25     # E-015: candles alone point the wrong way (the morning move tends
@@ -93,8 +96,11 @@ def get_rules(conn: sqlite3.Connection, horizon: str = HORIZON,
         # below entry lost 35 bp a position (6% winners) and tight stops lost too; holding to
         # 15:15 was best. So: no cut at entry, a wide 3% safety stop, no target.
         rules = replace(rules, breakeven=False, stop_loss=3.0, target=0.0)
-    # No profit target in any paper book: winners run to the square-off.
-    rules = replace(rules, target=0.0)
+    # No profit target in any paper book: winners run to the square-off. And no tight stop:
+    # E-015 (2,441 days) found cutting early lost and holding to the exit was best, so the
+    # stop is a wide safety stop (at least HOLD_STOP %).
+    rules = replace(rules, target=0.0, breakeven=False,
+                    stop_loss=max(float(rules.stop_loss or 0), HOLD_STOP))
     return rules, s.get("id_enabled", "1") == "1"
 
 

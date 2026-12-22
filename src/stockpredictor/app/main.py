@@ -2379,6 +2379,22 @@ def page_settings():
                 put(c, k_, v_)
             st.success("Saved.")
 
+    st.subheader("Paused books")
+    from stockpredictor.paper import guard
+
+    gone = guard.all_paused(c)
+    st.caption(f"An experiment book that loses significantly (at least {guard.MIN_DAYS} trading "
+               f"days, daily P&L t ≤ {guard.KILL_T:g}) stops opening trades; its picks are still "
+               "made and judged. The main model books and stock futures are never paused this way.")
+    if not gone:
+        st.caption("None: every book is trading.")
+    for book, why in gone.items():
+        cols = st.columns([5, 1])
+        cols[0].markdown(f"**{book}**: {why}")
+        if cols[1].button("Resume", key=f"resume_{book}"):
+            guard.resume(c, book)
+            st.rerun()
+
     st.subheader("My portfolio stop-loss")
     with st.form("pf_sl"):
         cols = st.columns(2)

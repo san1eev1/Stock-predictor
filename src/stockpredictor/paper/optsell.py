@@ -316,9 +316,12 @@ def tick(conn, client, now: datetime, capital: float, vix: float | None,
                 conn.execute("SELECT 1 FROM app_settings WHERE key = ?",
                              (f"os_skip_{st.book}_{day}",)).fetchone():
             continue
-        why = ("India VIX above %g" % MAX_VIX if vix is not None and vix > MAX_VIX else
-               "VIX not above realized volatility" if st.vrp_filter and (
-                   vix is None or realized is None or vix <= realized) else None)
+        from stockpredictor.paper import guard
+
+        why = guard.paused(conn, st.book, now.date()) or (
+            "India VIX above %g" % MAX_VIX if vix is not None and vix > MAX_VIX else
+            "VIX not above realized volatility" if st.vrp_filter and (
+                vix is None or realized is None or vix <= realized) else None)
         if items is None:
             items = instruments(now.date())
             spot = index_spot(client)

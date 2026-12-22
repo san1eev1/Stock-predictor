@@ -555,6 +555,11 @@ class Monitor:
         rules = self.kill_switch(now, ctx, rules, PI.HORIZON, trade_view.score(feats), prices,
                                  len(feats))
         tone = self.news_tone(ctx, now)
+        too_late = now.time() > time(*PI.LATEST_ENTRY)
+        if too_late:     # picks are still made and judged; nothing is traded on a stale signal
+            from dataclasses import replace as _replace
+
+            rules = _replace(rules, n_long=0, n_short=0)
         r = PI.run_picks(self.conn, feats, trade_view, prices, pd.Timestamp(now.date()), rules,
                          self.capital_intraday, negative, strengths, at=now.strftime("%H:%M"),
                          news_tone=tone)
@@ -566,13 +571,19 @@ class Monitor:
                                     MI.current_params(MI.CLOSE).get("peer_weight") or 0)
             crules = self.kill_switch(now, ctx, crules, PI.CLOSE_HORIZON, close_view.score(feats),
                                       prices, len(feats))
+            if too_late:
+                crules = _replace(crules, n_long=0, n_short=0)
             rc = PI.run_picks(self.conn, feats, close_view, prices, pd.Timestamp(now.date()),
                               crules, self.capital_intraday, negative, cstrengths,
                               horizon=PI.CLOSE_HORIZON, at=now.strftime("%H:%M"), news_tone=tone)
             log.info("Intraday picks (until close): %s", "skip today (weak signal)"
                      if rc["skipped"] else "; ".join(rc["picks"]) or "none")
-            self.fno_open(now, rc)
-            self.candle_picks(now, feats, prices, negative)
+            if too_late:
+                log.info("Intraday: picks at %s are after %d:%02d - judged, not traded",
+                         now.strftime("%H:%M"), *PI.LATEST_ENTRY)
+            else:
+                self.fno_open(now, rc)
+                self.candle_picks(now, feats, prices, negative)
         late = now.time() > time(10, 15)
         msg = "skip today (weak signal)" if r["skipped"] else "; ".join(r["picks"])
         alert(self.conn, "paper-intraday", "decision", None,
@@ -728,6 +739,14 @@ class Monitor:
                 negative = set(summary.loc[summary["strong_negative"].astype(bool), "symbol"])
             view = MI.Blended(close_model, model, MI.current_params(MI.CLOSE).get("peer_weight") or 0)
             krules, _ = PI.get_rules(self.conn, PI.CANDLE_HORIZON, capital=self.capital_intraday)
+            from dataclasses import replace as _replace
+
+            from stockpredictor.paper import guard
+
+            why = guard.paused(self.conn, PI.CANDLE_HORIZON, now.date())
+            if why:          # kill rule: picks are still made and judged, nothing is traded
+                log.info("Candle experiment: %s", why)
+                krules = _replace(krules, n_long=0, n_short=0)
             r = PI.run_picks(self.conn, feats, view, prices, pd.Timestamp(now.date()), krules,
                              self.capital_intraday, negative or set(), None,
                              horizon=PI.CANDLE_HORIZON, candles=True, at=now.strftime("%H:%M"))

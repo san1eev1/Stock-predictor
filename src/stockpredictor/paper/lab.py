@@ -270,8 +270,14 @@ def run_picks(conn: sqlite3.Connection, ctx: E.MarketContext, feats: pd.DataFram
     ns = news_scores(news, ctx.universe, last_close_utc(ctx, today), until)
     recent_news = news_scores(news, ctx.universe, until - pd.Timedelta(hours=36), until)
     recent = set(recent_news.loc[recent_news["n"] > 0, "symbol"])
+    from stockpredictor.paper import guard
+
     done = {}
     for st in CASH:
+        why = guard.paused(conn, st.book, now.date())
+        if why:                                  # kill rule: a significantly losing book
+            done[st.book] = [f"no trades: {why}"]
+            continue
         try:
             picks = candidates(st.book, feats, ns, recent)
             done[st.book] = open_book(conn, st.book, picks, feats, prices, today, capital,
@@ -308,6 +314,11 @@ def mim_tick(conn: sqlite3.Connection, client, now: datetime, prev_close: float 
             _put(conn, key, f"{spot / prev_close - 1:.5f}")
     if MIM_ENTRY <= t < MIM_EXIT and _get(conn, f"lab_mim_done_{day}") is None:
         _put(conn, f"lab_mim_done_{day}", "1")
+        from stockpredictor.paper import guard
+
+        why = guard.paused(conn, MIM_BOOK, now.date())
+        if why:
+            return [f"[lab_mim] no trade: {why}"]
         move = _get(conn, key)
         fut = nifty_future(now.date())
         if move is None or fut is None:

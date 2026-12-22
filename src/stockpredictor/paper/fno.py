@@ -218,6 +218,9 @@ def open_books(conn: sqlite3.Connection, client, picks: list[tuple[str, str]],
     for b in BOOKS:
         _start_day(conn, caps[b], b)
     ban = banned(today)
+    from stockpredictor.paper import guard
+
+    opt_paused = guard.paused(conn, OPT_BOOK, today)
     plans = []
     for sym, side in picks:
         if sym not in spot or sym in ban:
@@ -225,7 +228,8 @@ def open_books(conn: sqlite3.Connection, client, picks: list[tuple[str, str]],
         f = future(items, sym, today)
         if f:
             plans.append((FUT_BOOK, f, side))
-        o = atm_option(items, sym, spot[sym], "CE" if side == "long" else "PE", today)
+        o = None if opt_paused else atm_option(items, sym, spot[sym],
+                                                "CE" if side == "long" else "PE", today)
         if o:
             plans.append((OPT_BOOK, o, "long"))          # options are always bought
     prices = ltp(client, {c.symbol: c.token for _, c, _ in plans}) if plans else {}

@@ -250,3 +250,25 @@ and costs and are not compared with later ones. Do not rank futures vs options v
 selling books against each other, before ~60-100 trading days under these rules.
 Still to do: bid/ask logging and stops on the ask; Nifty-option fill model; shadow exits; the
 2024-26 overnight vs intraday premium replication before retiring the 11:00 fly and VRP condor.
+
+## E-019 Live paper results diagnosed; rules aligned with the research (2026-12-22) — applied
+Closed paper trades to 22 Dec, per book, gross and net per position:
+- Main intraday books, before 28 Nov: charged 0.38% a round trip (old cost model), gross ~0 bp;
+  since 28 Nov (Zerodha costs, 0.21%): until-close +25.8 bp gross (+Rs 181 net) and 12:30
+  +1.5 bp over only 8 trading days - picks failed or came after 10:50 on most other days
+  because the Mac slept with the lid closed (fixed by the user; picks now retry after errors).
+- Live exits: the learned 1% stop cut 40 of 168 close-book trades at about -150 bp each; the
+  2% target took 19 at +265 bp (both against E-015: holding to 15:15 was best).
+- Bought stock options lost Rs 84,568 in 4 days after the 16 Dec fix (t -3.4): ATM options two
+  weeks out lose time value and ~2% spread daily, more than the picks' ~35 bp stock edge.
+  Stock futures cost ~0.06% a round trip (a third of cash) - the cheapest vehicle for the picks.
+- Experiment books since 28 Nov: news -Rs 271/day (t -3.4), weekly reversal -237 (t -3.6),
+  stocks in play -353 (t -2.3), candle book -299 (t -2.3) - matching the research (E-014 news
+  has no intraday power, E-016 reversal and candle reversal lose).
+Changes:
+- Intraday books trade 3 a side (E-014), no target, stop at least 3% (E-015), and nothing is
+  entered after 10:30 (a 9:45 signal used at 11:00 is not what the model learned).
+- Kill rule (paper/guard.py): an experiment book with >= 8 trading days and daily P&L t <= -2
+  stops opening trades (picks still judged); paused now: news, reversal, stocks in play,
+  candle book, and bought options (paused by hand with the reason above). Main books and
+  futures are not guarded. Resume from Settings with a fresh record.
