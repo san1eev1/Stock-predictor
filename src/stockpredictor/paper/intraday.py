@@ -30,9 +30,15 @@ CANDLE_HORIZON = "intraday_candle"   # experiment: model shortlist re-ranked by 
 BOOKS = (HORIZON, CLOSE_HORIZON, CANDLE_HORIZON)
 N_CANDIDATES = 25        # every intraday book: the model's best 25 buys + 25 sells (50 stocks)
                          # are saved and judged each day (all of them feed the learning) ...
-TRADED_MIN, TRADED_MAX = 3, 3   # ... and only the 3 strongest of each side are traded:
+TRADED_MIN, TRADED_MAX = 0, 3   # ... and at most the 3 strongest of each side are traded:
                                 # E-014 (2,442 days) found 3 a side earned more per position
-                                # than 5 or 10 (the weaker ranks dilute the edge)
+                                # than 5 or 10. E-020: sells beat buys in 9 of 10 years
+                                # (1 buy + 3 sells +7.5 bp a position over 3+3, t 5.9 over all
+                                # years, t 1.4 in the last 2), so the nightly rule tuning may
+                                # choose fewer buys (or none) when its holdout and shadow agree
+QUALITY_MIN = 3                 # the news/sector checks only re-order picks; they never cut
+                                # below 3 (not validated by research); only the tuned rules
+                                # (holdout + shadow) can trade fewer on a side
 HOLD_STOP = 3.0                 # % : the safety stop of every intraday book (E-015)
 LATEST_ENTRY = (10, 30)         # no new intraday trades after 10:30: the 9:45 signal is stale
 MIN_EFFICIENT_TRADE = 5_000     # ₹: below this the ₹5 minimum brokerage dominates the costs
@@ -207,7 +213,7 @@ def pick_quality(side_df: pd.DataFrame, day: pd.DataFrame, side: str,
         rows.append((not (against or sideways), pts, i, note))
     q = pd.DataFrame(rows, columns=["ok", "pts", "order", "note"], index=side_df.index)
     good = int((q["ok"] & (q["pts"] >= 2)).sum())
-    n = min(TRADED_MAX, max(TRADED_MIN, good))
+    n = min(TRADED_MAX, max(QUALITY_MIN, good))
     order = q.sort_values(["ok", "pts", "order"], ascending=[False, False, True])
     return side_df.loc[order.index], n, list(q.loc[order.index, "note"])
 
@@ -255,8 +261,8 @@ def run_picks(conn: sqlite3.Connection, feats_today: pd.DataFrame, model: MI.Int
         shorts, n_s, ns_ = pick_quality(shorts, day, "short", news_tone)
         notes = {**dict(zip(longs.index, nl)), **dict(zip(shorts.index, ns_))}
         # a book stopped for the day (kill switch: n = 0) stays stopped
-        rules = replace(rules, n_long=n_l if rules.n_long else 0,
-                        n_short=n_s if rules.n_short else 0)
+        rules = replace(rules, n_long=min(n_l, rules.n_long),
+                        n_short=min(n_s, rules.n_short))
     longs = longs.assign(rank=range(1, len(longs) + 1))
     shorts = shorts.assign(rank=range(1, len(shorts) + 1))
     picks = pd.concat([longs, shorts])

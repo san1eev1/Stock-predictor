@@ -297,3 +297,20 @@ Filings (98,418 NSE filings, 3 years, abnormal vs Nifty): only acquisitions drif
 event day (+0.29% over days 1-5, t 4.2; fresh +0.33%, t 4.0) - a long-term feature candidate.
 Order wins move on the day (+0.28%, t 4.0) but do not drift; results drift slightly down
 (-0.23% fresh, t -2.7); ratings, dividends, buybacks: nothing tradable after the day.
+
+## E-020 Buy/sell mix and vehicle (2026-12-22, research run 51098923844)
+Close model, all 2,458 walk-forward days, held 9:45 -> 15:15, net per position.
+- Market drift (average stock 9:45 -> 15:15): -5 to -13 bp a year 2017-2022, ~0 in 2023-2026;
+  picks vs drift: shorts +18 to +60 bp, longs +9 to +47 bp - the sell side is stock-picking
+  skill, not only the market's intraday drift.
+- Cash 0.21%: 3+3 last 2 years -1.7 bp (t -0.4), all +13.9 (t 7.3); 1+3 +1.8 / +21.3;
+  0+3 +6.2 / +24.0; 3+0 -9.6 / +3.7.
+- Cash 0.13% (if measured spreads are ~0.02%): 3+3 +6.3 (t 1.7) / +21.9; 1+3 +9.8 / +29.3.
+- Futures 0.10%: 3+3 +9.3 (t 2.5) / +24.9 (t 13.2); 1+3 +12.8 / +32.3; 2026 +4 to +8 bp.
+- Mix vs 3+3 (paired): 1+3 +3.5 bp last 2y (t 1.4), +7.5 all (t 5.9); 0+3 +7.9 (t 1.7) / +10.1
+  (t 4.5); 3+0 -7.9 / -10.1 (t -4.5). Pre-registered rule (last-2y paired t >= 3) not met by
+  any mix: not forced. Applied: the floor of 3 buys is removed so the nightly rule tuning
+  (60-day holdout + 5-day shadow, already testing 1+3 / 0+3) can choose a sell-heavy mix.
+Conclusion: after the edge decay the picks pay after costs as futures (~0.10%), not as cash
+MIS at 0.21% unless real spreads are near 0.02%; intraday cash trades now log the measured
+bid/ask (quotes table) to settle that.
