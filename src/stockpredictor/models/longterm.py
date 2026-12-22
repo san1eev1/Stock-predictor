@@ -48,8 +48,8 @@ EMBARGO_DAYS = 14       # calendar days between train labels and test start (> h
 MIN_TRAIN_ROWS = 5000
 NUM_ROUNDS = 400
 PARAMS = dict(
-    objective="regression", learning_rate=0.03, num_leaves=31, min_data_in_leaf=200,
-    bagging_fraction=0.8, bagging_freq=1, feature_fraction=0.8, lambda_l2=1.0,
+    objective="regression", learning_rate=0.02, num_leaves=15, min_data_in_leaf=1000,
+    bagging_fraction=0.8, bagging_freq=1, feature_fraction=0.5, lambda_l2=10.0,
     seed=42, deterministic=True, num_threads=4, verbose=-1,
 )
 
@@ -127,7 +127,10 @@ def current_params() -> dict:
     saved = json.loads(path.read_text()) if path.exists() else {}
     if saved.get("horizon") != HORIZON:      # settings tuned for another horizon don't apply
         saved = {}
-    return {**TRAINING_DEFAULTS, **PARAMS, "num_rounds": NUM_ROUNDS, **saved, "horizon": HORIZON}
+    from stockpredictor.models.engine import regularised
+
+    return regularised({**TRAINING_DEFAULTS, **PARAMS, "num_rounds": NUM_ROUNDS, **saved,
+                        "horizon": HORIZON})
 
 
 def training_snapshots(feats: pd.DataFrame, step: int = SNAPSHOT_STEP) -> pd.DataFrame:

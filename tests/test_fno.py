@@ -95,8 +95,8 @@ def test_trial_threshold_rises(tmp_path):
 
     assert T.trial_t_min("x", 3, tmp_path) == T.MIN_T_STAT
     assert T.trial_t_min("x", 500, tmp_path) > 3.4
-    T.reset_trials("x", tmp_path)
-    assert T.trial_t_min("x", 1, tmp_path) == T.MIN_T_STAT
+    T.reset_trials("x", tmp_path)            # a promotion no longer resets the count
+    assert T.trial_t_min("x", 1, tmp_path) > 3.4
 
 
 def test_fiidii_parse_and_update(tmp_path, monkeypatch):

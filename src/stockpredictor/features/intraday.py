@@ -25,6 +25,7 @@ PRICE_COLS = ["open", "h30", "l30", "c30", "vwap30", "high_after", "low_after", 
               I.EXIT_COL, "iep"]
 EXCLUDE = {"symbol", "date", "source", "target", "target_ret", "prev_date", "prev_close", "adv20",
            "target_trade", "trade_long_ret", "trade_short_ret", "industry",
+           "target_gauss", "target_zwin",
            "po_qty", "buy_qty", "sell_qty",
            "fb_weight",
            *PRICE_COLS,
@@ -89,7 +90,15 @@ def _daily_context(daily: pd.DataFrame, lt_feats: pd.DataFrame) -> pd.DataFrame:
     return ctx.merge(lt_feats[["symbol", "date", *cols]], on=["symbol", "date"], how="left")
 
 
-TRADE_LABEL_RULES = (1.0, 2.0)      # stop-loss %, target % behind the trade-outcome label
+# Stop-loss %, target % behind the trade-outcome label: the rule the books trade (a 3% safety
+# stop, no target, held to the square-off), so the label is what the trades actually earn.
+TRADE_LABEL_RULES = (3.0, 0.0)
+# Same-time-of-day seasonality (Heston, Korajczyk & Sadka 2010: a stock's return in a given
+# part of the day persists for weeks): the stock's own average 9:45->square-off and
+# 12:30->15:15 returns over the previous N trading days. Used only when params["seasonality"].
+SEASON_DAYS = (5, 10, 20, 40)
+SEASON_COLS = [f"seas_{k}_{n}" for k in ("day", "late") for n in SEASON_DAYS] + \
+    [f"past_{k}_{n}" for k in ("overnight", "intraday") for n in (5, 20)]
 
 
 ODD_COLS = ["mkt_r30", "mkt_gap", "breadth30", "disp30", "vix"]
@@ -173,6 +182,18 @@ def build(summ: pd.DataFrame, daily: pd.DataFrame, lt_feats: pd.DataFrame,
 
     s["target_ret"] = s[exit_col] / s["c30"] - 1            # 12:30 square-off, or the close
     s["target"] = s.groupby("date")["target_ret"].rank(pct=True)
+    # Label options (params["label"]): the uniform rank above treats the 3 picks a side like
+    # any other stock; these two weight the tails, where the picks come from.
+    #   gauss: the rank mapped to a normal curve (Qlib-style CSRankNorm)
+    #   zwin:  the market-demeaned return as a z-score per day, winsorised at +/-3
+    from scipy.special import ndtri
+
+    n_day = s.groupby("date")["target_ret"].transform("count")
+    rank = s.groupby("date")["target_ret"].rank()
+    s["target_gauss"] = ndtri((rank - 0.5) / n_day)
+    dm = s["target_ret"] - s.groupby("date")["target_ret"].transform("mean")
+    s["target_zwin"] = (dm / s.groupby("date")["target_ret"].transform("std")).clip(-3, 3)
+    s = add_seasonality(s, exit_col)
     # Trade-outcome label: what a buy and a sell at 9:45 actually return with a stop-loss
     # and target (whichever is hit first, else the square-off). Used when params.label ==
     # "trade": the model then learns what the trades earn, not only the raw move.
@@ -225,5 +246,35 @@ def attach_fo(feats: pd.DataFrame, store_dir, daily: pd.DataFrame) -> pd.DataFra
     return feats.merge(extra, on=["symbol", "date"], how="left")
 
 
-def feature_columns(feats: pd.DataFrame) -> list[str]:
-    return [c for c in feats.columns if c not in EXCLUDE]
+def feature_columns(feats: pd.DataFrame, params: dict | None = None) -> list[str]:
+    """Model inputs; the seasonality columns only when params["seasonality"] is on."""
+    season = bool((params or {}).get("seasonality"))
+    return [c for c in feats.columns if c not in EXCLUDE
+            and (season or c not in SEASON_COLS)]
+
+
+def add_seasonality(s: pd.DataFrame, exit_col: str) -> pd.DataFrame:
+    """Per stock, averages over the previous N days only (shifted: no look-ahead) of its
+    9:45->exit and 12:30->15:15 returns, and of its overnight and open->close returns."""
+    s = s.sort_values(["symbol", "date"])
+    day = (s[exit_col] / s["c30"] - 1)
+    late = (s["px_1515"] / s["px_1230"] - 1) if {"px_1515", "px_1230"} <= set(s) else None
+    intra = (s["close"] / s["open"] - 1) if {"close", "open"} <= set(s) else None
+    parts = {"day": day, "late": late}
+    for k, x in parts.items():
+        if x is None:
+            continue
+        past = x.groupby(s["symbol"]).shift(1)
+        for n in SEASON_DAYS:
+            s[f"seas_{k}_{n}"] = past.groupby(s["symbol"]).transform(
+                lambda v, n=n: v.rolling(n, min_periods=max(3, n // 2)).mean())
+    # Past overnight vs open->close returns (Lou, Polk & Skouras 2019: they behave differently).
+    # Today's gap is already a feature; these sum the previous days only.
+    for k, x in (("overnight", s.get("gap")), ("intraday", intra)):
+        if x is None:
+            continue
+        past = x.groupby(s["symbol"]).shift(1)
+        for n in (5, 20):
+            s[f"past_{k}_{n}"] = past.groupby(s["symbol"]).transform(
+                lambda v, n=n: v.rolling(n, min_periods=3).sum())
+    return s

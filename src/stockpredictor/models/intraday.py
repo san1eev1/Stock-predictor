@@ -94,8 +94,8 @@ MODEL_LOCK = threading.RLock()
 MIN_TRAIN_DAYS = 40
 NUM_ROUNDS = 300
 PARAMS = dict(
-    objective="regression", learning_rate=0.03, num_leaves=15, min_data_in_leaf=100,
-    bagging_fraction=0.8, bagging_freq=1, feature_fraction=0.7, lambda_l2=5.0,
+    objective="regression", learning_rate=0.02, num_leaves=15, min_data_in_leaf=1000,
+    bagging_fraction=0.8, bagging_freq=1, feature_fraction=0.5, lambda_l2=10.0,
     seed=7, deterministic=True, num_threads=4, verbose=-1,
 )
 
@@ -105,7 +105,7 @@ def current_params(target: Target = TRADE) -> dict:
     # The Mac's daily retrain uses the settings tuned on GitHub.
     for d in (target.model_dir, ROOT / target.model_dir.name):
         if (d / "params.json").exists():
-            return json.loads((d / "params.json").read_text())
+            return engine.regularised(json.loads((d / "params.json").read_text()))
     return {**PARAMS, "num_rounds": NUM_ROUNDS}
 
 
@@ -119,21 +119,27 @@ def sample_weights(train: pd.DataFrame, params: dict) -> np.ndarray:
         w *= 0.5 ** (age / hl)
     tail = params.get("tail_weight") or 0
     if tail > 0:
-        w *= 1 + tail * np.abs(train["target"].to_numpy() - 0.5) * 2
-    if "fb_weight" in train:
+        pct = train.groupby("date")["target"].rank(pct=True).to_numpy()   # any label scale
+        w *= 1 + tail * np.abs(pct - 0.5) * 2
+    if "fb_weight" in train and params.get("feedback", True):
         w *= train["fb_weight"].fillna(1.0).to_numpy()
     return w
 
 
+LABELS = {"trade": "target_trade", "gauss": "target_gauss", "zwin": "target_zwin"}
+
+
 def _fit(train: pd.DataFrame, cols: list[str], params: dict | None = None) -> Ensemble:
     params = {"early_stopping": True, "n_seeds": 3, **(params or current_params())}
-    if params.pop("label", "move") == "trade" and "target_trade" in train:
-        # learn what the 9:45 buy/sell trades earn (stop, target, square-off)
-        train = train.assign(target=train["target_trade"]).dropna(subset=["target"])
+    label = LABELS.get(params.pop("label", "move"))
+    if label and label in train:
+        # trade: what the 9:45 buy/sell trades earn (3% stop, square-off); gauss / zwin:
+        # labels that weight the biggest movers (features/intraday.py)
+        train = train.assign(target=train[label]).dropna(subset=["target"])
     weights = sample_weights(train, params)
-    params.pop("tail_weight", None)
-    params.pop("recency_half_life_days", None)
-    params.pop("peer_weight", None)            # used when scoring (Blended), not by LightGBM
+    for k in ("tail_weight", "recency_half_life_days", "feedback", "seasonality",
+              "peer_weight"):              # peer_weight: used when scoring (Blended)
+        params.pop(k, None)
     return engine.fit(train, cols, params, weights, gap_days=1, default_rounds=NUM_ROUNDS)
 
 
@@ -150,8 +156,9 @@ class IntradayModel:
     def train(cls, feats: pd.DataFrame, params: dict | None = None,
               target: Target = TRADE) -> "IntradayModel":
         train = feats.dropna(subset=["target"])
-        cols = FI.feature_columns(train)
-        return cls(_fit(train, cols, params or current_params(target)), cols, datetime.now().isoformat(timespec="seconds"),
+        params = params or current_params(target)
+        cols = FI.feature_columns(train, params)
+        return cls(_fit(train, cols, params), cols, datetime.now().isoformat(timespec="seconds"),
                    f"{train['date'].max():%Y-%m-%d}", int(train["date"].nunique()))
 
     def score(self, feats: pd.DataFrame) -> pd.Series:
@@ -197,7 +204,7 @@ def walk_forward(feats: pd.DataFrame, min_train_days: int = MIN_TRAIN_DAYS,
     days = sorted(feats["date"].unique())
     if len(days) <= min_train_days:
         return pd.DataFrame(columns=["symbol", "date", "score"])
-    cols = FI.feature_columns(feats)
+    cols = FI.feature_columns(feats, params or current_params())
     test_days = days[min_train_days:] if last_days is None else days[max(min_train_days, len(days) - last_days):]
     months = pd.Series(test_days).dt.to_period("M").unique()
     out = []

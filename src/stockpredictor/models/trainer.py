@@ -23,17 +23,22 @@ from stockpredictor.models import intraday as MI
 from stockpredictor.models import longterm as M
 
 GRID = {
-    "num_leaves": [15, 31, 63],
-    "min_data_in_leaf": [50, 100, 200, 400],
-    "learning_rate": [0.02, 0.03, 0.05],
-    "feature_fraction": [0.6, 0.7, 0.8],
+    "num_leaves": [7, 15, 31, 63],
+    # Finance practice regularises much harder than our old range (leaves of thousands of
+    # rows, 10-50% of features per tree: Numerai, Kaggle finance; research E-018)
+    "min_data_in_leaf": [1000, 2000, 3000, 5000],
+    "learning_rate": [0.01, 0.02, 0.03, 0.05],
+    "feature_fraction": [0.1, 0.2, 0.3, 0.5],
     "lambda_l2": [1.0, 5.0, 10.0],
-    "num_rounds": [200, 300, 400, 600],
+    "num_rounds": [200, 300, 400, 600, 1000],
+    "extra_trees": [False, True],        # random split points: less fitting to noise
     "linear_blend": [0.0, 0.2, 0.4],     # mix in a ridge model (a different kind of model)
+    "es_metric": ["l2", "ic"],           # early stopping on squared error or daily rank IC
 }
 LONGTERM_GRID = {**GRID, "mom_weight": [0.0, 0.25, 0.5, 0.75, 1.0],
                  "recency_half_life": [0.0, 3.0, 5.0, 10.0], "tail_weight": [0.0, 1.0, 2.0],
                  "rank_objective": [False, True], "top_features": [0, 25, 35],
+                 "select": ["gain", "perm"], "windows": [[0], [0, 156, 52]],
                  # which chart-method groups (features/technical.py) the model may use
                  "chart_groups": [["trend"], ["trend", "volume"], ["trend", "oscillators"],
                                   ["trend", "candles"], ["trend", "statistics"],
@@ -43,8 +48,13 @@ MIN_STOCKS_PER_DAY = 50      # intraday days with fewer known outcomes are not u
 # Intraday: also try focusing on the biggest risers and fallers (both ends = buy and sell picks).
 # Learning from each other: blend in the other intraday model's ranking (peer_weight).
 INTRADAY_GRID = {**GRID, "tail_weight": [0.0, 1.0, 2.0], "peer_weight": [0.0, 0.25, 0.5],
-                 "label": ["move", "trade"],      # trade: learn the stop/target trade outcome
+                 # move: uniform daily rank; trade: what the traded rule earns (3% stop, no
+                 # target); gauss / zwin: labels that weight the biggest movers
+                 "label": ["move", "trade", "gauss", "zwin"],
                  "recency_half_life_days": [0, 120, 250, 500],
+                 "windows": [[0], [0, 750, 250]],   # ensemble over window lengths
+                 "seasonality": [False, True],      # same-time-of-day features
+                 "feedback": [True, False],         # extra weight on judged paper picks
                  "rank_objective": [False, True]}
 # IC gain needed to switch settings. Re-running the same settings with another random
 # seed moves IC by about +/-0.004, so smaller "gains" are noise.
@@ -194,9 +204,11 @@ def significant(new: dict, current: dict, t_min: float = MIN_T_STAT) -> bool:
 
 
 def trial_t_min(name: str, n_new: int, folder: Path | None = None) -> float:
-    """Multiple-testing guard: every candidate tried since the last promotion counts. The
-    promotion bar rises with the number of tries (t >= sqrt(2 ln N), the expected maximum of
-    N luck-only t-stats), never below MIN_T_STAT. Counts persist in trials.json."""
+    """Multiple-testing guard: every candidate EVER tried on this history counts (the count
+    is never reset: a promotion does not make the old tries independent of the history they
+    were mined on; Bailey & Lopez de Prado). The promotion bar rises with the number of tries
+    (t >= sqrt(2 ln N), the expected maximum of N luck-only t-stats), never below
+    MIN_T_STAT. Counts persist in trials.json."""
     path = (folder or M.MODEL_DIR.parent) / "trials.json"
     try:
         counts = json.loads(path.read_text()) if path.exists() else {}
@@ -212,13 +224,25 @@ def trial_t_min(name: str, n_new: int, folder: Path | None = None) -> float:
 
 
 def reset_trials(name: str, folder: Path | None = None) -> None:
+    """Promotions no longer reset the trial count (see trial_t_min); kept as a record of
+    when each promotion happened."""
     path = (folder or M.MODEL_DIR.parent) / "trials.json"
     try:
         counts = json.loads(path.read_text()) if path.exists() else {}
-        counts[name] = 0
+        counts[f"{name}_promoted"] = datetime.now().isoformat(timespec="seconds")
         path.write_text(json.dumps(counts))
     except Exception:
         pass
+
+
+def paired_t(a: pd.Series | None, b: pd.Series | None) -> float:
+    """Paired t-statistic of a - b over their common days (nan if too few)."""
+    if a is None or b is None:
+        return float("nan")
+    diff = (a - b).dropna()
+    if len(diff) < 20 or float(diff.std()) == 0:
+        return float("nan")
+    return float(diff.mean() / diff.std() * np.sqrt(len(diff)))
 
 
 def _loggable(results: list[dict]) -> list[dict]:
@@ -422,8 +446,8 @@ RULES_FILE = "rules.json"      # trading rules chosen by profit, per intraday mo
 RULE_SIDES = [(5, 5), (3, 3), (2, 2), (1, 1), (5, 0), (3, 0), (2, 0), (1, 0),
               (0, 5), (0, 3), (0, 2), (0, 1), (3, 1), (1, 3)]
 RULE_SKIPS = [0.0, 0.3, 0.5, 0.7]
-RULE_EXITS = [(1.0, 2.0), (0.5, 1.0), (0.75, 1.5), (1.0, 0.0), (1.5, 3.0), (0.75, 0.0),
-              (2.0, 0.0), (3.0, 0.0)]      # wide stop, no target: close to holding to the exit
+# Stop-losses only: no paper book takes profit at a target (winners run to the square-off).
+RULE_EXITS = [(0.75, 0.0), (1.0, 0.0), (1.5, 0.0), (2.0, 0.0), (3.0, 0.0)]
 # Research rule set (E-014: 3 a side beat 5 and 10; E-015: holding to the exit beat cutting
 # at entry and tight stops): 3 buys + 3 sells, 3% safety stop, no target. Judged as a whole,
 # because tuning the sides first under tight stops and the exits afterwards never reaches it.
@@ -706,7 +730,9 @@ def replay_round(feats: pd.DataFrame, target: MI.Target, rules, capital: float,
     if not r.get("trading_days"):
         return None
     days = sorted(scores["date"].unique())
+    daily = sim["days"].set_index("date")["pnl"] if "pnl" in sim["days"] else None
     result = {"period": f"{pd.Timestamp(days[0]):%Y-%m-%d} to {pd.Timestamp(days[-1]):%Y-%m-%d}",
+              "_daily": daily,
               "days": r["trading_days"], "avg_day_pnl": r["avg_day_pnl"],
               "win_days": r["win_days"], "accuracy": r["direction_accuracy"],
               "random": r["random_baseline"], "ic": float(ic.mean())}
@@ -754,8 +780,11 @@ def replay_training(ctx, store_dir, conn=None, rules=None, capital: float = 100_
             out[target.horizon] = None
             continue
         first, last = results[0], results[-1]
-        adopted = len(results) > 1 and last["avg_day_pnl"] > first["avg_day_pnl"] \
-            and last["accuracy"] >= first["accuracy"]
+        # judged on money: the last round must earn more per day than the first (pick
+        # accuracy mostly follows the day's market direction, not ranking skill)
+        adopted = len(results) > 1 and last["avg_day_pnl"] > first["avg_day_pnl"]
+        for r in results:
+            r.pop("_daily", None)
         path = replay_file(target)
         if adopted:
             path.parent.mkdir(parents=True, exist_ok=True)
@@ -814,7 +843,8 @@ def paper_check(feats, target: MI.Target, params: dict, rules=None,
     if key not in _PAPER_CACHE:     # same settings on the same data: same result, skip
         r = replay_round(feats, target, rules, capital, params=params)
         _PAPER_CACHE[key] = r[0] if r else None
-    return _PAPER_CACHE[key]
+    hit = _PAPER_CACHE[key]
+    return dict(hit) if hit else None       # a copy: callers drop the daily series
 
 
 _PAPER_CACHE: dict = {}
@@ -854,8 +884,17 @@ def tune_intraday(ctx, store_dir, conn=None, n_candidates: int = 5,
     if adopted:
         paper["new"] = paper_check(feats, target, best["params"], rules)
         new, cur = paper["new"], paper["current"]
+        # Money gate: the new settings' daily paper P&L (after costs) must beat the current
+        # settings' on the same days, paired t >= MIN_T_STAT. Pick accuracy is not used: it
+        # mostly follows the day's market direction, not ranking skill.
         adopted = new is not None and (cur is None or (
-            new["avg_day_pnl"] >= cur["avg_day_pnl"] and new["accuracy"] >= cur["accuracy"]))
+            new["avg_day_pnl"] >= cur["avg_day_pnl"]
+            and paired_t(new.get("_daily"), cur.get("_daily")) >= MIN_T_STAT))
+        if new is not None and cur is not None:
+            new["paired_t_vs_current"] = paired_t(new.get("_daily"), cur.get("_daily"))
+    for v in paper.values():
+        if v:
+            v.pop("_daily", None)
     if adopted:
         _save_params(target.model_dir, best["params"])
         reset_trials(target.horizon)

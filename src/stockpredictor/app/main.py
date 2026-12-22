@@ -2363,9 +2363,8 @@ def page_settings():
         cols = st.columns(3)
         levels = list(BI.I.LEVELS)
         isl = cols[0].selectbox("Stop-loss %", levels, index=levels.index(BI.snap(irules.stop_loss)))
-        itp = cols[1].selectbox("Target %", [0.0] + levels,
-                                index=([0.0] + levels).index(BI.snap(irules.target)),
-                                help="0 = no target, hold until 12:30")
+        itp = 0.0                               # no profit target in any paper book
+        cols[1].markdown("**Target**  \nNone: winners run to the square-off")
         skip = cols[2].selectbox("Skip weak days", [0.0, 0.3, 0.5], index=[0.0, 0.3, 0.5].index(
             irules.skip_quantile) if irules.skip_quantile in (0.0, 0.3, 0.5) else 0,
             help="Skip days whose signal is weaker than this share of the last 60 days")

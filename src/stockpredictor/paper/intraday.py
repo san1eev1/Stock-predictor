@@ -93,6 +93,8 @@ def get_rules(conn: sqlite3.Connection, horizon: str = HORIZON,
         # below entry lost 35 bp a position (6% winners) and tight stops lost too; holding to
         # 15:15 was best. So: no cut at entry, a wide 3% safety stop, no target.
         rules = replace(rules, breakeven=False, stop_loss=3.0, target=0.0)
+    # No profit target in any paper book: winners run to the square-off.
+    rules = replace(rules, target=0.0)
     return rules, s.get("id_enabled", "1") == "1"
 
 

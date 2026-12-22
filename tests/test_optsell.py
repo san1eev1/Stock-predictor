@@ -52,7 +52,7 @@ def test_sizing_caps_risk():
     assert OS.lots_for(7_000, 150_000, CONDOR, True) == 2          # condor is not halved
 
 
-def test_condor_takes_profit_at_half_the_credit(tmp_path):
+def test_condor_has_no_profit_target_but_a_loss_stop(tmp_path):
     legs = OS.legs_for(_items(), 26000.0, date(2026, 11, 27), CONDOR)
     assert [l.contract.strike for l in legs] == [26250, 25750, 26650, 25350]   # 1% / 2.5% away
     prices = {legs[0].contract.symbol: 60.0, legs[1].contract.symbol: 55.0,
@@ -61,8 +61,11 @@ def test_condor_takes_profit_at_half_the_credit(tmp_path):
     OS.enter(conn, CONDOR, legs, prices, "2026-11-27 09:30", 150_000)
     half = {legs[0].contract.symbol: 20.0, legs[1].contract.symbol: 18.0,
             legs[2].contract.symbol: 3.0, legs[3].contract.symbol: 2.0}
-    log = OS.check_stops(conn, CONDOR, half, "2026-11-27 12:00")
-    assert len(log) == 4 and all("profit target" in x for x in log)
+    assert OS.check_stops(conn, CONDOR, half, "2026-11-27 12:00") == []   # winners run
+    worse = {legs[0].contract.symbol: 220.0, legs[1].contract.symbol: 55.0,
+             legs[2].contract.symbol: 40.0, legs[3].contract.symbol: 9.0}
+    log = OS.check_stops(conn, CONDOR, worse, "2026-11-27 13:00")
+    assert len(log) == 4 and all("loss stop" in x for x in log)
 
 
 def test_filters_skip_without_trading(tmp_path, monkeypatch):

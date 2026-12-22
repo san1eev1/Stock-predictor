@@ -1,3 +1,4 @@
+import numpy as np
 from datetime import datetime
 
 import pandas as pd
@@ -61,9 +62,13 @@ def test_tuning_round_is_checked_by_paper_trading(tmp_path, monkeypatch):
     monkeypatch.setattr(MI.IntradayModel, "train", lambda *a, **k: type("M", (), {"save": lambda s, d: None})())
     paper = {1: 200, 2: 100}          # the new settings (a=2) paper-trade worse
 
-    def check(f, t, params, rules=None):
-        return {"period": "p", "days": 120, "avg_day_pnl": paper[params["a"]], "win_days": 0.5,
-                "accuracy": 0.55, "random": 0.5, "ic": 0.01}
+    noise = np.random.default_rng(0).normal(0, 20, 120)
+
+    def check(f, t, params, rules=None):     # daily P&L series: the gate is a paired t-test
+        v = paper[params["a"]]
+        return {"period": "p", "days": 120, "avg_day_pnl": v, "win_days": 0.5,
+                "accuracy": 0.55, "random": 0.5, "ic": 0.01,
+                "_daily": pd.Series(v + noise, index=pd.bdate_range("2026-01-01", periods=120))}
 
     monkeypatch.setattr(T, "paper_check", check)
     db.init_db(tmp_path / "t.db")

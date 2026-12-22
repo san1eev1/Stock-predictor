@@ -232,8 +232,7 @@ def open_book(conn: sqlite3.Connection, book: str, picks: pd.DataFrame, feats: p
             sign = 1 if side == "long" else -1
             stop = p.stop if p.stop is not None and pd.notna(p.stop) and sign * (entry - p.stop) > 0 \
                 else entry * (1 - sign * DEFAULT_STOP[book])
-            target = p.target if p.target is not None and pd.notna(p.target) \
-                and sign * (p.target - entry) > 0 else None
+            target = None                  # no profit target: winners run to the square-off
             conn.execute(
                 "INSERT OR REPLACE INTO predictions (horizon, date, symbol, direction, confidence, "
                 "rank, entry_price, stop_loss, target, reasons, model_version) "

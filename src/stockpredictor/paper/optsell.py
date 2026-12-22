@@ -10,7 +10,7 @@ So every book is hedged (bought wings cap the worst loss) and differs in one ide
 
   fly_920      AlgoTest's 9:20 straddle as an iron fly: 25% stop per short leg, stop to cost
   fly_1100     the same, entered at 11:00 (do the opening hours hurt?)
-  condor       short strikes ~1% away, wings 2.5%: take profit at 50% of the credit, close
+  condor       short strikes ~1% away, wings 2.5%: held to 15:15 (no profit target), close
                if the loss reaches the credit (tastytrade-style management)
   condor_vrp   the condor only when India VIX is above Nifty's 20-day realized volatility
   fly_expiry   iron fly on expiry day (Tuesday) only, at 9:45 (most time decay)
@@ -65,10 +65,10 @@ class Strategy:
 STRATEGIES = (
     Strategy("os_fly_920", "9:20 iron fly", time(9, 20)),
     Strategy("os_fly_1100", "11:00 iron fly", time(11, 0)),
-    Strategy("os_condor", "Iron condor, 50% profit target", time(9, 30), short_otm=0.01,
-             wing=0.025, leg_stop=None, to_cost=False, loss_stop=1.0, take_profit=0.5),
+    Strategy("os_condor", "Iron condor, held to 15:15", time(9, 30), short_otm=0.01,
+             wing=0.025, leg_stop=None, to_cost=False, loss_stop=1.0),
     Strategy("os_condor_vrp", "Iron condor when VIX > realized", time(9, 30), short_otm=0.01,
-             wing=0.025, leg_stop=None, to_cost=False, loss_stop=1.0, take_profit=0.5,
+             wing=0.025, leg_stop=None, to_cost=False, loss_stop=1.0,
              vrp_filter=True),
     Strategy("os_fly_expiry", "Expiry-day iron fly", time(9, 45), expiry_only=True),
 )

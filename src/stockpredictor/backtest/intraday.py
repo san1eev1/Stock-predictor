@@ -26,7 +26,7 @@ class IntradayRules:
     n_long: int = 5             # traded per day: the 5 best buys and 5 best sells (the
     n_short: int = 5            # 10 + 10 candidates are still judged and learned from)
     stop_loss: float = 1.0      # % from the 9:45 price (one of intraday.LEVELS)
-    target: float = 2.0         # % (one of LEVELS), 0 = no target
+    target: float = 0.0         # % (one of LEVELS), 0 = no target (the books use none)
     skip_quantile: float = 0.7  # trade only on strong days: skip days whose signal strength
                                 # (gap between the top buys' and top sells' scores) is below
                                 # this quantile of the previous 60 days (0 = never skip)
