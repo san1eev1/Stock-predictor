@@ -18,9 +18,11 @@ COST = 0.0012
 d = Path(sys.argv[1] if len(sys.argv) > 1 else "market-data")
 ctx = E.MarketContext.load(d)
 f = T.intraday_feats(ctx, d, MI.CLOSE)
+# Score first: any extra column in the frame becomes a model input (a first run added "r"
+# before this line, so the model was given the answer: t = 43).
+scores = MI.walk_forward(f, params=MI.current_params(MI.CLOSE))
 f["r"] = f["px_1515"] / f["c30"] - 1
 f = f[f["r"].abs() < 0.25]
-scores = MI.walk_forward(f, params=MI.current_params(MI.CLOSE))
 day = f.groupby("date").agg(r=("r", "mean"), gap=("mkt_gap", "first"), r30=("mkt_r30", "first"),
                             breadth=("breadth30", "first"))
 day["breadth"] -= 0.5
