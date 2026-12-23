@@ -329,3 +329,31 @@ passes. Cash books follow the nightly tuned weak-day skip again (skip_quantile 0
 'trade every day' override is off by default): the best cash option, positive in 2026 but not
 significant. Cash intraday is not expected to be clearly profitable at 0.21% after the edge
 decay; the measured bid/ask (quotes) decides whether real costs are nearer 0.13%.
+
+## E-022 New strategies from daily data at futures costs (2026-12-23, research run 51265015230)
+2005-2026, today's universe (survivorship-biased for long-only; market-neutral less so).
+Rule: net t >= 3 over all years AND positive over the last 2 years.
+- Nifty overnight return +9.3 bp/night gross (t 11.1), day session -4.8 (t -2.8): the Indian
+  overnight effect is real, but long Nifty futures overnight nets only +2.3 bp (t 2.8) after
+  0.07% and was negative in 2022, 2025, 2026 - fail. After down days: fail. Gap fade / follow: fail.
+- Overnight cross-sectional reversal -3.4 bp (t -3.7) and momentum -16.6 (t -18.5): fail.
+- Weekly reversal 10+10 market-neutral: +12.7 bp per week (t 2.4), fail.
+- Industry-relative weekly reversal (stock vs its industry median): +24.1 bp per 5-day hold
+  (t 5.0), last 2 years +8.5 - PASSES the rule, but the edge is concentrated in 2005-2011;
+  2016-2026 average ~+4 bp/week with years from -43 to +58. Needs ~20 futures positions of
+  margin to trade as tested; at delivery (cash) costs it would not pay. Not added yet.
+
+## E-023 Holding the close model's picks past 15:15 (2026-12-23, research run 51265110298)
+2,449 walk-forward days, net of 0.10% (stock futures) per position. Rule: replace 15:15 only if
+paired t >= 3 over all years AND higher over the last 2 years. Costs of rolling margin overnight
+and gap risk are not modelled.
+| 3+3, exit | all years | last 2 years | sd | paired t vs 15:15 |
+|---|---|---|---|---|
+| 15:15 (current) | +24.7 bp (t 13.1) | +9.1 (t 2.4) | 93 | - |
+| next open | +6.7 | +1.8 | 105 | -16.7 |
+| next close | +27.0 | +15.5 (t 2.6) | 150 | +1.0 |
+| close +2 days | +30.6 | +23.8 (t 3.4) | 192 | +1.7 |
+1+3 and 0+3: same pattern (paired t <= 0.4). Not adopted: the gain per trade is not significant,
+and it ties the margin up for 2-3 sessions, so it earns less per day of capital over all years
+(about the same over the last 2). Never exit at the next open: the overnight gap gives most of
+the edge back.

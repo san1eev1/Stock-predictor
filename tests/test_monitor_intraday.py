@@ -44,7 +44,8 @@ def fast_tuning(monkeypatch):
     monkeypatch.setattr(MON.store, "push_feedback", lambda judged: None)
     return calls
 
-def test_intraday_day_cycle(tmp_path, monkeypatch):
+@pytest.mark.parametrize("slow_data", [False, True])
+def test_intraday_day_cycle(tmp_path, monkeypatch, slow_data):
     daily, indices, universe = synthetic(n_days=400, symbols=[f"S{i:02d}" for i in range(20)])
     universe = universe.assign(active=1, name=universe["symbol"])
     summ = fake_summaries(daily, n_days=80)
@@ -73,6 +74,13 @@ def test_intraday_day_cycle(tmp_path, monkeypatch):
     mon._started = True
     monkeypatch.setattr(MON.Monitor, "quarter_job", lambda self, now: None)
 
+    if slow_data:        # the job starts at 9:46 but its data arrives after the 10:30 cutoff
+        monkeypatch.setattr(MON.intraday_bars, "first30", lambda client, syms, d: clock.update(
+            now=clock["now"].replace(hour=11, minute=22)) or f30)
+        assert "intraday-picks" in mon.tick()
+        assert PI.open_trades(conn) == []                          # judged, not traded
+        assert conn.execute("SELECT COUNT(*) FROM predictions").fetchone()[0] > 0
+        return
     assert "intraday-picks" in mon.tick()
     sides = [t["side"] for t in PI.open_trades(conn)]  # 3-5 a side, by how many are good
     assert 3 <= sides.count("long") <= 5 and 3 <= sides.count("short") <= 5

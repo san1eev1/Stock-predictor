@@ -542,6 +542,7 @@ class Monitor:
             _set(self.conn, "id_last_picks", "")    # not done: allow a retry
             return
         feats = PI.todays_features(ctx, f30, pd.Timestamp(now.date()), self.store_dir)
+        now = self.clock()       # the data can take an hour: cutoff and stamps use the fill time
         prices = self.prices.get(sorted(feats["symbol"]))
         self._feats_today = (day, feats, prices)
         summary = N.news_summary(self.news_now(ctx), pd.Timestamp(now).tz_convert("UTC"))
@@ -588,7 +589,7 @@ class Monitor:
                 log.info("Intraday: picks at %s are after %d:%02d - judged, not traded",
                          now.strftime("%H:%M"), *PI.LATEST_ENTRY)
             else:
-                self.fno_open(now, rc)
+                self.fno_open(now)
                 self.candle_picks(now, feats, prices, negative)
         late = now.time() > time(10, 15)
         msg = "skip today (weak signal)" if r["skipped"] else "; ".join(r["picks"])
@@ -769,13 +770,11 @@ class Monitor:
             log.warning("F&O paper: Angel One unavailable (%s)", exc)
             return None
 
-    def fno_open(self, now: datetime, rc: dict | None = None) -> list[str]:
-        """Trade the 'until close' book's top 5 buy / 5 sell picks as futures and options."""
+    def fno_open(self, now: datetime) -> list[str]:
+        """Trade the 'until close' book's best picks as futures and options, also on the
+        weak-signal days the cash books skip (E-021: at futures costs every day pays)."""
         from stockpredictor.paper import fno as FO
 
-        if rc is not None and rc.get("skipped"):
-            log.info("F&O paper picks: none today (weak signal, like the cash books)")
-            return []
         client = self._nfo_client()
         if client is None:
             return []
