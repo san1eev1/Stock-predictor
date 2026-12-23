@@ -222,6 +222,12 @@ class Monitor:
                 scripmaster.refresh(now.date())
             except Exception:
                 pass
+            if _setting(self.conn, "prices_checked") != f"{now:%Y-%m-%d %H}":     # hourly
+                _set(self.conn, "prices_checked", f"{now:%Y-%m-%d %H}")
+                try:
+                    self.fresh_prices(now)
+                except Exception:
+                    log.exception("daily price check failed")
         if now.weekday() < 5 and time(8, 30) <= now.time() <= time(15, 35) \
                 and (self._last_filings is None or (now - self._last_filings).total_seconds() >= 180):
             self._last_filings = now
@@ -1107,6 +1113,17 @@ class Monitor:
         _set(self.conn, "last_light_tune", f"{now:%Y-%m-%d}")
         self._tune_round(now, 2, "evening")
 
+    def fresh_prices(self, now: datetime) -> None:
+        """Every morning before the picks: they compare today's prices with yesterday's close,
+        so a store that ends earlier (the Mac slept, Yahoo was late) is completed first."""
+        before = pd.Timestamp(now.date()) - pd.offsets.BDay(1)
+        if self.ctx().daily["date"].max() >= before:
+            return
+        self.local_catchup(now)
+        last = self.ctx(reload=True).daily["date"].max()
+        if last < before:                            # normal after a holiday
+            log.warning("Daily prices end on %s, before the last weekday", f"{last:%Y-%m-%d}")
+
     def local_catchup(self, now: datetime) -> bool:
         """Download recent daily prices (and intraday summaries) directly from Yahoo."""
         try:
@@ -1116,6 +1133,8 @@ class Monitor:
             ctx = self.ctx()
             symbols = ctx.universe.loc[ctx.universe["active"] == 1, "symbol"].tolist()
             stocks, idx = DD.fetch_recent(symbols)
+            if now.time() < time(15, 45):            # today's candle is still forming
+                stocks, idx = (x[x["date"] < f"{now:%Y-%m-%d}"] for x in (stocks, idx))
             if stocks.empty:
                 return False
             git_last = f"{ctx.daily['date'].max():%Y-%m-%d}"

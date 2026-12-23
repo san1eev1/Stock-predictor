@@ -203,6 +203,37 @@ def update_all(conn: sqlite3.Connection, symbols: list[str], start: date = DEFAU
     return results
 
 
+def fill_from_nse(conn: sqlite3.Connection, symbols: list[str], today: date | None = None,
+                  fetch=None) -> int:
+    """Yahoo often lacks the newest NSE day until the next morning, which left the models a
+    day behind. Missing rows of the last week come from NSE's official daily file; Yahoo's own
+    row replaces them on a later run (OVERLAP_DAYS). Returns rows added."""
+    if fetch is None:
+        from stockpredictor.data.bhav import fetch
+    today, added = today or date.today(), 0
+    for i in range(OVERLAP_DAYS, -1, -1):
+        day = today - timedelta(days=i)
+        have = {r[0] for r in conn.execute("SELECT symbol FROM daily_prices WHERE date = ?",
+                                           (day.isoformat(),))}
+        want = set(symbols) - have
+        if day.weekday() >= 5 or len(want) < 0.05 * len(symbols):
+            continue
+        try:
+            df = fetch(day)                                 # None: holiday or not out yet
+        except Exception as exc:
+            log.warning("NSE daily file for %s failed: %s", day, exc)
+            continue
+        if df is None:
+            continue
+        df = df[df["symbol"].isin(want)]
+        _store(conn, "daily_prices", [
+            (r.symbol, day.isoformat(), float(r.open), float(r.high), float(r.low),
+             float(r.close), float(r.close), int(r.volume), "nse") for r in df.itertuples()])
+        added += len(df)
+    conn.commit()
+    return added
+
+
 def fetch_recent(symbols: list[str], period: str = "7d") -> tuple[pd.DataFrame, pd.DataFrame]:
     """Last few days of daily candles for stocks and indices in one batch (Yahoo).
     Used by the Mac when the GitHub data update is late."""

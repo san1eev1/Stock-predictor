@@ -95,3 +95,26 @@ def test_extend_back_adds_only_older_rows(tmp_path):
     assert closes == [90.0, 91.0, 100.0, 101.0]          # stored 2024-06-03 not overwritten
     assert older_calls[0] == (date(2024, 1, 1), date(2024, 6, 3))
     assert daily.extend_back(conn, "ABC", date(2024, 1, 1), downloader=older) == 0  # nothing older
+
+
+def test_missing_day_is_filled_from_the_nse_file(tmp_path):
+    import pandas as pd
+
+    db.init_db(tmp_path / "t.db")
+    conn = db.connect(tmp_path / "t.db")
+    daily._store(conn, "daily_prices", [("A", "2026-12-21", 1, 1, 1, 1, 1, 5, "yahoo"),
+                                        ("B", "2026-12-21", 2, 2, 2, 2, 2, 5, "yahoo")])
+    asked = []
+
+    def fetch(day):
+        asked.append(day.isoformat())
+        if day != date(2026, 12, 22):
+            return None                                     # holiday / not published
+        return pd.DataFrame({"symbol": ["A", "B", "OTHER"], "open": [1.0, 2, 3],
+                             "high": [1.0, 2, 3], "low": [1.0, 2, 3], "close": [1.5, 2.5, 3],
+                             "volume": [10, 20, 30]})
+
+    assert daily.fill_from_nse(conn, ["A", "B"], date(2026, 12, 22), fetch) == 2
+    assert "2026-12-21" not in asked                        # Yahoo had that day
+    rows = conn.execute("SELECT symbol, close, source FROM daily_prices WHERE date='2026-12-22'")
+    assert [tuple(r) for r in rows] == [("A", 1.5, "nse"), ("B", 2.5, "nse")]

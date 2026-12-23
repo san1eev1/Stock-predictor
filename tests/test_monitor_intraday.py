@@ -116,3 +116,20 @@ def test_intraday_picks_retry_when_live_data_missing(tmp_path, monkeypatch):
     clock["now"] = datetime(2026, 9, 25, 11, 6, tzinfo=IST)
     mon.intraday_picks_job(clock["now"])
     assert len(calls) == 2
+
+
+def test_morning_completes_stale_daily_prices(tmp_path, monkeypatch):
+    db.init_db(tmp_path / "t.db")
+    mon = MON.Monitor(db.connect(tmp_path / "t.db"), tmp_path, FakePrices(), 100_000,
+                      sync=lambda d: None)
+    last = {"day": "2026-12-22"}
+    monkeypatch.setattr(mon, "ctx", lambda reload=False: type("C", (), {
+        "daily": pd.DataFrame({"date": pd.to_datetime([last["day"]])})}))
+    calls = []
+    monkeypatch.setattr(mon, "local_catchup", lambda now: calls.append(now))
+    wed = datetime(2026, 12, 23, 9, 0, tzinfo=IST)
+    mon.fresh_prices(wed)
+    assert calls == []                                      # yesterday is there
+    last["day"] = "2026-12-21"
+    mon.fresh_prices(wed)
+    assert len(calls) == 1

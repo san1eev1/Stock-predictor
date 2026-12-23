@@ -62,6 +62,8 @@ def cmd_prices(settings, args) -> None:
             return
         results = daily.update_all(conn, symbols, date.fromisoformat(args.start),
                                    extend=args.extend_back)
+        if daily.MARKET.name != "us":
+            print(f"NSE daily file: {daily.fill_from_nse(conn, symbols)} rows Yahoo lacked")
     failed = {k: v for k, v in results.items() if v.startswith("error")}
     print(f"Done. {len(results) - len(failed)} updated, {len(failed)} failed.")
     for name, err in failed.items():
