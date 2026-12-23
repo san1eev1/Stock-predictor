@@ -1,37 +1,38 @@
-"""Index and metals paper book: Nifty 50, gold and silver through their NSE ETFs
-(NiftyBees, GoldBees, SilverBees), two strategies side by side with ₹1 lakh each.
+"""Gold and silver paper book, through their NSE ETFs (GoldBees, SilverBees): two strategies
+side by side with ₹1 lakh each. (NiftyBees is traded intraday, in its own book: paper/lab.py.)
 
-  hold   a third of the money in each ETF, bought on the first day and never sold
-  trend  each third is invested only while the ETF closed above its 200-day average the day
+  hold   half of the money in each ETF, bought on the first day and never sold
+  trend  each half is invested only while the ETF closed above its 200-day average the day
          before (Faber 2007, "A Quantitative Approach to Tactical Asset Allocation": the same
-         long-run return with much smaller drawdowns); otherwise that third waits in cash
+         long-run return with much smaller drawdowns); otherwise that half waits in cash
 
 Fills: the day's close, on the previous close's signal (no look-ahead), whole units, delivery
-costs at Zerodha's rates (no brokerage; STT only on equity ETF sells; stamp duty, exchange
-fee, DP charge, 0.05% slippage). The book is a pure function of daily closes from its start
+costs at Zerodha's rates (no brokerage, no STT on metal ETFs; stamp duty, exchange fee, DP
+charge, 0.05% slippage). The book is a pure function of daily closes from its start
 date, so it is rebuilt from prices every time: right whether or not the Mac was on.
 """
 
 from __future__ import annotations
 
+import logging
 from dataclasses import dataclass
 from datetime import date
+from pathlib import Path
 
 import pandas as pd
 
+from stockpredictor.config import DATA_DIR
 from stockpredictor.costs import DeliveryCosts
 
-ASSETS = {"NIFTYBEES": "Nifty 50 (NiftyBees)", "GOLDBEES": "Gold (GoldBees)",
-          "SILVERBEES": "Silver (SilverBees)"}
-BENCHMARK = "^NSEI"                       # Nifty 50 index, for the chart only
+log = logging.getLogger(__name__)
+
+ASSETS = {"GOLDBEES": "Gold (GoldBees)", "SILVERBEES": "Silver (SilverBees)"}
 START = date(2026, 12, 23)                # the paper book's first day
 CAPITAL = 100_000.0
 SMA_DAYS = 200
 SPLIT_FACTORS = (4, 5, 10, 20, 25, 50, 100)
 STRATEGIES = {"hold": "Buy and hold", "trend": "Trend filter (200-day average)"}
-EQUITY_ETF = DeliveryCosts(stt_pct=0.000005)   # STT 0.001% on sells only (~half per side)
-COMMODITY_ETF = DeliveryCosts(stt_pct=0.0)     # gold / silver ETFs: no STT
-COSTS = {"NIFTYBEES": EQUITY_ETF, "GOLDBEES": COMMODITY_ETF, "SILVERBEES": COMMODITY_ETF}
+COSTS = DeliveryCosts(stt_pct=0.0)        # gold / silver ETFs: no STT
 
 
 @dataclass
@@ -44,8 +45,8 @@ class Book:
 
 
 def adjust_splits(close: pd.Series, jump: float = 3.0) -> pd.Series:
-    """Yahoo's closes for these ETFs are broken around their Dec 2019 unit splits (GoldBees
-    1:100, NiftyBees 1:10): three days divided by the factor a second time. Any one-day jump
+    """Yahoo's closes for these ETFs are broken around GoldBees' Dec 2019 1:100 unit split:
+    three days divided by the factor a second time. Any one-day jump
     beyond `jump`x either way is treated as a split, and every earlier price is rescaled by the
     nearest standard factor, which repairs both bad stretches and unadjusted splits. No ETF
     moves 3x in a day."""
@@ -63,29 +64,54 @@ def adjust_splits(close: pd.Series, jump: float = 3.0) -> pd.Series:
 
 
 def prices(start: str = "2008-01-01") -> pd.DataFrame:
-    """Daily closes (columns: the ETFs and the benchmark), from Yahoo."""
+    """Daily closes of the ETFs, from Yahoo."""
     import yfinance as yf
 
-    tickers = [f"{a}.NS" for a in ASSETS] + [BENCHMARK]
-    df = yf.download(tickers, start=start, interval="1d", progress=False, auto_adjust=True,
+    df = yf.download([f"{a}.NS" for a in ASSETS], start=start, interval="1d", progress=False, auto_adjust=True,
                      group_by="ticker", threads=True)
-    out = {}
+    raw = {}
     for a in ASSETS:
         try:
-            out[a] = adjust_splits(df[f"{a}.NS"]["Close"])
+            raw[a] = df[f"{a}.NS"]["Close"]
         except KeyError:
             pass
-    try:
-        out["NIFTY50"] = df[BENCHMARK]["Close"]
-    except KeyError:
-        pass
-    p = pd.DataFrame(out)
+    p = pd.DataFrame(raw)
     p.index = pd.to_datetime(p.index).tz_localize(None).normalize()
-    return p.dropna(how="all")
+    return fill_gaps(p).apply(adjust_splits).dropna(how="all")
+
+
+def fill_gaps(px: pd.DataFrame, today: date | None = None, fetch=None,
+              path: Path = DATA_DIR / "cache" / "metal_gaps.csv") -> pd.DataFrame:
+    """Yahoo drops whole days for these ETFs, sometimes days it had before. The last two weeks'
+    missing weekdays come from NSE's official file and are kept on disk, so a later Yahoo gap
+    cannot change the book's history."""
+    if fetch is None:
+        from stockpredictor.data.bhav import fetch
+    today = pd.Timestamp(today or date.today())
+    if path.exists():
+        px = px.combine_first(pd.read_csv(path, index_col=0, parse_dates=True))
+    found = {}
+    for d in pd.bdate_range(today - pd.Timedelta(days=14), today - pd.Timedelta(days=1)):
+        if d in px.index and px.loc[d].notna().all():
+            continue
+        try:
+            day = fetch(d.date())                       # None: holiday
+        except Exception as exc:
+            log.warning("NSE daily file for %s failed: %s", d.date(), exc)
+            continue
+        if day is not None:
+            found[d] = day.set_index("symbol")["close"].reindex(list(ASSETS))
+    if found:
+        new = pd.DataFrame(found).T
+        old = pd.read_csv(path, index_col=0, parse_dates=True) if path.exists() else new.iloc[:0]
+        path.parent.mkdir(parents=True, exist_ok=True)
+        new.combine_first(old).to_csv(path)
+        px = px.combine_first(new)
+    return px.sort_index()
 
 
 def _signals(px: pd.DataFrame, assets: list[str]) -> tuple[pd.DataFrame, pd.DataFrame]:
-    """Per ETF on its own trading days (the benchmark's extra dates leave gaps): the 200-day
+    """Per ETF on its own trading days (one may lack a day the other has): the 200-day
     average and whether the PREVIOUS trading day closed above it."""
     above, sma = {}, {}
     for a in assets:
@@ -102,8 +128,8 @@ def _last_above(close: pd.Series, sma: pd.Series) -> bool:
 
 
 def simulate(px: pd.DataFrame, strategy: str, start, capital: float = CAPITAL) -> Book:
-    """Replay a strategy on daily closes from `start`. Each ETF has its own third of the
-    capital (an ETF without prices yet keeps its third in cash until it lists)."""
+    """Replay a strategy on daily closes from `start`. Each ETF has its own half of the
+    capital (an ETF without prices yet keeps its half in cash until it lists)."""
     assets = [a for a in ASSETS if a in px]
     above, sma = _signals(px, assets)
     slot_cash = {a: capital / len(ASSETS) for a in ASSETS}
@@ -116,7 +142,7 @@ def simulate(px: pd.DataFrame, strategy: str, start, capital: float = CAPITAL) -
             if pd.isna(p) or p <= 0:
                 continue
             want = True if strategy == "hold" else bool(above.at[d, a] is True or above.at[d, a] == 1)
-            c = COSTS[a]
+            c = COSTS
             if want and units[a] == 0:
                 n = int(slot_cash[a] // (p * (1 + c.slippage_pct + c.stamp_buy_pct + c.stt_pct + 0.0002)))
                 if n > 0:

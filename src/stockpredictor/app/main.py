@@ -561,13 +561,13 @@ def _asset_prices(hour: str) -> pd.DataFrame:
 def page_assets():
     from stockpredictor.paper import assets as A
 
-    st.title("Index & metals")
+    st.title("Gold & silver")
     if st.button("Refresh prices", icon=":material/refresh:", help="Get the latest closes now"):
         _asset_prices.clear()
-    st.caption(f"Nifty 50, gold and silver through their NSE ETFs (NiftyBees, GoldBees, "
-               f"SilverBees). Two books with ₹{A.CAPITAL:,.0f} each, a third per ETF: **buy and "
+    st.caption(f"Gold and silver through their NSE ETFs (GoldBees, SilverBees), held for the "
+               f"long run. Two books with ₹{A.CAPITAL:,.0f} each, half per ETF: **buy and "
                f"hold**, and a **trend filter** that holds an ETF only while it closed above its "
-               f"200-day average the day before, otherwise that third waits in cash. Trades at the "
+               f"200-day average the day before, otherwise that half waits in cash. Trades at the "
                f"close, whole units, Zerodha delivery costs. Started {A.START:%d %b %Y}; rebuilt "
                f"from daily closes, so it is right even when the Mac was off. Paper only.")
     try:
@@ -592,7 +592,7 @@ def page_assets():
         inv = sum(b.units[a] * float(last[a].iloc[-1]) for a in last)
         UI.cards([UI.gain_card("Book gain since start", eq - A.CAPITAL, A.CAPITAL, scale=0.1),
                   UI.share_card("Invested", inv, eq, f"₹{inv:,.0f}",
-                                f"{sum(1 for u in b.units.values() if u)} of 3 ETFs"),
+                                f"{sum(1 for u in b.units.values() if u)} of {len(A.ASSETS)} ETFs"),
                   UI.card("Cash", f"₹{b.cash:,.0f}", "waiting", b.cash / eq if eq else 0, "neutral",
                           f"{b.cash / eq:.0%}" if eq else "")])
         rows = []
@@ -614,7 +614,7 @@ def page_assets():
                 t["asset"] = t["asset"].map(A.ASSETS)
                 st.dataframe(t.round(2), hide_index=True, use_container_width=True)
     with st.expander("History: how both rules did since 2010", expanded=not started):
-        st.caption("The same rules replayed on past closes (silver's third waits in cash until "
+        st.caption("The same rules replayed on past closes (silver's half waits in cash until "
                    "SilverBees listed in Feb 2022). Past results, not a forecast.")
         curves, rows = {}, []
         for key, label in A.STRATEGIES.items():
@@ -623,14 +623,6 @@ def page_assets():
             s = A.stats(e)
             rows.append({"Rule": label, "Yearly return": f"{s['cagr']:.1%}",
                          "Worst fall": f"{s['max_dd']:.0%}", "₹1 lakh became": f"₹{e.iloc[-1]:,.0f}"})
-        n = px["NIFTY50"].dropna() if "NIFTY50" in px else pd.Series(dtype=float)
-        n = n[n.index >= "2010-01-01"]
-        if len(n):
-            curves["Nifty 50 index"] = n / n.iloc[0] * A.CAPITAL
-            s = A.stats(curves["Nifty 50 index"])
-            rows.append({"Rule": "Nifty 50 index (no costs, no dividends)",
-                         "Yearly return": f"{s['cagr']:.1%}", "Worst fall": f"{s['max_dd']:.0%}",
-                         "₹1 lakh became": f"₹{curves['Nifty 50 index'].iloc[-1]:,.0f}"})
         st.dataframe(pd.DataFrame(rows), hide_index=True, use_container_width=True)
         st.line_chart(pd.DataFrame(curves).ffill(), height=280)
 
@@ -2437,7 +2429,7 @@ pages = {
         st.Page(page_optsell, url_path="option_selling", title="Option selling", icon=":material/hourglass_bottom:"),
         st.Page(page_paper_fno, url_path="paper_fno", title="F&O", icon=":material/candlestick_chart:"),
         st.Page(page_paper_longterm, url_path="paper_longterm", title="Long-term book", icon=":material/park:"),
-        st.Page(page_assets, url_path="index_metals", title="Index & metals", icon=":material/savings:"),
+        st.Page(page_assets, url_path="gold_silver", title="Gold & silver", icon=":material/savings:"),
         st.Page(page_us_paper, url_path="paper_us", title="US book ($1,000)", icon=":material/public:")],
     "Picks & research": [
         st.Page(page_picks, url_path="longterm_picks", title="Long-term picks", icon=":material/trending_up:"),

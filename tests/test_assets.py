@@ -9,7 +9,7 @@ def _px(n=400):
     d = pd.bdate_range("2020-01-01", periods=n)
     up = np.linspace(100, 200, n)
     down = np.r_[np.linspace(100, 150, n // 2), np.linspace(150, 60, n - n // 2)]
-    return pd.DataFrame({"NIFTYBEES": up, "GOLDBEES": down, "SILVERBEES": np.nan}, index=d)
+    return pd.DataFrame({"GOLDBEES": down, "SILVERBEES": up}, index=d)
 
 
 def test_split_adjustment():
@@ -21,14 +21,16 @@ def test_split_adjustment():
 def test_hold_buys_once_and_trend_follows_the_average():
     px = _px()
     hold = A.simulate(px, "hold", px.index[0])
-    assert len(hold.trades) == 2 and hold.units["SILVERBEES"] == 0   # silver not listed: cash
+    assert len(hold.trades) == 2
+    unlisted = A.simulate(px.assign(SILVERBEES=np.nan), "hold", px.index[0])
+    assert unlisted.units["SILVERBEES"] == 0 and unlisted.cash > A.CAPITAL / 2 - 1   # its half waits
     trend = A.simulate(px, "trend", px.index[0])
     t = trend.trades
     # Nothing before 200 days of history; the rising ETF is bought, the falling one sold.
     assert t["date"].min() > px.index[A.SMA_DAYS - 1]
-    assert trend.units["NIFTYBEES"] > 0 and trend.units["GOLDBEES"] == 0
+    assert trend.units["SILVERBEES"] > 0 and trend.units["GOLDBEES"] == 0
     assert set(t.loc[t["asset"] == "GOLDBEES", "side"]) == {"buy", "sell"}
-    assert trend.signal == {"NIFTYBEES": True, "GOLDBEES": False, "SILVERBEES": False}
+    assert trend.signal == {"GOLDBEES": False, "SILVERBEES": True}
     # Book value: cash plus holdings, never more than the rising ETF alone could give.
     assert 0 < trend.equity.iloc[-1] < A.CAPITAL * 2
 
@@ -38,6 +40,26 @@ def test_no_look_ahead():
     a = A.simulate(px, "trend", px.index[0]).trades
     b = A.simulate(px.iloc[:300], "trend", px.index[0]).trades
     assert a[a["date"] <= px.index[299]].reset_index(drop=True).equals(b)
+
+
+def test_days_yahoo_drops_come_from_nse_and_stay(tmp_path):
+    from datetime import date
+
+    px = pd.DataFrame({"GOLDBEES": [103.0, 101.0], "SILVERBEES": [142.0, 137.0]},
+                      index=pd.to_datetime(["2026-12-17", "2026-12-23"]))
+    nse = pd.DataFrame({"symbol": ["GOLDBEES", "SILVERBEES"], "close": [102.4, 140.9]})
+    asked = []
+
+    def fetch(day):
+        asked.append(day)
+        return nse if day == date(2026, 12, 21) else None
+
+    f = tmp_path / "gaps.csv"
+    out = A.fill_gaps(px, date(2026, 12, 23), fetch, f)
+    assert out.loc["2026-12-21", "GOLDBEES"] == 102.4 and len(out) == 3
+    assert date(2026, 12, 17) not in asked and date(2026, 12, 23) not in asked
+    later = A.fill_gaps(px, date(2027, 2, 1), lambda d: None, f)      # long past the window
+    assert later.loc["2026-12-21", "SILVERBEES"] == 140.9
 
 
 def test_bse_issues_parse_and_dedupe():
