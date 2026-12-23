@@ -44,6 +44,9 @@ log = logging.getLogger(__name__)
 
 PER_SIDE = 3                  # traded per side; up to CANDIDATES per side are judged
 CANDIDATES = 10
+NIFTYBEES_BOOK = "niftybees"
+NIFTYBEES_CAPITAL = 200_000   # at the Rs 20 brokerage cap a round trip costs ~0.10%, not 0.15%
+NIFTYBEES_MIN = 0.125         # share of rising stocks this far from 50%: the clearer half of days
 MIM_BOOK = "lab_mim"
 MIM_CAPITAL = 200_000
 MIM_MIN_MOVE = 0.0025
@@ -66,6 +69,8 @@ CASH = (
     Strategy("lab_inplay", "Stocks in play", "Highest morning volume, traded with the first "
              "30 minutes, stop at the other end of the range"),
     Strategy("lab_reversal", "Weekly reversal", "Last week's losers bought, winners sold"),
+    Strategy(NIFTYBEES_BOOK, "NiftyBees intraday", "NiftyBees from 9:46 to 15:15 in the direction "
+             "most stocks took in the first 30 minutes, on clear mornings only"),
 )
 FUTURES = Strategy(MIM_BOOK, "Nifty last-half-hour momentum", "Nifty futures 14:55-15:25 in "
                    "the direction of the morning move")
@@ -202,12 +207,19 @@ def candidates(book: str, feats: pd.DataFrame, ns: pd.DataFrame,
             rows.append((r.symbol, "long", -r.ret_5, f"last week {r.ret_5:+.1%}", None, None))
         for r in m.tail(CANDIDATES).iloc[::-1].itertuples():
             rows.append((r.symbol, "short", r.ret_5, f"last week {r.ret_5:+.1%}", None, None))
+    elif book == NIFTYBEES_BOOK:
+        up = float((f["r30"] > 0).mean())
+        if abs(up - 0.5) >= NIFTYBEES_MIN:
+            rows.append(("NIFTYBEES", "long" if up > 0.5 else "short", abs(up - 0.5),
+                         f"{up:.0%} of stocks rose in the first 30 minutes", None, None))
     out = pd.DataFrame(rows, columns=["symbol", "side", "strength", "why", "stop", "target"])
     out = out.sort_values("strength", ascending=False)
     return pd.concat([out[out["side"] == s].head(CANDIDATES) for s in ("long", "short")])
 
 
-DEFAULT_STOP = {"lab_news": 0.01, "lab_fade": 0.012, "lab_inplay": 0.02, "lab_reversal": 0.015}
+DEFAULT_STOP = {"lab_news": 0.01, "lab_fade": 0.012, "lab_inplay": 0.02, "lab_reversal": 0.015,
+                NIFTYBEES_BOOK: 0.03}
+SLIP = {NIFTYBEES_BOOK: 0.0002}     # ~0.01 rupee ticks on ~290: far tighter than a stock's 0.05%
 
 
 def open_book(conn: sqlite3.Connection, book: str, picks: pd.DataFrame, feats: pd.DataFrame,
@@ -246,11 +258,14 @@ def open_book(conn: sqlite3.Connection, book: str, picks: pd.DataFrame, feats: p
             if qty <= 0:
                 continue
             budget -= qty * entry
-            c = DEFAULT_INTRADAY_COSTS.cost("buy" if sign > 0 else "sell", qty * entry)
+            slip = SLIP.get(book)
+            c = DEFAULT_INTRADAY_COSTS.cost("buy" if sign > 0 else "sell", qty * entry, slip)
             conn.execute(
                 "INSERT INTO paper_trades (horizon, symbol, side, qty, entry_time, entry_price, "
-                "costs, status, reason, stop_loss, target) VALUES (?,?,?,?,?,?,?,'open',?,?,?)",
-                (book, p.symbol, side, qty, f"{stamp} {at}", entry, c, p.why[:200], stop, target))
+                "costs, status, reason, stop_loss, target, slip) "
+                "VALUES (?,?,?,?,?,?,?,'open',?,?,?,?)",
+                (book, p.symbol, side, qty, f"{stamp} {at}", entry, c, p.why[:200], stop, target,
+                 slip))
             conn.execute("UPDATE paper_accounts SET cash = cash - ? WHERE horizon = ?",
                          (qty * entry + c, book))
             opened.append(f"{side.upper():5} {p.symbol} {qty} @ {entry:.2f}")
@@ -280,7 +295,8 @@ def run_picks(conn: sqlite3.Connection, ctx: E.MarketContext, feats: pd.DataFram
             continue
         try:
             picks = candidates(st.book, feats, ns, recent)
-            done[st.book] = open_book(conn, st.book, picks, feats, prices, today, capital,
+            done[st.book] = open_book(conn, st.book, picks, feats, prices, today,
+                                      NIFTYBEES_CAPITAL if st.book == NIFTYBEES_BOOK else capital,
                                       at=now.strftime("%H:%M"))
         except Exception:
             log.exception("strategy lab %s failed", st.book)

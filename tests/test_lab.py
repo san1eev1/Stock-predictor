@@ -136,3 +136,19 @@ def test_filings_become_news_and_after_the_move_reports_drop_out():
     ns = LAB.news_scores(news, uni, pd.Timestamp("2026-11-26", tz="UTC"),
                          pd.Timestamp("2026-11-27", tz="UTC"))
     assert ns.set_index("symbol").loc["AAA", "n"] == 1             # filing counted at full weight
+
+
+def test_niftybees_follows_a_clear_morning_and_squares_off(conn):
+    f = _feats().assign(r30=[0.01, 0.01, 0.01, 0.01, 0.01, -0.01])            # 5 of 6 rose
+    none = pd.DataFrame(columns=["symbol"])
+    picks = LAB.candidates("niftybees", f, none, set())
+    assert picks[["symbol", "side"]].values.tolist() == [["NIFTYBEES", "long"]]
+    mixed = f.assign(r30=[0.01, 0.01, 0.01, -0.01, -0.01, -0.01])
+    assert LAB.candidates("niftybees", mixed, none, set()).empty
+    LAB.open_book(conn, "niftybees", picks, f, {"NIFTYBEES": 290.0}, pd.Timestamp("2026-12-24"),
+                  LAB.NIFTYBEES_CAPITAL)
+    t = PI.open_trades(conn, "niftybees")[0]
+    assert t["qty"] == 689 and abs(t["stop_loss"] - 290 * 0.97) < 1e-9
+    PI.close_trade(conn, t, 290.0, "15:15 square-off", "2026-12-24 15:15")
+    pnl, value = conn.execute("SELECT pnl, qty * entry_price FROM paper_trades").fetchone()
+    assert 0.0009 < -pnl / value < 0.0011                                     # ~0.10% round trip

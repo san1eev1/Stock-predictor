@@ -357,3 +357,20 @@ and gap risk are not modelled.
 and it ties the margin up for 2-3 sessions, so it earns less per day of capital over all years
 (about the same over the last 2). Never exit at the next open: the overnight gap gives most of
 the edge back.
+
+## E-024 A rule for NiftyBees intraday, 9:45 -> 15:15 (2026-12-23, research run 51279308473) — none passes
+2,521 days, market = average stock, 0.12% a round trip. Five 9:45 signals (gap, first 30 minutes,
+breadth, yesterday's move, the stock model's lean), followed and faded, every day and on the
+stronger half of days. Best: follow breadth on clear mornings, gross +8.5 bp, net -3.5 (t -1.4),
+last 2 years -2.1; everything else is worse. The book runs that rule at the user's request, with
+Rs 2 lakh (true cost ~0.10%), under the kill rule. It is not expected to profit.
+A first run showed t = 43 for the model's lean: the script added the future return to the frame
+before scoring, and any extra column becomes a model input. Always score first. (E-016 to E-023
+do: checked.)
+
+## Data fault found 2026-12-23: daily prices could be a day behind
+Yahoo often lacks the newest NSE day when the nightly job runs (22 Dec was missing for all 250
+stocks). The 9:45 features compare with yesterday's close; with a close one day older the gap
+ranking correlates only 0.30 with the true one. The Mac's evening fallback hid this only when it
+was awake after the close. Fixed: GitHub fills missing days from NSE's bhavcopy, and the monitor
+checks before the picks. Live results before 24 Dec 2026 may include picks made on stale inputs.

@@ -23,7 +23,8 @@ MIN_DAYS = 8
 KILL_T = -2.0
 COSTS_FIXED = "2026-11-28"        # Zerodha cost model from this day (earlier costs overstated)
 RULE_START = {"fno_options": "2026-12-16", "fno_futures": "2026-12-16"}
-GUARDED = ("intraday_candle", "lab_news", "lab_fade", "lab_inplay", "lab_reversal", "lab_mim",
+GUARDED = ("intraday_candle", "lab_news", "lab_fade", "lab_inplay", "lab_reversal", "niftybees",
+           "lab_mim",
            "fno_options", "os_fly_920", "os_fly_1100", "os_condor", "os_condor_vrp",
            "os_fly_expiry")
 

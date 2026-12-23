@@ -551,6 +551,24 @@ def _us_quotes(symbols: tuple[str, ...], slot: str) -> dict[str, float]:
         return {k: v for k, v in pool.map(one, symbols) if v is not None}
 
 
+def page_niftybees():
+    from stockpredictor.paper import guard
+    from stockpredictor.paper import lab as LAB
+
+    st.title("NiftyBees intraday")
+    st.caption(f"The Nifty 50 ETF, bought or sold short at about 9:46 and closed at 15:15 the same "
+               f"day, with ₹{LAB.NIFTYBEES_CAPITAL:,.0f}. It follows the market's first 30 "
+               f"minutes, and only trades when at least {0.5 + LAB.NIFTYBEES_MIN:.1%} of stocks "
+               f"moved the same way. Best of ten rules tested on 10 years, but none beat costs: "
+               f"about +8.5 bp a trade before costs of about 10 bp. Paper only.")
+    c = conn()
+    why = guard.all_paused(c).get(LAB.NIFTYBEES_BOOK)
+    if why:
+        st.warning(why)
+    money_panel(book_trades(c, LAB.NIFTYBEES_BOOK, live_prices(c)), LAB.NIFTYBEES_CAPITAL,
+                "NiftyBees")
+
+
 @st.cache_data(ttl=3600, show_spinner=False)
 def _asset_prices(hour: str) -> pd.DataFrame:
     from stockpredictor.paper import assets as A
@@ -942,7 +960,8 @@ def _all_books() -> tuple[dict[str, str], dict[str, float]]:
               FO.FUT_BOOK: "Model picks as stock futures", FO.OPT_BOOK: "Model picks as options",
               LAB.MIM_BOOK: LAB.FUTURES.label,
               **{s.book: f"Option selling: {s.label}" for s in OS.STRATEGIES}}
-    caps = {**{b: cash for b in (*PI.BOOKS, *LAB.CASH_BOOKS)}, FO.FUT_BOOK: config.FUT_CAPITAL,
+    caps = {**{b: cash for b in (*PI.BOOKS, *LAB.CASH_BOOKS)}, LAB.NIFTYBEES_BOOK: LAB.NIFTYBEES_CAPITAL,
+            FO.FUT_BOOK: config.FUT_CAPITAL,
             FO.OPT_BOOK: config.OPT_CAPITAL, LAB.MIM_BOOK: LAB.MIM_CAPITAL,
             **{s.book: config.OPTSELL_CAPITAL for s in OS.STRATEGIES}}
     return labels, caps
@@ -2429,6 +2448,7 @@ pages = {
         st.Page(page_optsell, url_path="option_selling", title="Option selling", icon=":material/hourglass_bottom:"),
         st.Page(page_paper_fno, url_path="paper_fno", title="F&O", icon=":material/candlestick_chart:"),
         st.Page(page_paper_longterm, url_path="paper_longterm", title="Long-term book", icon=":material/park:"),
+        st.Page(page_niftybees, url_path="niftybees", title="NiftyBees intraday", icon=":material/show_chart:"),
         st.Page(page_assets, url_path="gold_silver", title="Gold & silver", icon=":material/savings:"),
         st.Page(page_us_paper, url_path="paper_us", title="US book ($1,000)", icon=":material/public:")],
     "Picks & research": [

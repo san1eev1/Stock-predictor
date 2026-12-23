@@ -708,6 +708,12 @@ class Monitor:
                                             angel=False)
                 feats = PI.todays_features(ctx, f30, pd.Timestamp(now.date()), self.store_dir)
                 prices = self.prices.get(sorted(feats["symbol"]))
+            now = self.clock()
+            if now.time() > time(*PI.LATEST_ENTRY):
+                log.info("Strategy lab: no trades, the morning signal is stale at %s",
+                         now.strftime("%H:%M"))
+                return
+            prices = {**prices, **self.prices.get(["NIFTYBEES"])}
             for book, opened in LAB.run_picks(self.conn, ctx, feats, prices, now,
                                               self.capital_intraday).items():
                 log.info("Strategy lab %s: %s", book, "; ".join(opened) or "no trade")
