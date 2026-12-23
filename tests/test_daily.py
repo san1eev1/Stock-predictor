@@ -118,3 +118,18 @@ def test_missing_day_is_filled_from_the_nse_file(tmp_path):
     assert "2026-12-21" not in asked                        # Yahoo had that day
     rows = conn.execute("SELECT symbol, close, source FROM daily_prices WHERE date='2026-12-22'")
     assert [tuple(r) for r in rows] == [("A", 1.5, "nse"), ("B", 2.5, "nse")]
+
+
+def test_unfinished_day_is_dropped_before_the_close(tmp_path):
+    from datetime import datetime
+
+    db.init_db(tmp_path / "t.db")
+    conn = db.connect(tmp_path / "t.db")
+    for table in ("daily_prices", "index_prices"):
+        daily._store(conn, table, [("A", d, 1, 1, 1, 1, 1, 5, "yahoo")
+                                   for d in ("2026-12-22", "2026-12-23")])
+    days = lambda t: [r[0] for r in conn.execute(f"SELECT date FROM {t} ORDER BY 1")]  # noqa: E731
+    daily.drop_unfinished_day(conn, datetime(2026, 12, 23, 18, 40))
+    assert days("daily_prices") == ["2026-12-22", "2026-12-23"]
+    daily.drop_unfinished_day(conn, datetime(2026, 12, 23, 11, 58))
+    assert days("daily_prices") == days("index_prices") == ["2026-12-22"]

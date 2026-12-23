@@ -234,6 +234,15 @@ def fill_from_nse(conn: sqlite3.Connection, symbols: list[str], today: date | No
     return added
 
 
+def drop_unfinished_day(conn: sqlite3.Connection, now) -> None:
+    """A run before 15:45 IST (GitHub's schedule slips) must not keep today's half-formed
+    candle: it would look final, and tonight's NSE fill would skip the day."""
+    if (now.hour, now.minute) < (15, 45):
+        for table in ("daily_prices", "index_prices"):
+            conn.execute(f"DELETE FROM {table} WHERE date >= ?", (f"{now:%Y-%m-%d}",))
+        conn.commit()
+
+
 def fetch_recent(symbols: list[str], period: str = "7d") -> tuple[pd.DataFrame, pd.DataFrame]:
     """Last few days of daily candles for stocks and indices in one batch (Yahoo).
     Used by the Mac when the GitHub data update is late."""

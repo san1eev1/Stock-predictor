@@ -63,6 +63,9 @@ def cmd_prices(settings, args) -> None:
         results = daily.update_all(conn, symbols, date.fromisoformat(args.start),
                                    extend=args.extend_back)
         if daily.MARKET.name != "us":
+            from stockpredictor.live.prices import now_ist
+
+            daily.drop_unfinished_day(conn, now_ist())
             print(f"NSE daily file: {daily.fill_from_nse(conn, symbols)} rows Yahoo lacked")
     failed = {k: v for k, v in results.items() if v.startswith("error")}
     print(f"Done. {len(results) - len(failed)} updated, {len(failed)} failed.")
