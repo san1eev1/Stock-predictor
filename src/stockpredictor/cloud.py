@@ -31,6 +31,10 @@ STATE_BRANCH = _MARKET.state_branch       # India "paper-state", US "paper-state
 STATE_FILE = "state.db"
 PRIVATE_TABLES = ("portfolio_trades",)
 SAVED_KEY = "state_saved_at"
+# Set on the Mac (Settings page, paused books): GitHub's copy, taken at the upload, is older.
+MAC_SETTINGS = ("(key GLOB 'paused_*' OR key GLOB 'resumed_*' OR key IN ("
+                "'lt_n_hold', 'lt_exit_rank', 'lt_stop_loss', 'lt_rebalance', 'lt_news_exit', "
+                "'id_enabled', 'id_n_long', 'id_n_short', 'id_stop_loss', 'id_target', 'id_skip_q'))")
 MANIFEST = "state.manifest.json"
 
 
@@ -170,6 +174,8 @@ def pull_state(conn: sqlite3.Connection, today: str) -> bool:
             tables = [t for (t,) in conn.execute(
                 "SELECT name FROM r.sqlite_master WHERE type = 'table' AND name NOT LIKE "
                 "'sqlite_%'") if t not in PRIVATE_TABLES]
+            mine = [tuple(r) for r in conn.execute(
+                f"SELECT key, value FROM main.app_settings WHERE {MAC_SETTINGS}")]
             with conn:
                 for t in tables:
                     cols = [c[1] for c in conn.execute(f"PRAGMA main.table_info({t})")]
@@ -179,6 +185,8 @@ def pull_state(conn: sqlite3.Connection, today: str) -> bool:
                         continue
                     conn.execute(f"DELETE FROM main.{t}")
                     conn.execute(f"INSERT INTO main.{t} ({keep}) SELECT {keep} FROM r.{t}")
+                conn.execute(f"DELETE FROM main.app_settings WHERE {MAC_SETTINGS}")
+                conn.executemany("INSERT INTO main.app_settings (key, value) VALUES (?, ?)", mine)
             log.info("Took over the paper state from GitHub (saved %s)", _saved_at(conn))
             return True
         finally:

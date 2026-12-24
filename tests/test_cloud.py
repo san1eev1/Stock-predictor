@@ -132,8 +132,19 @@ def test_mac_takes_over_newer_state_but_keeps_portfolio_and_todays_trading(tmp_p
     m = db.connect(mac)
     m.execute("INSERT INTO portfolio_trades (horizon, symbol, side, qty, price, trade_date) "
               "VALUES ('longterm', 'TCS', 'buy', 1, 2400, '2026-11-11')")
+    # paused / resumed / a rule saved on the Mac after the upload: all survive GitHub's older copy
+    g.executemany("INSERT INTO app_settings (key, value) VALUES (?, ?)",
+                  [("paused_lab_news", "old"), ("id_n_long", "3"), ("lt_last_decision", "2026-11-13")])
+    g.commit()
+    cloud.publish_state(gh)
+    m.executemany("INSERT INTO app_settings (key, value) VALUES (?, ?)",
+                  [("paused_fno_options", "why"), ("resumed_lab_news", "2026-11-13"),
+                   ("id_n_long", "5")])
     m.commit()
     assert cloud.pull_state(m, "2026-11-16")
+    kept = dict(m.execute("SELECT key, value FROM app_settings").fetchall())
+    assert kept["paused_fno_options"] == "why" and "paused_lab_news" not in kept
+    assert kept["id_n_long"] == "5" and kept["lt_last_decision"] == "2026-11-13"
     assert m.execute("SELECT cash FROM paper_accounts WHERE horizon='longterm'").fetchone()[0] == 7000
     assert m.execute("SELECT COUNT(*) FROM portfolio_trades").fetchone()[0] == 1     # kept
     assert not cloud.pull_state(m, "2026-11-16")      # nothing newer
@@ -173,3 +184,30 @@ def test_incomplete_piece_upload_is_never_used(tmp_path, monkeypatch):
         pass
     monkeypatch.setattr(store, "_git", real_git)
     assert not cloud.fetch_state(tmp_path / "bad.db")               # partial: ignored
+
+
+def test_state_upload_is_marked_done_only_when_it_arrived(tmp_path, monkeypatch):
+    import threading
+    from types import SimpleNamespace
+
+    from stockpredictor import cloud, config
+    from stockpredictor.live import monitor as MON
+
+    path = tmp_path / "t.db"
+    db.init_db(path)
+    monkeypatch.setattr(config, "load_settings", lambda: SimpleNamespace(db_path=path))
+    monkeypatch.setattr(threading, "Thread",
+                        lambda target, daemon: SimpleNamespace(start=target))    # run at once
+    conn = db.connect(path)
+    mon = MON.Monitor(conn, tmp_path, None, 100_000)
+
+    def broken(_):
+        assert MON._setting(conn, "state_uploaded_day") != "2026-12-23"   # not done yet
+        raise RuntimeError("network")
+
+    monkeypatch.setattr(cloud, "upload_pieces", broken)
+    mon.upload_state("2026-12-23")
+    assert MON._setting(conn, "state_uploaded_day") != "2026-12-23" and not mon._uploading
+    monkeypatch.setattr(cloud, "upload_pieces", lambda _: 3)
+    mon.upload_state("2026-12-23")
+    assert MON._setting(conn, "state_uploaded_day") == "2026-12-23"

@@ -134,6 +134,7 @@ class Monitor:
         self._ctx: E.MarketContext | None = None
         self._model: M.LongTermModel | None = None
         self._last_quarter: datetime | None = None
+        self._uploading = False
         self._live_day: tuple | None = None   # (date, is_trading_day)
         self._imodel: MI.IntradayModel | None = None
         self._cmodel: MI.IntradayModel | None = None   # 9:45 -> close (learning model)
@@ -272,9 +273,9 @@ class Monitor:
                 done.append("quarter")
         elif now.weekday() < 5 and now.time() >= STATE_UPLOAD and config.CLOUD_EVENING \
                 and not config.IN_GITHUB_ACTIONS \
+                and not self._uploading \
                 and _setting(self.conn, "state_uploaded_day") != f"{now:%Y-%m-%d}":
-            _set(self.conn, "state_uploaded_day", f"{now:%Y-%m-%d}")
-            self.upload_state()                      # GitHub's evening run takes over
+            self.upload_state(f"{now:%Y-%m-%d}")     # GitHub's evening run takes over
             done.append("state-to-github")
         elif now.weekday() < 5 and now.time() >= AFTER_CLOSE and not config.CLOUD_EVENING \
                 and _setting(self.conn, "lt_after_close_day") != f"{now:%Y-%m-%d}":
@@ -984,25 +985,29 @@ class Monitor:
             log.warning("could not take over GitHub's paper state: %s", exc)
             return False
 
-    def upload_state(self) -> None:
+    def upload_state(self, day: str) -> None:
         """After the close: the day's paper state to GitHub (in the background; small
-        pieces, this Mac's network drops larger uploads)."""
+        pieces, this Mac's network drops larger uploads). The day is marked done only once
+        everything arrived: a restart halfway (23 Dec 2026) must upload again."""
         import threading
 
         from stockpredictor import cloud
+        from stockpredictor import db
         from stockpredictor.config import load_settings
+
+        self._uploading = True
 
         def run():
             try:
                 n = cloud.upload_pieces(load_settings().db_path)
+                c = db.connect(load_settings().db_path)      # (own connection: other thread)
+                _set(c, "state_uploaded_day", day)
+                c.close()
                 log.info("Paper state sent to GitHub (%d pieces) for the evening work", n)
             except Exception as exc:
                 log.warning("could not send the paper state to GitHub: %s", exc)
-                from stockpredictor import db
-
-                c = db.connect(load_settings().db_path)      # (own connection: other thread)
-                _set(c, "state_uploaded_day", "")             # retry at the next tick
-                c.close()
+            finally:
+                self._uploading = False                       # not marked done: next tick retries
 
         threading.Thread(target=run, daemon=True).start()
 
