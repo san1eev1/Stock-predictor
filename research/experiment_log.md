@@ -374,3 +374,24 @@ stocks). The 9:45 features compare with yesterday's close; with a close one day 
 ranking correlates only 0.30 with the true one. The Mac's evening fallback hid this only when it
 was awake after the close. Fixed: GitHub fills missing days from NSE's bhavcopy, and the monitor
 checks before the picks. Live results before 24 Dec 2026 may include picks made on stale inputs.
+
+## E-025 New candle rules for the candle book (2026-12-24, research run 51517406375) — none passes
+2,460 walk-forward days, 'until close' model's 25 + 25 shortlist, up to 3 a side, 9:45 -> 15:15; net bp
+per calendar day per rupee, unfilled slots and skipped days earn 0. Futures = only stocks with futures
+that year (~150 a day). Rule: net t >= 3 all years, >= 2 last 2 years, paired t >= 2 vs the live rule.
+| rule | cash 0.21%: all / last 2y | futures 0.10%: all / last 2y |
+|---|---|---|
+| model, no candles | +14.0 / -2.3 (t -0.6) | +11.3 / +3.3 (t 0.9) |
+| live candle rule | +12.5 / -2.6 (t -0.7) | +10.5 / +2.7 (t 0.8) |
+| live, strong days only | +6.1 / +2.4 (t 1.3) | +4.5 / +2.2 (t 1.5) |
+| against the candle | +8.9 / -7.2 (t -1.9) | +6.4 / -1.5 |
+| wick rejection | +3.8 / -8.1 (t -2.7) | +3.2 / -3.6 |
+| gap trap | +8.8 / -3.2 | +7.8 / +0.8 |
+| stretched, against | +6.5 / -8.3 (t -2.2) | +5.7 / -3.1 |
+| heavy volume, against | +3.2 / -2.8 | +6.0 / -1.1 |
+"With the candle" (4+ of 5 checks) cannot be judged before 2024: two checks (15-minute breakout, share
+of green minutes) exist for only 23% of rows; since then ~0 (cash) and +3.2, t 1.1 (futures).
+No candle rule beats ignoring the candles. Book resumed at the user's request, rule unchanged.
+**Correction to E-020 / E-021:** their "futures 0.10%" rows let every stock trade as a future. With only
+the stocks that have futures, 3+3 every day earned +3.3 bp in the last 2 years (t 0.9; 2026 +0.2), not
++9.3 (t 2.5). The futures book therefore does NOT pass its rule; it stays as a paper test, unproven.
