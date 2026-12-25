@@ -13703,6 +13703,7 @@ HUM,2025-12-26,dividend,0.885
 HUM,2026-03-27,dividend,0.885
 HUM,2026-06-26,dividend,0.885
 HUM,2026-10-30,dividend,0.885
+HUM,2026-12-24,dividend,0.885
 HWM,2016-11-08,dividend,0.069
 HWM,2017-02-01,dividend,0.046
 HWM,2017-05-03,dividend,0.046
@@ -22265,6 +22266,7 @@ PM,2025-12-26,dividend,1.47
 PM,2026-03-19,dividend,1.47
 PM,2026-06-25,dividend,1.47
 PM,2026-10-02,dividend,1.6
+PM,2026-12-24,dividend,1.6
 PNC,2005-01-12,dividend,0.5
 PNC,2005-04-12,dividend,0.5
 PNC,2005-07-13,dividend,0.5
@@ -23110,6 +23112,7 @@ RCL,2025-12-26,dividend,1
 RCL,2026-03-06,dividend,1.5
 RCL,2026-06-03,dividend,1.5
 RCL,2026-09-17,dividend,1.5
+RCL,2026-12-24,dividend,1.5
 REG,2005-02-11,dividend,0.55
 REG,2005-05-16,dividend,0.55
 REG,2005-08-12,dividend,0.55
