@@ -11607,6 +11607,7 @@ GE,2025-12-29,dividend,0.36
 GE,2026-03-09,dividend,0.47
 GE,2026-07-06,dividend,0.47
 GE,2026-10-05,dividend,0.47
+GE,2026-12-28,dividend,0.47
 GEHC,2023-05-22,dividend,0.03
 GEHC,2023-07-20,dividend,0.03
 GEHC,2023-10-19,dividend,0.03
@@ -18206,6 +18207,7 @@ MKC,2025-12-29,dividend,0.48
 MKC,2026-04-20,dividend,0.48
 MKC,2026-07-06,dividend,0.48
 MKC,2026-10-13,dividend,0.48
+MKC,2026-12-28,dividend,0.51
 MLM,2005-02-25,dividend,0.2
 MLM,2005-05-27,dividend,0.2
 MLM,2005-08-30,dividend,0.23
@@ -18478,6 +18480,7 @@ MO,2025-12-26,dividend,1.06
 MO,2026-03-25,dividend,1.06
 MO,2026-06-15,dividend,1.06
 MO,2026-09-15,dividend,1.11
+MO,2026-12-28,dividend,1.11
 MOS,2008-08-05,dividend,0.05
 MOS,2008-11-04,dividend,0.05
 MOS,2009-02-03,dividend,0.05
@@ -19318,6 +19321,7 @@ MU,2025-12-29,dividend,0.115
 MU,2026-03-30,dividend,0.15
 MU,2026-07-06,dividend,0.15
 MU,2026-10-14,dividend,0.15
+MU,2026-12-28,dividend,0.15
 NDAQ,2012-09-12,dividend,0.0433
 NDAQ,2012-12-12,dividend,0.0433
 NDAQ,2013-03-12,dividend,0.0433
@@ -22104,6 +22108,7 @@ PKG,2025-12-15,dividend,1.25
 PKG,2026-03-13,dividend,1.25
 PKG,2026-06-15,dividend,1.5
 PKG,2026-09-15,dividend,1.5
+PKG,2026-12-28,dividend,1.5
 PLD,2005-04-01,dividend,0.44
 PLD,2005-07-01,dividend,0.44
 PLD,2005-10-03,dividend,0.44
@@ -24607,6 +24612,7 @@ SKYD,2025-12-18,dividend,0.05
 SKYD,2026-03-16,dividend,0.05
 SKYD,2026-06-15,dividend,0.05
 SKYD,2026-09-15,dividend,0.05
+SKYD,2026-12-28,dividend,0.05
 SLB,2005-02-28,dividend,0.105
 SLB,2005-06-06,dividend,0.105
 SLB,2005-09-02,dividend,0.105
@@ -29908,6 +29914,7 @@ XEL,2025-12-29,dividend,0.57
 XEL,2026-03-13,dividend,0.593
 XEL,2026-06-15,dividend,0.593
 XEL,2026-09-15,dividend,0.593
+XEL,2026-12-28,dividend,0.593
 XOM,2005-02-08,dividend,0.27
 XOM,2005-05-11,dividend,0.29
 XOM,2005-08-10,dividend,0.29
