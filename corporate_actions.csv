@@ -3492,6 +3492,7 @@ BEN,2025-12-30,dividend,0.33
 BEN,2026-03-31,dividend,0.33
 BEN,2026-06-29,dividend,0.33
 BEN,2026-09-30,dividend,0.33
+BEN,2026-12-30,dividend,0.34
 BF.B,2005-03-08,dividend,0.0523
 BF.B,2005-06-02,dividend,0.0523
 BF.B,2005-09-06,dividend,0.0523
@@ -30216,6 +30217,7 @@ ZBH,2025-12-30,dividend,0.24
 ZBH,2026-03-31,dividend,0.24
 ZBH,2026-06-25,dividend,0.24
 ZBH,2026-09-30,dividend,0.24
+ZBH,2026-12-30,dividend,0.24
 ZTS,2013-04-29,dividend,0.065
 ZTS,2013-07-30,dividend,0.065
 ZTS,2013-10-30,dividend,0.065
