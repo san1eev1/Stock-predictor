@@ -1,0 +1,241 @@
+{
+ "features": [
+  "log_qib",
+  "log_nii",
+  "log_rii",
+  "log_size_cr",
+  "nifty_20d",
+  "recent_listings"
+ ],
+ "mean": [
+  3.291921477836847,
+  2.9544314410155503,
+  2.0327514838404332,
+  6.474088605482945,
+  0.004789517514350664,
+  0.13974750071960002
+ ],
+ "std": [
+  1.619700610772311,
+  1.8672480846128279,
+  1.2072083996697707,
+  0.8739564029232317,
+  0.037834020434879045,
+  0.1415330210677906
+ ],
+ "w": [
+  1.0866981003084244,
+  1.0693943598196078,
+  0.5094506625058893,
+  0.029619965921094817,
+  0.3147885757168032,
+  0.12326928280028605,
+  -0.05814261060414784
+ ],
+ "info": {
+  "ipos": 458,
+  "since": "2003-01-02",
+  "base_rate": 0.6724890829694323,
+  "qib_buckets": [
+   {
+    "lo": 0.0,
+    "hi": 3.0,
+    "n": 85,
+    "listed_up": 0.2823529411764706,
+    "median_gain": -0.03360360360360359
+   },
+   {
+    "lo": 3.0,
+    "hi": 10.0,
+    "n": 79,
+    "listed_up": 0.4177215189873418,
+    "median_gain": -0.0030069930069930306
+   },
+   {
+    "lo": 10.0,
+    "hi": 50.0,
+    "n": 90,
+    "listed_up": 0.6333333333333333,
+    "median_gain": 0.05250882024265635
+   },
+   {
+    "lo": 50.0,
+    "hi": 100.0,
+    "n": 63,
+    "listed_up": 0.9206349206349206,
+    "median_gain": 0.29095744680851054
+   },
+   {
+    "lo": 100.0,
+    "hi": Infinity,
+    "n": 141,
+    "listed_up": 0.9645390070921985,
+    "median_gain": 0.36285878300803676
+   }
+  ],
+  "recent_listings_now": 0.05643048128342243,
+  "recent": [
+   {
+    "symbol": "VERITASFIN",
+    "company": "Veritas Finance Limited",
+    "listing_date": "2026-12-16T00:00:00.000",
+    "issue_price": 351.0,
+    "qib_x": 3.065520128,
+    "total_x": 1.0612965536,
+    "gain_open": -0.0740740741,
+    "gain_close": -0.1088319088
+   },
+   {
+    "symbol": "INCRDFIN",
+    "company": "InCred Holdings Limited",
+    "listing_date": "2026-12-16T00:00:00.000",
+    "issue_price": 130.0,
+    "qib_x": 13.0498722861,
+    "total_x": 4.4050243637,
+    "gain_open": -0.0015384615,
+    "gain_close": 0.0853076923
+   },
+   {
+    "symbol": "FIBE",
+    "company": "Social Worth Technologies Limited",
+    "listing_date": "2026-12-17T00:00:00.000",
+    "issue_price": 179.0,
+    "qib_x": 7.369535962,
+    "total_x": 2.7937824841,
+    "gain_open": -0.0058659218,
+    "gain_close": 0.0795530726
+   },
+   {
+    "symbol": "LALBABA",
+    "company": "Lalbaba Engineering Limited",
+    "listing_date": "2026-12-17T00:00:00.000",
+    "issue_price": 422.0,
+    "qib_x": 141.1118919909,
+    "total_x": 62.7125013783,
+    "gain_open": 0.256042654,
+    "gain_close": 0.279028436
+   },
+   {
+    "symbol": "ATOMBERG",
+    "company": "Atomberg Technologies Limited",
+    "listing_date": "2026-12-18T00:00:00.000",
+    "issue_price": 127.0,
+    "qib_x": 143.6117502674,
+    "total_x": 132.5531725294,
+    "gain_open": 0.3070866142,
+    "gain_close": 0.4021259843
+   },
+   {
+    "symbol": "PRISMOYO",
+    "company": "Oravel Stays Limited",
+    "listing_date": "2026-12-18T00:00:00.000",
+    "issue_price": 13.0,
+    "qib_x": 1.5768702048,
+    "total_x": 1.744912847,
+    "gain_open": 0.0384615385,
+    "gain_close": 0.1292307692
+   },
+   {
+    "symbol": "SVATANTRA",
+    "company": "Svatantra Microfin Limited",
+    "listing_date": "2026-12-23T00:00:00.000",
+    "issue_price": 110.0,
+    "qib_x": 5.0636448952,
+    "total_x": 2.3133856027,
+    "gain_open": 0.0181818182,
+    "gain_close": 0.0222727273
+   },
+   {
+    "symbol": "SILLVERTON",
+    "company": "Sillverton Industries Limited",
+    "listing_date": "2026-12-23T00:00:00.000",
+    "issue_price": 72.0,
+    "qib_x": 3.2264350139,
+    "total_x": 7.4775708106,
+    "gain_open": -0.0138888889,
+    "gain_close": 0.0193055556
+   },
+   {
+    "symbol": "CARLINDIA",
+    "company": "Carlsberg India Limited",
+    "listing_date": "2026-12-24T00:00:00.000",
+    "issue_price": 425.0,
+    "qib_x": 177.9999319593,
+    "total_x": 64.7594824756,
+    "gain_open": 0.1976470588,
+    "gain_close": 0.1854117647
+   },
+   {
+    "symbol": "HOTELPOLO",
+    "company": "Hotel Polo Towers Limited",
+    "listing_date": "2026-12-24T00:00:00.000",
+    "issue_price": 268.0,
+    "qib_x": 2.1363760689,
+    "total_x": 1.0942580714,
+    "gain_open": -0.1044776119,
+    "gain_close": -0.0970149254
+   },
+   {
+    "symbol": "APPLCONTNR",
+    "company": "APPL Containers Limited",
+    "listing_date": "2026-12-24T00:00:00.000",
+    "issue_price": 819.0,
+    "qib_x": 12.4316074766,
+    "total_x": 8.5492962045,
+    "gain_open": 0.0378510379,
+    "gain_close": 0.1892551893
+   },
+   {
+    "symbol": "UJINPHARMA",
+    "company": "Ujin Pharma Limited",
+    "listing_date": "2026-12-24T00:00:00.000",
+    "issue_price": 153.0,
+    "qib_x": 14.3815830696,
+    "total_x": 9.6917912752,
+    "gain_open": 0.0849673203,
+    "gain_close": 0.0905882353
+   },
+   {
+    "symbol": "ANJALILAB",
+    "company": "Anjali Labtech Limited",
+    "listing_date": "2026-12-28T00:00:00.000",
+    "issue_price": 539.0,
+    "qib_x": 226.58234112,
+    "total_x": 103.2728704756,
+    "gain_open": 0.4979591837,
+    "gain_close": 0.5535250464
+   },
+   {
+    "symbol": "SUPREET",
+    "company": "Supreet Chemicals Limited",
+    "listing_date": "2026-12-30T00:00:00.000",
+    "issue_price": 142.0,
+    "qib_x": 27.3796935386,
+    "total_x": 42.6884189498,
+    "gain_open": 0.0774647887,
+    "gain_close": 0.0097183099
+   },
+   {
+    "symbol": "SDE",
+    "company": "Sagar Defence Engineering Limited",
+    "listing_date": "2026-12-30T00:00:00.000",
+    "issue_price": 98.0,
+    "qib_x": 1.3957794719,
+    "total_x": 1.7420177945,
+    "gain_open": 0.0714285714,
+    "gain_close": -0.0090816327
+   }
+  ],
+  "walk_forward": {
+   "ipos": 394,
+   "all_listed_up": 0.6802030456852792,
+   "all_median_gain": 0.11305729166666667,
+   "apply_n": 243,
+   "apply_listed_up": 0.8683127572016461,
+   "apply_median_gain": 0.27854889589905363,
+   "avoid_n": 112,
+   "avoid_listed_up": 0.3125,
+   "avoid_median_gain": -0.023833333333333317
+  }
+ }
+}
